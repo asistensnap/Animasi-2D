@@ -1,10 +1,12 @@
 # Adit di Kantin
 
-![Adit mengangkat ponsel saat bertanya ke penjual](preview.jpg)
+![Adit berjalan, menoleh, dan mengangkat ponsel di kantin](media/Adit-Kantin.gif)
+
+[Unduh MP4 tanpa suara · 1080p · 8 detik](https://raw.githubusercontent.com/asistensnap/adit-kantin-animation/main/media/Adit-Kantin.mp4) · [Lihat gambar satu frame](preview.jpg)
 
 Adit berjalan ke kantin, melirik ke samping, lalu mengangkat ponsel untuk menanyakan pembayaran QRIS. Adegan ini berlangsung delapan detik dalam satu pengambilan gambar dari kepala sampai sepatu.
 
-**Status pratinjau.** Arah lengan kiri saat mengangkat ponsel masih perlu diperhalus. Gunakan tombol *Detail tangan* di pemutar untuk meninjau gerakannya pada kecepatan 0,5×.
+**Status pratinjau.** Arah lengan kiri saat mengangkat ponsel masih perlu diperhalus. Gunakan tombol *Detail tangan* di pemutar lokal untuk meninjau gerakannya pada kecepatan 0,5×.
 
 ## Menjalankan animasi
 
