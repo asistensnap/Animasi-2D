@@ -1,0 +1,44 @@
+# Adit di Kantin
+
+![Adit mengangkat ponsel saat bertanya ke penjual](preview.jpg)
+
+Adit berjalan ke kantin, melirik ke samping, lalu mengangkat ponsel untuk menanyakan pembayaran QRIS. Adegan ini berlangsung delapan detik dalam satu pengambilan gambar dari kepala sampai sepatu.
+
+**Status pratinjau.** Arah lengan kiri saat mengangkat ponsel masih perlu diperhalus. Gunakan tombol *Detail tangan* di pemutar untuk meninjau gerakannya pada kecepatan 0,5×.
+
+## Menjalankan animasi
+
+Gunakan Node.js 24, npm, dan FFmpeg dengan dukungan libx264 dan AAC. Pastikan perintah `ffmpeg` tersedia di terminal. Jalankan dari direktori proyek.
+
+```sh
+npm ci
+npm test
+npm run render
+node src/preview.mjs
+```
+
+Buka [pemutar lokal](http://127.0.0.1:47832/) atau buka HTML di folder `out` secara luring. Pemutar mendukung gerak lambat. Server hanya mendengarkan di komputer sendiri, berhenti setelah tiga jam, dan bisa dihentikan lebih cepat dengan Ctrl+C.
+
+- `npm test` menghitung posisi tulang pada 240 frame, menguji titik tumpu telapak kaki dan menghasilkan enam gambar sampel.
+- `npm run render` membuat MP4 1920 × 1080 pada 30 fps dengan bunyi langkah dan suasana halaman sekolah.
+- Tanpa berkas suara pribadi, nama hasilnya `out/Adit-Kantin-visual.mp4`. Gerak mulut tetap mengikuti waktu dialog contoh.
+
+## Dubbing lokal
+
+Bila memiliki rekaman yang boleh dipakai, letakkan di `private/voice1.mp3` sebelum menjalankan render. Nama hasilnya menjadi `out/Adit-Kantin.mp4`. Suara dimulai pada detik 0,90. Sesuaikan titik vokal dan penutupan bibir di `src/sound.mjs` bila durasi rekaman berubah. Jika mengganti penyedia suara, perbarui juga kredit di `render.mjs` dan `preview.mjs`.
+
+Naskah uji berbunyi “Eh, jangan nengok. Pura-pura nggak lihat aja.” Setelah jeda, Adit bertanya “Bisa QRIS, Bang?” QRIS dilafalkan “kris”. Versi uji lokal memakai suara sintetis Angkasa dari ElevenLabs untuk evaluasi nonkomersial. Berkas suara dan data akun tidak disertakan. Render berjalan secara lokal tanpa koneksi ke layanan suara.
+
+## Mengubah adegan
+
+| Berkas | Isi |
+| --- | --- |
+| `src/adit-v3.png`, `src/rig.js` | Lembar karakter Adit dan bagian tubuh pada rig V1 |
+| `src/motion.js` | Tujuh langkah, tekukan lutut, proyeksi kamera Three.js, arah pandang dan ayunan tangan |
+| `src/portrait.js` | Putaran kepala hingga 35°, garis rahang, leher, rambut dan kacamata |
+| `src/phone.js` | Genggaman ponsel yang mengikuti pergelangan tangan kiri |
+| `src/courtyard.js` | Ilustrasi kantin dan gerakan daun |
+| `src/sound.mjs` | Gerak mulut, bunyi langkah dan pencampuran audio |
+| `src/render.mjs`, `src/preview.mjs` | Ekspor video dan pemutar HTML |
+
+Proyeksi menggunakan [Three.js](https://github.com/mrdoob/three.js), penggambaran menggunakan [Canvas](https://github.com/Brooooooklyn/canvas), dan ekspor menggunakan [FFmpeg](https://ffmpeg.org/). Lisensi Three.js tersedia di `THREE-LICENSE.txt`.

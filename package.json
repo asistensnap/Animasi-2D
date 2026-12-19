@@ -1,0 +1,8 @@
+{
+ "name": "adit-kantin",
+ "version": "1.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {"test":"node src/render.mjs", "render":"node src/render.mjs --film"},
+ "dependencies": {"@napi-rs/canvas":"1.2.1","three":"0.187.0"}
+}
