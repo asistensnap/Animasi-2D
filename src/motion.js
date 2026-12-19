@@ -111,7 +111,6 @@ export function create(atlas,Path){
   v.lookY-=.35*ask
   if(v.blink>.80)v.blink=1
   const m=rig.solve(v)
-  if((!t || t===8)&&!yaw)return {m:rig.solve(rig.rest),v:{...rig.rest,yaw,nod:0,look:0},progress,legs}
   // Thorax and pelvis counter-rotate. Let the neck lead the shoulders on the glance.
   const twist=study?0:.77*arm+1.04*follow
   for(const name of ['spine','neck','head','fringe','tie']){
@@ -146,23 +145,18 @@ export function create(atlas,Path){
    // A flexed elbow brings the phone forward in depth before lifting it.
    let wristTilt=.084*trail
    if(k==='L'){
-    const raise=pulse(4.79,5.62,6.91,7.87),reach=pulse(4.89,5.77,6.74,7.79)
-    v.reach=reach
-    const askBeat=pulse(5.94,6.18,6.29,6.6)
-    const swingOut=4*reach*(1-reach)
-    const lead=reach*2.46+.075*askBeat
-    const flex=reach*.78+swingOut*.67
-    const x=r.x-q.x,y=r.y-q.y
-    const len=Math.hypot(x,y,r.z-q.z),bearing=Math.atan2(x,y)+lead
-    q.x+=9*raise+3*swingOut
-    q.y-=3*raise+2*askBeat
-    q.z=lerp(q.z,17+5*askBeat,raise)
-    const depth=lerp(Math.asin((r.z-q.z)/len),flex,Math.min(1,raise*1.5))
-    r.x=q.x+Math.sin(bearing)*len*Math.cos(depth)
-    r.y=q.y+Math.cos(bearing)*len*Math.cos(depth)
-    r.z=q.z+len*Math.sin(depth)
-    wristTilt=lerp(wristTilt,-.06,raise)-lead-.31*pulse(5.16,5.85,6.8,7.55)
-    v.gripTurn=swingOut
+    // Carry the phone in front of the torso. Lift inward, with the elbow
+    // outside the wrist and the screen facing the actor throughout.
+    const raise=pulse(4.84,5.72,6.87,7.92),beat=pulse(5.94,6.21,6.3,6.64)
+    v.reach=raise
+    q.x+=13+4*raise
+    q.y-=3+3*raise
+    q.z=18+7*raise
+    const dx=-45+17*raise+2*trail,dy=12-50*raise-5*beat+3*trail
+    r.x=q.x+dx;r.y=q.y+dy
+    r.z=q.z+Math.sqrt(84*84-dx*dx-dy*dy)
+    wristTilt=-.61+.51*raise+.07*beat+.025*trail
+    v.gripTurn=1-raise
    }
    m['shoulder'+k]=span(shoulder,elbow,p,proj(q))
    m['elbow'+k]=span(elbow,wrist,proj(q),proj(r),1+r.z/2600)
@@ -176,21 +170,20 @@ export function create(atlas,Path){
    c.save();c.transform(...m[part.bone])
    const draw=()=>rig.drawPart(c,part,v)
    if(part.bone==='wristL')phone(c,Path,{reach:0,gripTurn:0,...v})
+   else if(part.bone==='elbowL'){
+    c.restore();c.save()
+    const a=point(m.elbowL,bones.elbowL),b=point(m.wristL,bones.wristL)
+    c.translate(a.x,a.y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x))
+    const d=b.distanceTo(a)
+    c.lineJoin='round';c.lineWidth=.92;c.strokeStyle='#352125';c.fillStyle='#e6a06d'
+    const arm=new Path('M0 -12 Q14 -14 '+d+' -8 A8 8 0 0 1 '+d+' 8 Q16 15 0 12 A12 12 0 0 1 0 -12Z')
+    c.fill(arm);c.stroke(arm)
+    c.fillStyle='#c77d52';c.fill(new Path('M-5 -10 Q12 -13 '+(d-3)+' -7 Q13 -10 -5 -10Z'))
+   }
    else if(v.yaw>0 && part.bone==='neck')neck(c,Path,v)
    else if(v.yaw>0 && (part.bone==='head'||part.bone==='fringe'))portrait(c,Path,part,v,draw,()=>rig.drawPart(c,rig.pieces.find(p=>p.name==='17 Ears'),v))
    else draw()
    c.restore()
-   // Complete the outer silhouette between the sleeve-side elbow and rotating forearm.
-   if(part.bone==='elbowL'&&v.reach>.56){
-    const a=point(m.shoulderL,{x:394,y:245}),b=point(m.elbowL,{x:381,y:232})
-    if(b.x>a.x){
-     c.save()
-     c.lineCap='round';c.lineWidth=.91;c.strokeStyle='#251d20'
-     c.beginPath();c.moveTo(a.x,a.y)
-     c.quadraticCurveTo(lerp(a.x,b.x,.6),a.y,b.x,b.y)
-     c.stroke();c.restore()
-    }
-   }
   }
   if(show){
    c.save();c.lineWidth=1.6;c.strokeStyle='#04d9bb';c.fillStyle='#163433'

@@ -6,7 +6,7 @@
 
 Adit berjalan ke kantin, melirik ke samping, lalu mengangkat ponsel untuk menanyakan pembayaran QRIS. Adegan ini berlangsung delapan detik dalam satu pengambilan gambar dari kepala sampai sepatu.
 
-**Status pratinjau.** Arah lengan kiri saat mengangkat ponsel masih perlu diperhalus. Gunakan tombol *Detail tangan* di pemutar lokal untuk meninjau gerakannya pada kecepatan 0,5×.
+**Status pratinjau.** [V3](LANJUTKAN.md) mengubah genggaman tangan kiri dan arah lengan saat mengangkat ponsel. Gunakan tombol *Detail tangan* di pemutar lokal untuk meninjau gerakannya pada kecepatan 0,5×.
 
 ## Menjalankan animasi
 
