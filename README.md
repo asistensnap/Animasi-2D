@@ -1,4 +1,42 @@
-# Animasi 2D — Adit di Kantin
+# Animasi 2D · Adit dan Nara
+
+Studio animasi 2D lokal dengan Remotion, TypeScript dan rig Canvas. Demo 10 detik memperlihatkan gerak kepala, kedipan, rambut, lambaian, hitungan jari, sinkronisasi bibir, kamera, parallax, efek dan subtitle.
+
+[Tonton atau unduh MP4 tanpa suara · 720p · 30 fps](https://raw.githubusercontent.com/asistensnap/Animasi-2D/main/media/adit-nara-30fps.mp4) · [Panduan studio](STUDIO-2D.md) · [Data uji](data/episodes/test-episode.json)
+
+![Adit dan Nara dalam enam frame demo](media/adit-nara.png)
+
+## Mulai
+
+Siapkan Node.js 24, npm, FFmpeg dan ffprobe. Buka terminal di folder repo.
+
+```sh
+npm ci
+npm run studio
+```
+
+Pilih **TestEpisode** untuk melihat animasi atau **RigCalibrator** untuk menyetel posisi layer. Di Windows, setelah instalasi dependensi, Studio juga bisa dibuka lewat `Buka-Studio.cmd`.
+
+Untuk mengekspor dan memeriksa video dari terminal kedua, jalankan
+
+```sh
+npm run episode
+npm run test:episode
+```
+
+Hasil masuk ke `out/test-episode.mp4`. Demo publik dapat dirender dengan musik dan efek lokal. Gerak bibir mengikuti data waktu yang sudah tersedia. Rekaman ElevenLabs tetap privat. Demo berjalan tanpa API key dan tanpa permintaan ke layanan suara.
+
+| Bagian | Sumber |
+| --- | --- |
+| Adit dan Nara | [Rig Adit](assets/characters/karakter_a/rig.json) · [Rig Nara](assets/characters/karakter_b/rig.json) · [Gambar dan sendi](cast/) |
+| Animasi per frame | [Performance.tsx](src/Performance.tsx) · [Episode.tsx](src/Episode.tsx) |
+| Kalibrasi | [Komposisi Studio](src/index.tsx) · [Penerapan kalibrasi](scripts/apply-calibration.mjs) |
+| Audio | [Rhubarb](scripts/build-lipsync.mjs) · [Timing contoh](scripts/align-eleven.mjs) · [Persiapan ElevenLabs](scripts/prepare-eleven.mjs) |
+| Render | [Remotion](scripts/render-episode.mjs) · [Pemeriksaan FFmpeg](scripts/verify.mjs) · [Blender opsional](scripts/blender-25d-scene.py) |
+
+[Bentuk vokal Adit](media/vokal.png) · [Penutupan bibir Nara](media/bibir.png) · [Hitungan satu hingga tiga](media/hitung.png)
+
+## Arsip V4 · Adit di Kantin
 
 ![Adit berjalan, menoleh, dan mengangkat ponsel di kantin](media/Adit-Kantin.gif)
 

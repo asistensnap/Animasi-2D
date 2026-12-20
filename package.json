@@ -1,8 +1,39 @@
 {
- "name": "adit-kantin",
- "version": "1.0.0",
- "private": true,
- "type": "module",
- "scripts": {"test":"node src/render.mjs", "render":"node src/render.mjs --film"},
- "dependencies": {"@napi-rs/canvas":"1.2.1","three":"0.187.0"}
+  "name": "animasi-2d",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "assets": "node scripts/generate-starter-assets.mjs",
+    "sync": "node scripts/build-lipsync.mjs",
+    "validate": "node scripts/validate-assets.mjs",
+    "setup:studio": "node scripts/compile-cast.mjs && node scripts/build-lipsync.mjs && node scripts/validate-assets.mjs",
+    "studio": "npm run setup:studio && remotion studio src/index.tsx --public-dir=assets",
+    "check": "npm run setup:studio && tsc --noEmit",
+    "episode": "node scripts/render-episode.mjs",
+    "verify": "node scripts/verify.mjs",
+    "test:episode": "node scripts/test-starter.mjs",
+    "test": "node src/render.mjs",
+    "render": "node src/render.mjs --film",
+    "review": "node scripts/review-poses.mjs",
+    "qa:dubbing": "node scripts/qa-dubbing.mjs",
+    "prepare:eleven": "node scripts/prepare-eleven.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "@remotion/bundler": "4.0.550",
+    "@remotion/cli": "4.0.550",
+    "@remotion/media": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.550",
+    "three": "0.187.0",
+    "typescript": "7.1.2",
+    "zod": "4.6.7",
+    "esbuild": "0.28.1"
+  },
+  "version": "2.0.0"
 }

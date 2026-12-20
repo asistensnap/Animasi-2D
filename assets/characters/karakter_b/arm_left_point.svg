@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="640">
+	<path fill="#F1AD7F" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-12 40L13 40Q11 69 10.6 88C10 102 -10 102 -10.6 88L-12 40Z"/>
+	<path fill="none" stroke="#372125" stroke-width="0.87" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-12 40L13 40Q11 69 10.6 88C10 102 -10 102 -10.6 88L-12 40Z"/>
+	<path fill="#CF8056" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-11 50L12 50L11 63Q0 60 -11 63L-11 50Z"/>
+	<defs>
+		<linearGradient id="gradient_0" gradientUnits="userSpaceOnUse" x1="0" y1="-10" x2="0" y2="55">
+			<stop offset="0" stop-color="#FFF7EB"/>
+			<stop offset="1" stop-color="#F6EAE0"/>
+		</linearGradient>
+	</defs>
+	<path fill="url(#gradient_0)" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-12 -13Q7 -26 17 0Q22 15 20 29L22 51Q2 56 -17 51L-18 9"/>
+	<path fill="none" stroke="#2B2024" stroke-width="0.89999998" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-12 -13Q7 -26 17 0Q22 15 20 29L22 51Q2 56 -17 51L-18 9"/>
+	<path fill="#D9C6C1" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-12 -3Q-8 35 7 44L-6 40L5 52L-15 51L-17 10L-12 -3Z"/>
+	<path fill="none" stroke="#C5ACA6" stroke-width="0.76999998" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M14 3Q18 13 16 27M19 35L14 40"/>
+	<path fill="#BB7082" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-17 47Q2 51 22 46L23 53Q5 58 -17 54L-17 47Z"/>
+	<path fill="none" stroke="#6A3C52" stroke-width="0.86000001" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-17 47Q2 51 22 46L23 53Q5 58 -17 54L-17 47Z"/>
+	<path fill="none" stroke="#F5B9B3" stroke-width="0.82999998" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.907627 -0.419777 0.419777 0.907627 248 135.32)" d="M-15 50Q4 54 21 49"/>
+	<path fill="#F1AD7F" transform="translate(-126 0)" d="M442.53574 146.38753C432.32465 168.48737 433.51871 186.79671 420.90515 218.65619C415.78754 231.69891 396.89703 225.13019 400.97565 211.72618C411.09995 178.19566 417.8309 165.14287 429.31836 140.28055L431.31921 139.00186L442.21262 144.03508L442.53574 146.38753Z"/>
+	<path fill="#CF8056" transform="translate(-126 0)" d="M442.53574 146.38753C432.32465 168.48737 433.51871 186.79671 420.90515 218.65619Q423.8537 196.32323 442.53574 146.38753Z"/>
+	<path fill="none" stroke="#372125" stroke-width="0.85000002" stroke-linecap="round" stroke-linejoin="round" transform="translate(-126 0)" d="M442.53574 146.38753C432.32465 168.48737 433.51871 186.79671 420.90515 218.65619M400.97565 211.72618C411.09995 178.19566 417.8309 165.14287 429.31836 140.28055"/>
+	<path fill="none" stroke="#372125" stroke-width="0.82999998" stroke-linecap="round" stroke-linejoin="round" transform="translate(-126 0)" d="M420.90515 218.65619C415.78754 231.69891 396.89703 225.13019 400.97565 211.72618"/>
+	<path fill="none" stroke="#B56344" stroke-width="0.56999999" stroke-linecap="round" stroke-linejoin="round" transform="translate(-126 0)" d="M412.21338 214.5751Q413.21338 216.5751 415.21338 215.5751"/>
+	<path fill="#F1AD7F" transform="matrix(0.971338 0.237703 -0.237703 0.971338 309.927 143.334)" d="M-8 3Q-10 -4 -10 -13L-8 -22Q-7 -27 -2 -25L1 -43Q4 -49 7 -43L6 -19Q14 -23 14 -16L11 -6L7 4L-8 3Z"/>
+	<path fill="none" stroke="#2B2024" stroke-width="0.89999998" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.971338 0.237703 -0.237703 0.971338 309.927 143.334)" d="M-8 3Q-10 -4 -10 -13L-8 -22Q-7 -27 -2 -25L1 -43Q4 -49 7 -43L6 -19Q14 -23 14 -16L11 -6L7 4L-8 3Z"/>
+	<path fill="none" stroke="#944E37" stroke-width="0.63" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.971338 0.237703 -0.237703 0.971338 309.927 143.334)" d="M-7 -18L2 -16M-8 -12L2 -10M6 -19L3 -9L9 -12M1 -35L5 -34"/>
+</svg>

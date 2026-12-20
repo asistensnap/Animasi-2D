@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="640">
+	<defs>
+		<linearGradient id="gradient_0" gradientUnits="userSpaceOnUse" x1="0" y1="-8" x2="0" y2="61">
+			<stop offset="0" stop-color="#322322"/>
+			<stop offset="0.5" stop-color="#503832"/>
+			<stop offset="1" stop-color="#332421"/>
+		</linearGradient>
+	</defs>
+	<path fill="url(#gradient_0)" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-3 -7C-18 -6 -23 7 -20 22Q-15 39 -21 49Q-15 45 -13 39C-12 49 -15 58 -20 61Q-6 58 -3 47Q-4 55 -9 58C5 53 7 36 4 26Q1 15 8 6L7 -5L-3 -7Z"/>
+	<path fill="none" stroke="#2B2024" stroke-width="0.89999998" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-3 -7C-18 -6 -23 7 -20 22Q-15 39 -21 49Q-15 45 -13 39C-12 49 -15 58 -20 61Q-6 58 -3 47Q-4 55 -9 58C5 53 7 36 4 26Q1 15 8 6L7 -5L-3 -7Z"/>
+	<path fill="#654940" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-5 1Q-21 6 -14 27L-14 16Q-11 32 -15 44Q-5 30 -9 13L-7 18Q-5 5 2 5L-5 1Z"/>
+	<path fill="#251D1E" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M1 4Q-7 16 -3 29Q2 50 -12 56Q-3 53 -1 43Q-4 54 -8 57Q6 49 4 32L3 14L7 6L1 4Z"/>
+	<path fill="none" stroke="#271E20" stroke-width="0.63999999" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-11 0Q-27 10 -22 30M1 5Q-5 11 -4 20M-16 11L-17 20M-4 47Q-7 55 -13 58"/>
+	<path fill="#B85F74" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-10 -3Q-6 -6 6 -4L6 3Q-1 2 -8 5L-10 -3Z"/>
+	<path fill="none" stroke="#2B2024" stroke-width="0.86000001" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-10 -3Q-6 -6 6 -4L6 3Q-1 2 -8 5L-10 -3Z"/>
+	<path fill="none" stroke="#F2ABB0" stroke-width="0.77999997" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.983844 0.17903 -0.17903 0.983844 190 75)" d="M-9 -0.5Q-3 -3 3 -2"/>
+</svg>

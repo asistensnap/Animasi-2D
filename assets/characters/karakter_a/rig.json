@@ -1,0 +1,79 @@
+{
+  "id": "karakter_a",
+  "name": "Adit",
+  "width": 400,
+  "height": 640,
+  "pivots": {
+    "root": [
+      200,
+      620
+    ],
+    "neck": [
+      200,
+      102
+    ],
+    "arm_left": [
+      259,
+      146
+    ],
+    "arm_right": [
+      141,
+      146
+    ]
+  },
+  "offsets": {
+    "eyes": [
+      0,
+      0
+    ],
+    "mouth": [
+      0,
+      0
+    ],
+    "head": [
+      0,
+      0
+    ],
+    "arm_left": [
+      0,
+      0
+    ],
+    "arm_right": [
+      0,
+      0
+    ]
+  },
+  "layers": {
+    "body_idle": "body_idle.svg",
+    "body_talk": "body_talk.svg",
+    "body_point": "body_point.svg",
+    "head_base": "head_base.svg",
+    "glasses": "glasses.svg",
+    "arm_left": "arm_left.svg",
+    "arm_right": "arm_right.svg",
+    "arm_left_raise_1": "arm_left_raise_1.svg",
+    "arm_left_raise_2": "arm_left_raise_2.svg",
+    "arm_left_raise_3": "arm_left_raise_3.svg",
+    "arm_left_raise_4": "arm_left_raise_4.svg",
+    "arm_left_raise_5": "arm_left_raise_5.svg",
+    "arm_left_raise_6": "arm_left_raise_6.svg",
+    "arm_left_raise_7": "arm_left_raise_7.svg",
+    "arm_left_talk": "arm_left_talk.svg",
+    "arm_left_point": "arm_left_point.svg",
+    "eyes_open": "eyes_open.svg",
+    "eyes_blink": "eyes_blink.svg",
+    "eyes_angry": "eyes_angry.svg",
+    "eyes_shock": "eyes_shock.svg",
+    "eyes_happy": "eyes_happy.svg",
+    "eyes_side": "eyes_side.svg",
+    "mouth_A": "mouth_A.svg",
+    "mouth_B": "mouth_B.svg",
+    "mouth_C": "mouth_C.svg",
+    "mouth_D": "mouth_D.svg",
+    "mouth_E": "mouth_E.svg",
+    "mouth_F": "mouth_F.svg",
+    "mouth_G": "mouth_G.svg",
+    "mouth_H": "mouth_H.svg",
+    "mouth_X": "mouth_X.svg"
+  }
+}

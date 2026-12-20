@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="640">
+	<path fill="#FBEADA" fill-opacity="0.043137256" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M118 765Q117 761 125 760Q141 758 159 759Q166 759 165 765L164 780Q163 787 158 787L128 788Q123 788 122 782L118 765Z"/>
+	<path fill="none" stroke="#2F2121" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M118 765Q117 761 125 760Q141 758 159 759Q166 759 165 765L164 780Q163 787 158 787L128 788Q123 788 122 782L118 765Z"/>
+	<path fill="none" stroke="#FFECCB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3764706" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M128 764L132 761"/>
+	<path fill="#FBEADA" fill-opacity="0.043137256" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M181 764Q180 759 186 758Q200 756 220 758Q227 758 226 764L224 780Q223 786 219 786L190 786Q184 786 184 781L181 764Z"/>
+	<path fill="none" stroke="#2F2121" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M181 764Q180 759 186 758Q200 756 220 758Q227 758 226 764L224 780Q223 786 219 786L190 786Q184 786 184 781L181 764Z"/>
+	<path fill="none" stroke="#FFECCB" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.3764706" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M191 763L195 760"/>
+	<path fill="none" stroke="#251D20" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M165 766Q173 763 181.5 766"/>
+	<path fill="none" stroke="#251D20" stroke-width="3.3499999" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M118 765L111 768"/>
+	<path fill="none" stroke="#86583C" stroke-width="1.12" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M116 766L111 768"/>
+	<path fill="none" stroke="#251D20" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.382 4.56961e-05 -4.56961e-05 0.382 133.969 -227.621)" d="M226 764L231 765"/>
+</svg>

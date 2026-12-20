@@ -1,4 +1,10 @@
-# Animasi 2D · Panduan melanjutkan Adit di Kantin
+# Animasi 2D · Melanjutkan proyek
+
+Versi aktif ada di [Studio Adit dan Nara](STUDIO-2D.md). Jalankan `npm ci`, kemudian `npm run studio`. Gunakan `npm run episode` untuk video uji 10 detik dan `npm run test:episode` untuk memeriksa hasilnya. Pertahankan desain kasual dari `cast/adit.js`, `cast/nara.js` dan `cast/casual.js`. Jangan sertakan audio privat dalam publikasi.
+
+## Arsip V4 · Adit di Kantin
+
+Panduan di bawah berlaku untuk adegan lama delapan detik. Perintah `npm test` dan `npm run render` tetap menjalankan V4.
 
 ## Tujuan
 

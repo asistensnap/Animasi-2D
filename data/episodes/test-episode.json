@@ -1,0 +1,142 @@
+{
+  "id": "test-episode",
+  "fps": 30,
+  "duration": 10,
+  "width": 1280,
+  "height": 720,
+  "background": "gang_kampung",
+  "actors": [
+    {
+      "id": "karakter_a",
+      "name": "Adit",
+      "x": 403,
+      "y": 682,
+      "scale": 1.04
+    },
+    {
+      "id": "karakter_b",
+      "name": "Nara",
+      "x": 864,
+      "y": 682,
+      "scale": 1.02
+    }
+  ],
+  "dialog": [
+    {
+      "id": "vokal",
+      "actor": "karakter_a",
+      "start": 0.3,
+      "audio": "dialog/el-vokal.wav",
+      "text": "Uji vokal. A, I, U, E, O.",
+      "pose": "talk",
+      "eyes": "open"
+    },
+    {
+      "id": "bibir",
+      "actor": "karakter_b",
+      "start": 4,
+      "audio": "dialog/el-bibir.wav",
+      "text": "Bibir menutup. Ma, ba, pa.",
+      "pose": "talk",
+      "eyes": "happy"
+    },
+    {
+      "id": "gerak",
+      "actor": "karakter_a",
+      "start": 7.033333,
+      "audio": "dialog/el-gerak.wav",
+      "text": "Tes gerak. Satu, dua, tiga.",
+      "pose": "point",
+      "eyes": "side"
+    }
+  ],
+  "camera": [
+    {
+      "t": 0,
+      "x": 640,
+      "y": 362,
+      "zoom": 1,
+      "blur": 1.4
+    },
+    {
+      "t": 0.89,
+      "x": 427,
+      "y": 178,
+      "zoom": 2.2,
+      "blur": 3
+    },
+    {
+      "t": 3.42,
+      "x": 407,
+      "y": 173,
+      "zoom": 2.36,
+      "blur": 3.5
+    },
+    {
+      "t": 4.38,
+      "x": 834,
+      "y": 187,
+      "zoom": 2.19,
+      "blur": 3.2
+    },
+    {
+      "t": 6.45,
+      "x": 853,
+      "y": 182,
+      "zoom": 2.32,
+      "blur": 3.4
+    },
+    {
+      "t": 7.34,
+      "x": 620,
+      "y": 277,
+      "zoom": 1.27,
+      "blur": 2.4
+    },
+    {
+      "t": 9.12,
+      "x": 621,
+      "y": 252,
+      "zoom": 1.36,
+      "blur": 2.4
+    },
+    {
+      "t": 9.99,
+      "x": 640,
+      "y": 360,
+      "zoom": 1,
+      "blur": 1
+    }
+  ],
+  "effects": [
+    {
+      "fx": "sweat",
+      "start": 1.21,
+      "actor": "karakter_a",
+      "duration": 0.71,
+      "sfx": "sfx/pop.wav"
+    },
+    {
+      "fx": "bubble_laugh",
+      "start": 5.02,
+      "actor": "karakter_b",
+      "duration": 0.71,
+      "sfx": "sfx/tick.wav"
+    },
+    {
+      "fx": "shock",
+      "start": 7.29,
+      "actor": "karakter_b",
+      "duration": 0.71,
+      "sfx": "sfx/pop.wav"
+    },
+    {
+      "fx": "anger",
+      "start": 8.58,
+      "actor": "karakter_a",
+      "duration": 0.71,
+      "sfx": "sfx/tick.wav"
+    }
+  ],
+  "music": "bgm/test.wav"
+}

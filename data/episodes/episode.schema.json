@@ -1,0 +1,220 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "width": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "multipleOf": 2
+    },
+    "height": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991,
+      "multipleOf": 2
+    },
+    "fps": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "duration": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "background": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+$"
+    },
+    "actors": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "x",
+          "y",
+          "scale"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "dialog": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "audio": {
+            "type": "string",
+            "pattern": "^[\\w /-]+\\.(wav|mp3|m4a)$"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pose": {
+            "type": "string",
+            "enum": [
+              "idle",
+              "talk",
+              "point"
+            ]
+          },
+          "eyes": {
+            "type": "string",
+            "enum": [
+              "open",
+              "blink",
+              "happy",
+              "shock",
+              "angry",
+              "side"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "actor",
+          "start",
+          "audio",
+          "text",
+          "pose",
+          "eyes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "camera": {
+      "minItems": 2,
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "t": {
+            "type": "number",
+            "minimum": 0
+          },
+          "x": {
+            "type": "number"
+          },
+          "y": {
+            "type": "number"
+          },
+          "zoom": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "blur": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "t",
+          "x",
+          "y",
+          "zoom",
+          "blur"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "effects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fx": {
+            "type": "string",
+            "enum": [
+              "sweat",
+              "anger",
+              "shock",
+              "bubble_laugh"
+            ]
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "actor": {
+            "type": "string",
+            "pattern": "^[a-z0-9_-]+$"
+          },
+          "duration": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "sfx": {
+            "type": "string",
+            "pattern": "^[\\w /-]+\\.(wav|mp3|m4a)$"
+          }
+        },
+        "required": [
+          "fx",
+          "start",
+          "actor",
+          "duration"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "music": {
+      "type": "string",
+      "pattern": "^[\\w /-]+\\.(wav|mp3|m4a)$"
+    }
+  },
+  "required": [
+    "id",
+    "width",
+    "height",
+    "fps",
+    "duration",
+    "background",
+    "actors",
+    "dialog",
+    "camera",
+    "effects"
+  ],
+  "additionalProperties": false
+}

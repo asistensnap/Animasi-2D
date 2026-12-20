@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="400" height="640">
+	<clipPath id="cl_27">
+		<path d="M176 54Q176 27 200 27Q224 27 224 54L223 71Q222 81 215 87Q205 97 201 97L199 97Q195 97 185 87Q178 81 177 71L176 54Z"/>
+	</clipPath>
+	<g clip-path="url(#cl_27)">
+		<path fill="#322224" transform="matrix(-0.999687 0.0249974 0.0249974 0.999687 188.75 65.85)" d="M-7 0.88Q-1 0.93000001 7.1999998 2.9100001L9.5500002 1.8099999L7.54 4.4299998Q1 2.53 -7 0.88Z"/>
+		<path fill="none" stroke="#2B2024" stroke-width="0.60000002" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.999687 0.0249974 0.0249974 0.999687 188.75 65.85)" d="M-6 0.40000001Q-0.2 -0.56999999 7.8000002 3.53"/>
+		<path fill="#322224" transform="matrix(-0.999687 0.0249974 0.0249974 0.999687 188.548 57.7525)" d="M-7 1Q-1 -0.80000001 5 -1.3Q8 -1 10 0.60000002Q6 -0.5 1 0.80000001L-6 2L-7 1Z"/>
+		<path fill="none" stroke="#BF6955" stroke-width="0.40000001" stroke-linecap="round" stroke-linejoin="round" transform="matrix(-0.999687 0.0249974 0.0249974 0.999687 188.75 65.85)" d="M3 6L4 4.8000002M5 6L5.8499999 5M7 5.6999998L7.9000001 4.5299997"/>
+		<path fill="#322224" transform="matrix(0.999687 0.0249974 -0.0249974 0.999687 211.25 66.15)" d="M-7 0.88Q-1 0.93000001 7.1999998 2.9100001L9.5500002 1.8099999L7.54 4.4299998Q1 2.53 -7 0.88Z"/>
+		<path fill="none" stroke="#2B2024" stroke-width="0.60000002" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.999687 0.0249974 -0.0249974 0.999687 211.25 66.15)" d="M-6 0.40000001Q-0.2 -0.56999999 7.8000002 3.53"/>
+		<path fill="#322224" transform="matrix(0.999687 0.0249974 -0.0249974 0.999687 211.452 58.0525)" d="M-7 1Q-1 -0.80000001 5 -1.3Q8 -1 10 0.60000002Q6 -0.5 1 0.80000001L-6 2L-7 1Z"/>
+		<path fill="none" stroke="#BF6955" stroke-width="0.40000001" stroke-linecap="round" stroke-linejoin="round" transform="matrix(0.999687 0.0249974 -0.0249974 0.999687 211.25 66.15)" d="M3 6L4 4.8000002M5 6L5.8499999 5M7 5.6999998L7.9000001 4.5299997"/>
+	</g>
+</svg>

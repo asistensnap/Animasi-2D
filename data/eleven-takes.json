@@ -1,0 +1,136 @@
+{
+  "vokal": {
+    "source": "vokal1.mp3",
+    "voice": "Angkasa - Natural, Expressive",
+    "voiceId": "labmySxst4IWfi3FJuBj",
+    "model": "eleven_v4",
+    "cut": [
+      [
+        0.96,
+        1.29
+      ]
+    ],
+    "speed": 1.1,
+    "words": [
+      {
+        "text": "Uji",
+        "start": 0,
+        "end": 0.24
+      },
+      {
+        "text": "vokal.",
+        "start": 0.32,
+        "end": 0.88
+      },
+      {
+        "text": "A,",
+        "start": 1.44,
+        "end": 1.92
+      },
+      {
+        "text": "i,",
+        "start": 2.08,
+        "end": 2.52
+      },
+      {
+        "text": "u,",
+        "start": 2.64,
+        "end": 3.04
+      },
+      {
+        "text": "e,",
+        "start": 3.2,
+        "end": 3.56
+      },
+      {
+        "text": "o.",
+        "start": 3.68,
+        "end": 4.24
+      }
+    ]
+  },
+  "bibir": {
+    "source": "bibir1.mp3",
+    "voice": "Caca - indonesian woman conversational",
+    "voiceId": "pi8zxCKjY8vOSi7umXnz",
+    "model": "eleven_v4",
+    "cut": [
+      [
+        1,
+        1.43
+      ],
+      [
+        2.81,
+        2.97
+      ]
+    ],
+    "speed": 1.08,
+    "words": [
+      {
+        "text": "Bibir",
+        "start": 0,
+        "end": 0.4
+      },
+      {
+        "text": "menutup.",
+        "start": 0.48,
+        "end": 1.12
+      },
+      {
+        "text": "Ma,",
+        "start": 1.6,
+        "end": 2
+      },
+      {
+        "text": "ba,",
+        "start": 2.32,
+        "end": 2.72
+      },
+      {
+        "text": "pa.",
+        "start": 3.04,
+        "end": 3.68
+      }
+    ]
+  },
+  "gerak": {
+    "source": "gerak1.mp3",
+    "voice": "Angkasa - Natural, Expressive",
+    "voiceId": "labmySxst4IWfi3FJuBj",
+    "model": "eleven_v4",
+    "cut": [
+      [
+        0.775,
+        0.95
+      ]
+    ],
+    "speed": 1.09,
+    "words": [
+      {
+        "text": "Tes",
+        "start": 0,
+        "end": 0.24
+      },
+      {
+        "text": "gerak.",
+        "start": 0.32,
+        "end": 0.72
+      },
+      {
+        "text": "Satu,",
+        "start": 1.04,
+        "end": 1.84
+      },
+      {
+        "text": "dua,",
+        "start": 1.92,
+        "end": 2.56
+      },
+      {
+        "text": "tiga!",
+        "start": 2.6,
+        "end": 3.2
+      }
+    ]
+  }
+}

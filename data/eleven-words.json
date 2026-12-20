@@ -1,0 +1,93 @@
+{
+  "vokal": [
+    {
+      "text": "Uji",
+      "start": 0,
+      "end": 0.2182
+    },
+    {
+      "text": "vokal.",
+      "start": 0.2909,
+      "end": 0.8
+    },
+    {
+      "text": "A,",
+      "start": 1.0091,
+      "end": 1.4455
+    },
+    {
+      "text": "i,",
+      "start": 1.5909,
+      "end": 1.9909
+    },
+    {
+      "text": "u,",
+      "start": 2.1,
+      "end": 2.4636
+    },
+    {
+      "text": "e,",
+      "start": 2.6091,
+      "end": 2.9364
+    },
+    {
+      "text": "o.",
+      "start": 3.0455,
+      "end": 3.4818
+    }
+  ],
+  "bibir": [
+    {
+      "text": "Bibir",
+      "start": 0,
+      "end": 0.3704
+    },
+    {
+      "text": "menutup.",
+      "start": 0.4444,
+      "end": 0.9259
+    },
+    {
+      "text": "Ma,",
+      "start": 1.0833,
+      "end": 1.4537
+    },
+    {
+      "text": "ba,",
+      "start": 1.75,
+      "end": 2.1204
+    },
+    {
+      "text": "pa.",
+      "start": 2.2685,
+      "end": 2.787
+    }
+  ],
+  "gerak": [
+    {
+      "text": "Tes",
+      "start": 0,
+      "end": 0.2202
+    },
+    {
+      "text": "gerak.",
+      "start": 0.2936,
+      "end": 0.6606
+    },
+    {
+      "text": "Satu,",
+      "start": 0.7936,
+      "end": 1.5275
+    },
+    {
+      "text": "dua,",
+      "start": 1.6009,
+      "end": 2.1881
+    },
+    {
+      "text": "tiga!",
+      "start": 2.2248,
+      "end": 2.7018
+    }
+  ]
+}
