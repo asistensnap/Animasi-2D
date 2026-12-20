@@ -19,10 +19,19 @@ ctx.filter='blur(1.35px)'
 ctx.drawImage(scene,-3,-2,w+6,h+4)
 ctx.filter='none'
 const still=await loadImage(canvas.toBuffer('image/png'))
-let last={},drift=0
+let last={},drift=0,previousAngle
 function frame(t,draw=true){
  const state=adit.pose(t),c=ctx
  lipSync(state,t)
+ const {upper,forearm,wristTilt}=state.v.hold
+ assert(Math.abs(upper-87)<1e-6 && Math.abs(forearm-Math.hypot(6,84))<1e-6)
+ if(previousAngle!==undefined) assert(Math.abs(wristTilt-previousAngle)<.16)
+ previousAngle=wristTilt
+ const [a,b,d,e,x,y]=state.m.wristL
+ const wx=400*a+317*d+x,wy=400*b+317*e+y
+ assert(a*e-b*d>0,'Reflected wrist')
+ if(t<4.7||t>7.88)assert(wy>288&&wx>365&&Math.abs(wristTilt)<.16,'Rest beside thigh')
+ if(t>5.8&&t<6.7)assert(wy<202&&wristTilt>2,'Phone raised')
  const z=1.01*1480/(2090-state.progress)
  for(const k of ['L','R']){
   const l=state.legs[k],pt=l.shadow||{x:k==='R'?281:371,y:620}

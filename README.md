@@ -6,7 +6,7 @@
 
 Adit berjalan ke kantin, melirik ke samping, lalu mengangkat ponsel untuk menanyakan pembayaran QRIS. Adegan ini berlangsung delapan detik dalam satu pengambilan gambar dari kepala sampai sepatu.
 
-**Status pratinjau.** [V3](LANJUTKAN.md) mengubah genggaman tangan kiri dan arah lengan saat mengangkat ponsel. Gunakan tombol *Detail tangan* di pemutar lokal untuk meninjau gerakannya pada kecepatan 0,5×.
+**Status pratinjau.** [V4 dan panduan kerja](LANJUTKAN.md) memperlihatkan [tangan kiri saat membawa, mengangkat, lalu menurunkan HP](media/tangan-v4.jpg). Gunakan tombol *Detail tangan* di pemutar lokal untuk meninjau gerakannya pada kecepatan 0,5×.
 
 ## Menjalankan animasi
 
@@ -21,7 +21,7 @@ node src/preview.mjs
 
 Buka [pemutar lokal](http://127.0.0.1:47832/) atau buka HTML di folder `out` secara luring. Pemutar mendukung gerak lambat. Server hanya mendengarkan di komputer sendiri, berhenti setelah tiga jam, dan bisa dihentikan lebih cepat dengan Ctrl+C.
 
-- `npm test` menghitung posisi tulang pada 240 frame, menguji titik tumpu telapak kaki dan menghasilkan enam gambar sampel.
+- `npm test` menghitung posisi tulang pada 240 frame, menguji letak pergelangan, panjang lengan, posisi HP dan titik tumpu telapak kaki dan menghasilkan enam gambar sampel.
 - `npm run render` membuat MP4 1920 × 1080 pada 30 fps dengan bunyi langkah dan suasana halaman sekolah.
 - Tanpa berkas suara pribadi, nama hasilnya `out/Adit-Kantin-visual.mp4`. Gerak mulut tetap mengikuti waktu dialog contoh.
 

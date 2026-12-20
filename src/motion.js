@@ -1,7 +1,7 @@
 import {Vector3, PerspectiveCamera, MathUtils} from 'three'
 import {makeRig} from './rig.js'
 import {portrait,neck} from './portrait.js'
-import {phone} from './phone.js'
+import {phone,leftForearm} from './phone.js'
 const {lerp,smoothstep:s,clamp}=MathUtils
 const V=(...p)=>new Vector3(...p)
 const pi=Math.PI
@@ -145,18 +145,26 @@ export function create(atlas,Path){
    // A flexed elbow brings the phone forward in depth before lifting it.
    let wristTilt=.084*trail
    if(k==='L'){
-    // Carry the phone in front of the torso. Lift inward, with the elbow
-    // outside the wrist and the screen facing the actor throughout.
-    const raise=pulse(4.84,5.72,6.87,7.92),beat=pulse(5.94,6.21,6.3,6.64)
-    v.reach=raise
-    q.x+=13+4*raise
-    q.y-=3+3*raise
-    q.z=18+7*raise
-    const dx=-45+17*raise+2*trail,dy=12-50*raise-5*beat+3*trail
-    r.x=q.x+dx;r.y=q.y+dy
-    r.z=q.z+Math.sqrt(84*84-dx*dx-dy*dy)
-    wristTilt=-.61+.51*raise+.07*beat+.025*trail
-    v.gripTurn=1-raise
+    // The actor's LEFT arm is on the right of the picture. Flex the elbow
+    // towards the camera, then bring the wrist inward. Unwind on the return.
+    const lift=pulse(4.77,5.75,6.79,7.87)
+    const beat=pulse(5.95,6.19,6.31,6.64)
+    const settle=pulse(5.46,5.74,5.76,6.01)-pulse(7.49,7.86,7.87,8)
+    const loose=1-lift
+    const arc=4*lift*loose
+    q.x=p.x+11+10*lift+3*arc-2*fwd*loose
+    q.z=(17*fwd+5)*loose+lift*(27+4*beat)
+    q.y=p.y+Math.sqrt(87**2-(q.x-p.x)**2-q.z*q.z)
+    const pitch=.16+.32*lag*loose+1.92*lift+.068*beat
+    const inward=.065*loose-.33*lift-.31*arc-.06*lag*loose
+    const len=elbow.distanceTo(wrist)
+    r.x=q.x+len*Math.sin(inward)
+    r.y=q.y+len*Math.cos(inward)*Math.cos(pitch)
+    r.z=q.z+len*Math.cos(inward)*Math.sin(pitch)
+    v.reach=lift
+    v.gripTurn=arc
+    wristTilt=.015+.044*trail*loose+2.19*lift-.19*arc+.04*beat+.044*settle
+    v.hold={forearm:r.distanceTo(q),upper:q.distanceTo(p),wristTilt}
    }
    m['shoulder'+k]=span(shoulder,elbow,p,proj(q))
    m['elbow'+k]=span(elbow,wrist,proj(q),proj(r),1+r.z/2600)
@@ -173,12 +181,7 @@ export function create(atlas,Path){
    else if(part.bone==='elbowL'){
     c.restore();c.save()
     const a=point(m.elbowL,bones.elbowL),b=point(m.wristL,bones.wristL)
-    c.translate(a.x,a.y);c.rotate(Math.atan2(b.y-a.y,b.x-a.x))
-    const d=b.distanceTo(a)
-    c.lineJoin='round';c.lineWidth=.92;c.strokeStyle='#352125';c.fillStyle='#e6a06d'
-    const arm=new Path('M0 -12 Q14 -14 '+d+' -8 A8 8 0 0 1 '+d+' 8 Q16 15 0 12 A12 12 0 0 1 0 -12Z')
-    c.fill(arm);c.stroke(arm)
-    c.fillStyle='#c77d52';c.fill(new Path('M-5 -10 Q12 -13 '+(d-3)+' -7 Q13 -10 -5 -10Z'))
+    leftForearm(c,Path,a,b,v)
    }
    else if(v.yaw>0 && part.bone==='neck')neck(c,Path,v)
    else if(v.yaw>0 && (part.bone==='head'||part.bone==='fringe'))portrait(c,Path,part,v,draw,()=>rig.drawPart(c,rig.pieces.find(p=>p.name==='17 Ears'),v))
