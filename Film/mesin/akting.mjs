@@ -56,9 +56,13 @@ export const emosi={
 export const DAFTAR_EMOSI=Object.keys(emosi)
 
 // Kedipan tiap 3 sampai 5 detik, tidak pernah serempak antar tokoh.
-export function kedip(t,i){
- const q=t+1.7*i
- return max(P(q%3.83,1.37,1.45,1.49,1.62),P(q%8.19,6.7,6.8,6.84,6.98))
+// Satu kedipan: menutup 0,08 detik, tertutup sekejap, membuka 0,16 detik. u = waktu sejak mata tertutup penuh.
+export const kelopak=u=>P(u,-.09,-.01,.05,.21)
+// lain = detik kedipan lain (saat ekspresi berganti). Kedipan alami yang jaraknya kurang dari 1,2 detik dilewati, supaya tidak berkedip dua kali.
+export function kedip(t,i,lain=[]){
+ const q=t+1.7*i,u=q%3.83-1.47,v=q%8.19-6.82,sepi=x=>!lain.some(k=>Math.abs(k-(t-x))<1.2)
+ const w=(q-v)%3.83-1.47,dekat=Math.min(Math.abs(w),3.83-Math.abs(w))<1.2
+ return max(sepi(u)?kelopak(u):0,!dekat&&sepi(v)?kelopak(v):0)
 }
 
 const bentuk=h=>'mbp'.includes(h)?'M':'fv'.includes(h)?'F':h==='l'?'L':h==='w'?'U':'aiueo'.includes(h)?h.toUpperCase():'S'

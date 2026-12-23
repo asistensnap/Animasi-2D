@@ -4,7 +4,7 @@
 import fs from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {createCanvas,loadImage,Tekstur,Lembar,lukisJaring,petakKotak,garisTulang,duaTulang,bagiAlfa,jarak} from './mesh.mjs'
-const {min,max,abs,sin,cos,atan2,PI,hypot,exp,round,floor}=Math
+const {min,max,abs,sin,cos,atan2,PI,hypot,exp,round,floor,ceil}=Math
 const sat=x=>min(1,max(0,x)),mulus=(a,b,x)=>{const u=sat((x-a)/(b-a));return u*u*(3-2*u)},lerp=(a,b,t)=>a+(b-a)*t
 const AKAR=fileURLToPath(new URL('../../tokoh-anime/',import.meta.url))
 const TANGAN=['lemas','buka','kepal','tunjuk']
@@ -48,37 +48,20 @@ function pasangTulang(J,S,E,W,sudut,s,{lebar=1,bahu=1,cermin=false,tempel=null}=
 }
 
 // ---------- Pose lengan utuh ----------
-// Badan, bahu, lengan dan tangan digambar menyatu untuk tiap gerakan (pose-<nama>.png). Mesin hanya memutar lengan
-// sedikit di bahu, siku dan pergelangan; bobotnya berangsur, jadi tidak ada sambungan yang patah.
-const lingkar=a=>{while(a>PI)a-=2*PI;while(a<-PI)a+=2*PI;return a},batas=(v,m)=>max(-m,min(m,v))
+// Badan, bahu dan lengan digambar menyatu untuk tiap gerakan (pose-<nama>.png) dan TIDAK pernah dilenturkan.
+// Lengan bawah yang boleh bergerak adalah lapisan sendiri (pose-<nama>-lengan<j>.png, dibuat lapis_lengan.py):
+// seluruh lengan bawah berputar kaku di engselnya, jadi baju dan dada tidak ikut tertarik dan lengan tidak bergelombang.
+const petak=(x0,y0,x1,y1,kb,nb)=>{const t=[];for(let r=0;r<nb;r++)for(let k=0;k<kb;k++)t.push([lerp(x0,x1,k/(kb-1)),lerp(y0,y1,r/(nb-1))]);return {titik:t,idx:petakKotak(nb,kb)}}
 function jaringPose(q,B){
- const nb=30,kb=round(nb*q.w/q.h*.95),titik=[],bobot=[]
- for(let r=0;r<nb;r++)for(let k=0;k<kb;k++)titik.push([k/(kb-1)*q.w,r/(nb-1)*q.h])
- const ruas=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],n=dx*dx+dy*dy||1,f=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/n,g=sat(f);return [hypot(p[0]-a[0]-dx*g,p[1]-a[1]-dy*g),f]}
- for(const p of titik)bobot.push([0,1].map(j=>{
-  const s=q.sendi?.[j];if(!s)return null
-  const [S,E,W,H]=s,R=[58,46,56],d=[ruas(p,S,E),ruas(p,E,W),ruas(p,W,[H[0]+(H[0]-W[0])*.25,H[1]+(H[1]-W[1])*.25])]
-  const m=d.map(([x],i)=>exp(-((x/R[i])**2)*1.6)+1e-9),n=m[0]+m[1]+m[2],dekat=1-mulus(1.05,1.75,min(d[0][0]/R[0],d[1][0]/R[1],d[2][0]/R[2]))
-  if(dekat<=0)return null
-  const siku=(m[1]*mulus(-.12,.16,d[1][1])+m[2])/n,tangan=m[2]*mulus(-.25,.25,d[2][1])/n,bahu=max((m[0]*mulus(-.05,.55,d[0][1])+m[1]+m[2])/n,siku)
-  return [bahu*dekat,siku*dekat,tangan*dekat]
- }))
- const arah=q.sendi?.map(s=>s&&[atan2(s[1][1]-s[0][1],s[1][0]-s[0][0]),atan2(s[2][1]-s[1][1],s[2][0]-s[1][0]),atan2(s[3][1]-s[2][1],s[3][0]-s[2][0])])
- return {titik,bobot,idx:petakKotak(nb,kb),arah,x0:B.pos[0]+q.dx*B.s,y0:B.pos[1]+q.dy*B.s,s:q.s*B.s}
-}
-// Sudut mutlak tiap ruas (bahu, siku, tangan) dari pose a menuju pose b.
-const menuju=(a,b,j,k)=>{const x=a.jaring.arah?.[j],y=b.jaring.arah?.[j];if(!x||!y)return [0,0,0];const [u,f,h]=y.map((v,i)=>lingkar(v-x[i])),U=batas(u,.7),F=U+batas(f-u,.95);return [U*k,F*k,(F+batas(h-f,.6))*k]}
-const putarDi=(x,y,P,a)=>{const c=cos(a),s=sin(a),dx=x-P[0],dy=y-P[1];return [P[0]+dx*c-dy*s,P[1]+dx*s+dy*c]}
-// Titik jaring pose sesudah lengan diputar. putar[j] = [bahu, siku, tangan] dalam sudut mutlak.
-function lenturPose(P,putar){
- const s=P.sendi;return P.jaring.titik.map(([x,y],i)=>{
-  let a=x,b=y
-  for(let j=0;j<2;j++){const w=P.jaring.bobot[i][j],q=putar[j];if(!w||!q||!s?.[j])continue
-   ;[a,b]=putarDi(a,b,s[j][2],(q[2]-q[1])*w[2]);[a,b]=putarDi(a,b,s[j][1],(q[1]-q[0])*w[1]);[a,b]=putarDi(a,b,s[j][0],q[0]*w[0])}
-  return [a,b]
+ const letak={x0:B.pos[0]+q.dx*B.s,y0:B.pos[1]+q.dy*B.s,s:q.s*B.s}
+ const lapis=(q.lapis||[]).map(l=>{
+  const [a,b,c,d]=l.kotak,m=petak(a,b,c,d,max(2,ceil((c-a)/7)+1),max(2,ceil((d-b)/7)+1))
+  return {...l,...m,bobot:m.titik.map(([x,y])=>mulus(l.dari,l.dari+l.lebar,(x-l.poros[0])*l.arah[0]+(y-l.poros[1])*l.arah[1]))}
  })
+ return {...petak(0,0,q.w,q.h,2,2),...letak,lapis}
 }
-const ujungPose=(P,j,putar)=>{const s=P.sendi?.[j];if(!s)return null;const q=putar[j]||[0,0,0];let w=putarDi(...s[2],s[1],q[1]-q[0]);w=putarDi(...w,s[0],q[0]);let h=putarDi(...s[3],s[2],q[2]-q[1]);h=putarDi(...h,s[1],q[1]-q[0]);h=putarDi(...h,s[0],q[0]);return {W:w,H:h,S:s[0]}}
+const putarDi=(x,y,P,a)=>{const c=cos(a),s=sin(a),dx=x-P[0],dy=y-P[1];return [P[0]+dx*c-dy*s,P[1]+dx*s+dy*c]}
+const ujungPose=(P,j,sudut)=>{const s=P.sendi?.[j];if(!s)return null;const l=P.jaring.lapis.find(l=>l.j===j),r=p=>l&&sudut?putarDi(...p,l.poros,sudut):p;return {W:r(s[2]),H:r(s[3]),S:s[0]}}
 
 const gudang=new Map()
 // Garis tepi leher pada gambar badan diwarnai kulit; garis leher yang tampak hanya milik kepala.
@@ -139,7 +122,9 @@ export async function muatBoneka(nama,baju='rangka'){
     o.kerah=(x,y)=>{let n=0,m=0;for(let u=-2;u<=2;u+=2)for(let v=-2;v<=2;v+=2){n+=isi(x+u,y+v);const X=x+u*.5|0,Y=y+v*.5|0;m+=X<0||Y<0||X>=e.width||Y>=e.height?0:a[(Y*e.width+X)*4+3]/255}return max(m/9,1-n/9)}
    }else o.kerah=(x,y)=>{const muka=1-mulus(.96,1.03,hypot((x-mx)/rx,(y-my)/ry));if(muka>=1)return 1;let n=0;for(let a=-2;a<=2;a+=2)for(let b=-2;b<=2;b+=2)n+=baju(x+a,y+b);return max(muka,1-n/9)}
   }
-  return o.pose2[n]={...q,nama:n,tek:Tekstur.dariGambar(im),depan:q.depan?Tekstur.dariGambar(await loadImage(dir+'pose-'+n+'-depan.png')):null,jaring:jaringPose(q,R.badan)}
+  const L=q.lapis?.length?q.lapis:null,muat=async(f,olah)=>{let g=await loadImage(dir+'pose-'+n+f+'.png');if(olah&&R.kepala.rahang)g=hapusGarisLeher(g);if(olah&&ubah)g=ubah(g,q);return Tekstur.dariGambar(g)}
+  return o.pose2[n]={...q,nama:n,tek:Tekstur.dariGambar(im),depan:q.depan?await muat('-depan'):null,jaring:jaringPose(q,R.badan),
+   badan:L?await muat('-badan',true):null,depanBadan:L&&q.depan&&q.depanSisa?await muat('-depanbadan'):null,lengan:L?await Promise.all(L.map(l=>muat('-lengan'+l.j))):null}
  }
  const L=R.lengan,K=R.kaki
  o.lengan={};for(const t of TANGAN)o.lengan[t]=jaringTulang(T['lengan-'+t],L.titik,L.h,{bahu:L.titik[0][1]+4,lebar:max(...L.titik.map(p=>p[0]),T['lengan-'+t].w-min(...L.titik.map(p=>p[0])))+6,kolom:9,atas:16,bawah:16})
@@ -227,7 +212,10 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
  const [px,py]=R.pinggang,tinggiBadan=py-R.lehery,cd=p.condong,bk=p.bungkuk,N=20,tulang=[[0,0,mp+cd*.35]]
  for(let i=1;i<=N;i++){const t=i/N,a=mp+cd*lerp(.35,1,mulus(0,.7,t))+bk*mulus(.35,1,t),q=tulang[i-1],d=tinggiBadan/N;tulang.push([q[0]+sin(a)*d,q[1]-cos(a)*d,a])}
  const dasar=panggul(px,py)
+ // Pose gambar: badan atas condong utuh dari pinggul dan bernapas sangat pelan. Tidak ada bagian baju yang melar sendiri.
+ const kaku=!!p.lengan,sudutKaku=kaku?(utuh?0:mp+cd+bk*.5):0,porosKaku=[px,utuh?lantai:py+70],dasarKaku=utuh?[px+p.pinggulX,lantai+p.pinggulY]:panggul(...porosKaku),naik=1+(utuh?.0016:.0034)*p.napas+(p.tegak||0),cK=cos(sudutKaku),sK=sin(sudutKaku)
  const badan=(x,y)=>{
+  if(kaku){const dx=x-porosKaku[0],dy=(y-porosKaku[1])*naik;return [dasarKaku[0]+dx*cK-dy*sK,dasarKaku[1]+dx*sK+dy*cK]}
   if(y>=py+70)return panggul(x,y)
   const t=(py-y)/tinggiBadan
   let q
@@ -326,21 +314,21 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
   })
   lukis(tek,v,o.ibadan)
  }
- // Pose lengan utuh. pl = {kini, lama, ke, balikDari, k, campur, putar:[[..],[..]]}
+ // Pose lengan utuh. pl = {kini, lama, campur, putar:[sudut0,sudut1]}
  const pl=p.lengan,susun=pl&&(()=>{
   const P=o.pose2[pl.kini];if(!P)throw Error('Pose lengan belum dimuat: '+o.nama+' '+pl.kini)
-  const geser=(Q,lain,k)=>[0,1].map(j=>{const a=lain&&k?menuju(Q,lain,j,k):[0,0,0],b=pl.putar?.[j]||[0,0,0],f=Q.bebas?.[j]??0;return a.map((v,i)=>v+b[i]*f)})
-  const daftar=[];if(pl.lama&&pl.campur<1){const Q=o.pose2[pl.lama];daftar.push({P:Q,q:geser(Q,P,.55),alfa:1})}
-  daftar.push({P,q:geser(P,pl.dekat?o.pose2[pl.dekat]:null,pl.k||0),alfa:daftar.length?pl.campur:1});return daftar
+  const daftar=[];if(pl.lama&&pl.campur<1)daftar.push({P:o.pose2[pl.lama],alfa:1})
+  daftar.push({P,alfa:daftar.length?pl.campur:1});return daftar
  })()
- const gambarPose=(depan=false)=>{for(const {P,q,alfa} of susun){
-  const tek=depan?P.depan:P.tek;if(!tek)continue
-  const J=P.jaring,t=lenturPose(P,q),v=new Float32Array(t.length*4)
-  t.forEach(([a,b],i)=>{const x=J.x0+a*J.s,y=J.y0+b*J.s,r=badan(x,y),e=P.utuh?0:mulus(py-40,J.y0+P.h*J.s,y);v[i*4]=r[0]+p.kain*7*e;v[i*4+1]=r[1];v[i*4+2]=J.titik[i][0];v[i*4+3]=J.titik[i][1]})
-  lukisJaring(L,tek.ambil(skala*J.s),kirim(v),J.idx,{warna:terang,alfa})
+ const gambarPose=(depan=false)=>{for(const {P,alfa} of susun){
+  const J=P.jaring,s=J.s,oles=(tek,m,ubah)=>{const v=new Float32Array(m.titik.length*4);m.titik.forEach(([u,w],i)=>{const [a,b]=ubah?ubah(u,w,i):[u,w],r=badan(J.x0+a*s,J.y0+b*s);v[i*4]=r[0];v[i*4+1]=r[1];v[i*4+2]=u-(m.kotak?.[0]||0);v[i*4+3]=w-(m.kotak?.[1]||0)});lukisJaring(L,tek.ambil(skala*s),kirim(v),m.idx,{warna:terang,alfa})}
+  const gerak=P.lengan&&[0,1].some(j=>abs(pl.putar?.[j]||0)>1e-4)
+  if(!gerak){const tek=depan?P.depan:P.tek;if(tek)oles(tek,J);continue}
+  const utama=depan?P.depanBadan:P.badan;if(utama)oles(utama,J)
+  J.lapis.forEach((l,k)=>{if(depan&&!l.depan)return;const a=pl.putar[l.j]||0;oles(P.lengan[k],l,(u,w,i)=>l.bobot[i]?putarDi(u,w,l.poros,a*l.bobot[i]):[u,w])})
  }}
- if(susun){const {P,q}=susun.at(-1);for(const j of[0,1]){const u=ujungPose(P,j,q);if(!u)continue;const f=([x,y])=>badan(P.jaring.x0+x*P.jaring.s,P.jaring.y0+y*P.jaring.s),W=f(u.W),H=f(u.H);lengan[j]={...lengan[j],S:f(u.S),W,H,sudut:atan2(H[1]-W[1],H[0]-W[0])}}}
- const Kp=R.kepala,poros=badan(Kp.pos[0]+Kp.poros[0]*Kp.s,Kp.pos[1]+Kp.poros[1]*Kp.s),lean=tulang[N][2],putarK=p.miring+lean*.35
+ if(susun){const {P}=susun.at(-1);for(const j of[0,1]){const u=ujungPose(P,j,pl.putar?.[j]||0);if(!u)continue;const f=([x,y])=>badan(P.jaring.x0+x*P.jaring.s,P.jaring.y0+y*P.jaring.s),W=f(u.W),H=f(u.H);lengan[j]={...lengan[j],S:f(u.S),W,H,sudut:atan2(H[1]-W[1],H[0]-W[0])}}}
+ const Kp=R.kepala,poros=badan(Kp.pos[0]+Kp.poros[0]*Kp.s,Kp.pos[1]+Kp.poros[1]*Kp.s),lean=kaku?sudutKaku:tulang[N][2],putarK=p.miring+lean*.35
  // hadapKepala 1 = searah badan, -1 = menoleh ke belakang. Di tengah putaran kepala menyempit sedikit.
  const hk=p.hadapKepala??1,hadap=(hk>=0?1:-1)*(.80+.20*min(1,abs(hk)))
  const kepalaDi=(u,w)=>{
@@ -367,12 +355,13 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
   o.jkepala.forEach(([u,w],i)=>{const q=kepalaDi(u,w);v[i*4]=q[0];v[i*4+1]=q[1];v[i*4+2]=u;v[i*4+3]=w})
   lukis(o.T.leher,v,o.ikepala.slice(b0*(kc-1)*6))
  }
+ const kotakSorot=susun?(()=>{const [x,y]=panggul(...pusat),a=[x-300,y-(pusat[1]-R.lehery)-330,0,0,x+300,utuh?lantai:y+110,0,0];kirim(a);return [min(a[0],a[4]),a[1],abs(a[4]-a[0]),a[5]-a[1]]})():undefined
  const tuang=()=>{
   // Lembar tokoh dipindah ke kanvas utama.
   if(L.x1<L.x0||L.y1<L.y0)return
   const w=L.x1-L.x0+1,h=L.y1-L.y0+1,d=L.g.createImageData(w,h)
   for(let y=0;y<h;y++){const a=((y+L.y0)*W+L.x0)*4;d.data.set(L.data.subarray(a,a+w*4),y*w*4)}
-  if(sorot)sorot(d.data,w,h,L.x0,L.y0)
+  if(sorot)sorot(d.data,w,h,L.x0,L.y0,kotakSorot)
   bagiAlfa(d.data,d.data)
   L.g.clearRect(0,0,W,H);L.g.putImageData(d,L.x0,L.y0)
   c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(L.kanvas,L.x0,L.y0,w,h,L.x0,L.y0,w,h);c.restore();L.bersih()

@@ -4,7 +4,8 @@ from PIL import Image,ImageDraw,ImageFilter
 from data_rangka import RANGKA
 from data_kepala import WAJAH
 from data_hapus import HAPUS
-AKAR='D:/Gpt - Animasi 2D/Film/tokoh-anime'
+FILM=__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..')).replace('\\','/')  # folder Film, di mana pun proyek ini disimpan
+AKAR=FILM+'/tokoh-anime'
 def tengah(a,y):
     "Titik tengah siluet pada baris y."
     o=[]

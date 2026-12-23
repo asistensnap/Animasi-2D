@@ -1,0 +1,46 @@
+// Tulisan di atas gambar: subtitle, kartu nama, dan logo. Berkas ini hanya memakai kanvas,
+// jadi mesin film, penyusun video, dan editor di browser menggambar tulisan yang persis sama.
+const {min,max,sin,cos,exp}=Math
+export const W=1920,H=1080
+const sat=x=>min(1,max(0,x)),mulus=(a,b,x)=>{const u=sat((x-a)/(b-a));return u*u*(3-2*u)}
+
+// Tulisan di layar
+// Tambahan dari editor (boleh kosong): warna, besar (1 = biasa), x dan y = letak garis bawah teks.
+export function subtitle(c,ucapan,t){
+ const u=ucapan.findLast(u=>t>=u.a-.02&&t<(u.sampai??u.b+.25));if(!u)return
+ const s=u.besar??1,X=u.x??W/2,Y=u.y??H-70
+ c.save();c.font=`600 ${50*s}px Bahnschrift, Arial`;c.textAlign='center';c.textBaseline='alphabetic';c.lineJoin='round'
+ const baris=[];for(const p of String(u.teks).split('\n')){baris.push('');for(const k of p.split(' ')){const g=baris.at(-1)?baris.at(-1)+' '+k:k;if(baris.at(-1)&&c.measureText(g).width>1180*Math.max(1,s*.8))baris.push(k);else baris[baris.length-1]=g}}
+ const a=sat((t-u.a+.02)/.08);c.globalAlpha=a
+ baris.forEach((b,i)=>{const y=Y-(baris.length-1-i)*62*s;c.lineWidth=13*s;c.strokeStyle='rgba(14,12,20,.92)';c.strokeText(b,X,y);c.fillStyle=u.warna||(u.siapa==='Sutradara'?'#ffe27a':'#ffffff');c.fillText(b,X,y)})
+ c.restore()
+}
+const memantul=t=>t<=0?0:1-exp(-9*t)*cos(15*t)
+export function kartuNama(c,{nama,peran,a,b,x,y,ikon,besar=1},t){
+ if(t<a||t>b+.25)return
+ const m=memantul(t-a),k=t>b?1-mulus(b,b+.22,t):1,s=max(.001,m*k)
+ c.save();c.translate(x,y);c.rotate(-.035+.05*(1-min(1,m)));c.scale(s*besar,s*besar)
+ c.font='700 78px "Arial Rounded MT Bold", Bahnschrift';const l1=c.measureText(nama).width;c.font='600 38px Bahnschrift, Arial';const l2=c.measureText(peran).width,l=max(l1,l2)+96+(ikon?96:0)
+ const kotak=(X,Y,w,h,r)=>{c.beginPath();c.roundRect(X,Y,w,h,r)}
+ kotak(8,12,l,170,30);c.fillStyle='rgba(12,14,34,.55)';c.fill()
+ kotak(0,0,l,170,30);c.fillStyle='#16244f';c.fill();c.lineWidth=7;c.strokeStyle='#ffc52e';c.stroke()
+ kotak(0,112,l,58,[0,0,30,30]);c.fillStyle='#ffc52e';c.fill()
+ const tx=48+(ikon?96:0);c.textBaseline='alphabetic';c.font='700 78px "Arial Rounded MT Bold", Bahnschrift';c.fillStyle='#fff';c.fillText(nama,tx,86);c.font='600 38px Bahnschrift, Arial';c.fillStyle='#16244f';c.fillText(peran,tx,154)
+ if(ikon){c.save();c.translate(78,58);ikon(c,t-a);c.restore()}
+ c.restore()
+}
+export const ikon={
+ cctv(c,t){c.rotate(.16*sin(t*2.6));c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#0b1430';c.fillStyle='#eef3fb';c.beginPath();c.roundRect(-40,-20,66,36,9);c.fill();c.stroke();c.fillStyle='#8fa7cf';c.beginPath();c.roundRect(20,-16,18,28,5);c.fill();c.stroke();c.fillStyle='#0b1430';c.beginPath();c.arc(30,-2,6,0,7);c.fill();c.fillStyle=t%1<.5?'#ff3b3b':'#7a1f1f';c.beginPath();c.arc(-26,-2,6,0,7);c.fill();c.beginPath();c.moveTo(-8,18);c.lineTo(-8,34);c.stroke()},
+ paket(c,t){c.rotate(-.06+.05*sin(t*3));c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#0b1430';c.fillStyle='#c98d4f';c.beginPath();c.roundRect(-36,-26,72,54,6);c.fill();c.stroke();c.fillStyle='#f3dfb4';c.fillRect(-8,-26,16,54);c.strokeRect(-8,-26,16,54)}
+}
+// Logo di pojok. Muncul halus sekali di awal, lalu hanya bergoyang sangat pelan supaya penonton tetap melihat filmnya.
+// a = detik logo mulai tampil, x dan y = pojok kanan atasnya, diam = tanpa goyangan.
+let LOGO=null
+export const LOGO_BESAR=142
+export const pasangLogo=im=>{LOGO=im}
+const pelan=u=>{u=sat(u);return u*u*u*(u*(u*6-15)+10)}
+export function logo(c,t,{besar=LOGO_BESAR,x=W-34,y=24,a=0,diam=false}={}){
+ if(!LOGO)return
+ const d=t-a,u=pelan(d/.8),g=diam?0:u,s=(.82+.18*u)*(1+.010*g*sin(d*1.1))
+ c.save();c.globalAlpha=.97*pelan(d/.5);c.translate(x-besar/2,y+besar*.46-(1-u)*besar*.30);c.rotate(.022*g*sin(d*.9));c.scale(s,s);c.imageSmoothingQuality='high';c.drawImage(LOGO,-besar/2,-besar*.46,besar,besar);c.restore()
+}

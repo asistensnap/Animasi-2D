@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editor Film Baget</title>
+<link rel="icon" href="/bahan/logo-2d.png">
+<link rel="stylesheet" href="/aplikasi/gaya.css">
+</head>
+<body>
+<header id="atas">
+ <div class="merek"><img src="/bahan/logo-2d.png" alt=""><div><b id="judul">Editor Film</b><span id="simpan">Memuat…</span></div></div>
+ <div class="tengah">
+  <button id="urung" class="ikon" data-ikon="urung" title="Batalkan langkah terakhir (Ctrl+Z)" aria-label="Batalkan"></button>
+  <button id="ulang" class="ikon" data-ikon="ulang" title="Ulangi langkah (Ctrl+Y)" aria-label="Ulangi"></button>
+ </div>
+ <div class="kanan">
+  <button id="keawal" class="polos" title="Buang semua editan dan mulai dari versi Claude">Kembali ke awal</button>
+  <button id="ekspor" class="utama">Ekspor video</button>
+ </div>
+</header>
+<main>
+ <aside id="kiri">
+  <nav id="tab" role="tablist"></nav>
+  <div id="isikiri"></div>
+ </aside>
+ <section id="layar">
+  <div id="bingkai"><canvas id="kanvas" width="1280" height="720" aria-label="Gambar film"></canvas><div id="tunggu">Menyiapkan film…</div></div>
+  <div id="kendali">
+   <span id="jam">00:00.0</span>
+   <div>
+    <button class="ikon" id="keawalfilm" data-ikon="awal" title="Ke awal film (Home)" aria-label="Ke awal"></button>
+    <button class="ikon" id="mundur" data-ikon="mundur" title="Mundur 1 gambar (←)" aria-label="Mundur satu gambar"></button>
+    <button id="putar" data-ikon="putar" title="Putar atau berhenti (Spasi)" aria-label="Putar"></button>
+    <button class="ikon" id="maju" data-ikon="maju" title="Maju 1 gambar (→)" aria-label="Maju satu gambar"></button>
+    <button class="ikon" id="penuh" data-ikon="penuh" title="Layar penuh (F)" aria-label="Layar penuh"></button>
+   </div>
+   <span id="panjang">00:00.0</span>
+  </div>
+ </section>
+ <aside id="kanan"></aside>
+</main>
+<section id="bawah">
+ <div id="alat">
+  <button id="potong" data-ikon="potong" title="Potong di garis merah (S)">Potong</button>
+  <button id="hapus" data-ikon="hapus" title="Hapus yang dipilih (Delete)">Hapus</button>
+  <button id="ganda" data-ikon="ganda" title="Gandakan yang dipilih (Ctrl+D)">Gandakan</button>
+  <button id="catat" data-ikon="catat" title="Tulis catatan revisi di garis merah (N)">Catatan</button>
+  <i></i>
+  <button id="ikat" class="saklar" data-ikon="ikat" title="Kalau menyala, suara dan teks ikut bergeser bersama gambarnya">Ikut gambar</button>
+  <button id="magnet" class="saklar" data-ikon="magnet" title="Kalau menyala, potongan menempel ke tepi potongan lain">Menempel</button>
+  <i class="renggang"></i>
+  <button id="muat" class="polos" title="Lihat seluruh film di garis waktu">Lihat semua</button>
+  <button class="ikon" id="kecil" data-ikon="kurang" title="Perkecil garis waktu" aria-label="Perkecil"></button>
+  <input id="besar" type="range" min="0" max="100" value="40" aria-label="Besar garis waktu">
+  <button class="ikon" id="lebar" data-ikon="tambah" title="Perbesar garis waktu" aria-label="Perbesar"></button>
+ </div>
+ <div id="waktu">
+  <div id="kepala"></div>
+  <div id="gulung"><div id="bidang"><canvas id="mistar" height="26"></canvas><div id="trek"></div><div id="tempel"></div><div id="jarum"><span></span></div></div></div>
+ </div>
+</section>
+<div id="pesan" role="status"></div>
+<dialog id="kotak"></dialog>
+<script type="module" src="/aplikasi/aplikasi.js"></script>
+</body>
+</html>

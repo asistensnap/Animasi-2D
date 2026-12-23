@@ -1,7 +1,8 @@
 # Menanam helm ke semua gambar kepala Joko, hasilnya baju baru 'rangka-kurir-helm'.
 import json,shutil,os,glob,numpy as np
 from PIL import Image,ImageFilter
-D='D:/Gpt - Animasi 2D/Film/tokoh-anime/Joko/potongan/';B='D:/Gpt - Animasi 2D/Film/bahan/properti/'
+FILM=__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..')).replace('\\','/')  # folder Film, di mana pun proyek ini disimpan
+D=FILM+'/tokoh-anime/Joko/potongan/';B=FILM+'/bahan/properti/'
 kiri,atas,kanan=100,70,90;k=1.15;ax,ay,bx,by=345,245,322,232
 os.makedirs(D+'helm',exist_ok=True);T=D+'rangka-kurir-helm/';shutil.copytree(D+'rangka-kurir',T,dirs_exist_ok=True)
 def tempel(n,uk):

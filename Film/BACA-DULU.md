@@ -15,6 +15,18 @@ Tombol 2, 3 dan 4 selalu memakai episode yang naskahnya **terakhir disimpan**. H
 
 Lama kerja di komputer ini, untuk film 46 detik: coba 47 detik, penuh sekitar 2 menit.
 
+## Mengedit film yang sudah jadi
+
+Klik dua kali **BUKA-EDITOR.cmd** di folder `Film`. Tampilannya seperti CapCut: gambar di atas, garis waktu di bawah.
+
+- Potong, geser, pendekkan, percepat dan zoom gambar. Suara dan teks ikut bergeser.
+- Ganti transisi, subtitle, kartu nama, letak logo, dan keras tiap suara.
+- Tambah suara dari perpustakaan, atau video, foto dan suara dari PC.
+- Tulis **Catatan** di detik yang mau direvisi. Claude dan Codex bisa membacanya langsung.
+- **Ekspor video** menyimpan hasilnya di folder `hasil` episode dengan tambahan nama `-edit`. Pilihannya 1080p, 2K, dan ukuran ringan.
+
+Semua editan tersimpan sendiri dan film aslinya tidak berubah.
+
 ## Contoh naskah
 
 ```
