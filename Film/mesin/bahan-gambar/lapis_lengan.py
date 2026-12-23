@@ -10,11 +10,24 @@ AKAR=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','tokoh-an
 DAFTAR=[('BuYati','rangka',n,j,'E') for n,j in(('lihat',1),('tiga',1),('mana',0),('mana',1),('kibas',0),('kaget',1),('tunjuk',0))]
 DAFTAR+=[('Sutradara','rangka',n,1,'E') for n in('dengar','lepas','jelas','acung','satu','catat')]
 DAFTAR+=[('Joko','rangka-kurir-helm','bayar',1,'W'),('Joko','rangka-kurir-helm','pangku',0,'W')]
+# Menit 2: python lapis_lengan.py m2 [lembar-periksa.jpg]. Titik bahu, siku, pergelangan, ujung tangan ditulis di sini juga.
+M2={
+ ('MpokOneng','duduk-sapa'):{0:([168,287],[111,579],[87,327],[61,178],'E')},
+ ('MpokOneng','duduk-tiga'):{0:([130,287],[75,584],[52,335],[55,190],'E')},
+ ('PakDarmo','duduk-permisi'):{1:([459,207],[515,405],[562,225],[565,75],'E')},
+ ('Alin','duduk-kibas'):{1:([357,163],[395,385],[437,195],[465,60],'W')},
+ ('Joni','duduk-sini'):{1:([485,153],[543,375],[686,261],[800,217],'W')},
+ ('Joni','duduk-ambil'):{0:([200,150],[165,400],[132,308],[15,280],'W')},
+ ('Joni','duduk-bangga'):{1:([450,150],[520,380],[585,190],[575,100],'W')},
+ ('Joni','masadepan'):{1:([340,240],[460,240],[592,112],[680,45],'W')},
+ ('Samsul','pasrah'):{0:([130,170],[130,380],[142,302],[80,275],'W'),1:([540,170],[590,380],[628,298],[715,290],'W')},
+ ('Samsul','tanya'):{1:([440,140],[540,350],[557,212],[572,80],'W')},
+}
 def ruas(X,Y,a,b):
     d=np.subtract(b,a).astype(float);n=d@d or 1;f=((X-a[0])*d[0]+(Y-a[1])*d[1])/n;g=np.clip(f,0,1);return np.hypot(X-a[0]-d[0]*g,Y-a[1]-d[1]*g),f
 def kulit(c):
     r,g,b=[c[...,i].astype(int) for i in range(3)];return (r>135)&(r-g>18)&(r-g<92)&(r-b>32)&(r-b<135)&(g>75)
-def lapis(im,s,engsel,diBadan=False):
+def lapis(im,s,engsel,diBadan=False,batas=None):
     a=np.asarray(im);h,w=a.shape[:2];Y,X=np.mgrid[:h,:w];S,E,W,H=[np.array(p,float) for p in s]
     ada=a[...,3]>40;gelap=ada&(a[...,:3].max(-1)<92);isi=ada&~gelap
     dE,fE=ruas(X,Y,E,W);dH,_=ruas(X,Y,W,H+(H-W)*(.9 if engsel=='E' else .25));dekat=(dE<62)|(dH<95)
@@ -39,6 +52,8 @@ def lapis(im,s,engsel,diBadan=False):
     if engsel=='W':  # ritsleting dan garis abu-abu jaket di sela jari bukan bagian tangan
         c=a[...,:3].astype(int);abu=ada&(c.max(-1)-c.min(-1)<30)&(c.max(-1)>70)&(c.max(-1)<215);k&=~nd.binary_dilation(nd.binary_opening(abu,iterations=1),iterations=4)
         k=nd.binary_opening(k,iterations=2);lb5,_=nd.label(k);uk5=np.bincount(lb5.ravel());uk5[0]=0;k=lb5==uk5.argmax()
+    if batas is not None:  # menit 2: hanya telapak di luar garis manset yang bergerak, lengan baju tetap di badan
+        u=(H-W)/np.linalg.norm(H-W);k&=((X-W[0])*u[0]+(Y-W[1])*u[1]>batas)&(dH<120);lb5,_=nd.label(k);uk5=np.bincount(lb5.ravel());uk5[0]=0;k=lb5==uk5.argmax()
     dalam=np.zeros((h,w),bool)
     if engsel=='E':
         # Lengan bawah dipisah dari lengan atas menurut garis tintanya, bukan garis lurus, supaya ibu jari dan telapak tetap utuh.
@@ -75,13 +90,17 @@ def lapis(im,s,engsel,diBadan=False):
     P=E if engsel=='E' else W;ar=v
     return badan,lengan,{'j':0,'kotak':z,'poros':[round(float(p),1) for p in P],'arah':[round(float(p),4) for p in ar],'dari':dari,'lebar':round(float(lebar),1)}
 def main():
-    lihat=[];kerja={}
-    for tk,bj,n,j,en in DAFTAR:kerja.setdefault((tk,bj,n),[]).append((j,en))
+    lihat=[];kerja={};m2='m2' in sys.argv;daftar=DAFTAR
+    if m2:
+        sys.argv.remove('m2');daftar=[(t,'rangka',n,j,q[4]) for (t,n),L in M2.items() for j,q in L.items()]
+        for (t,n),L in M2.items():
+            f=os.path.join(AKAR,t,'potongan','rangka','pose.json');J=json.load(open(f));J[n]['sendi']=[list(L[j][:4]) if j in L else None for j in(0,1)];json.dump(J,open(f,'w'),indent=1)
+    for tk,bj,n,j,en in daftar:kerja.setdefault((tk,bj,n),[]).append((j,en))
     for (tk,bj,n),L in kerja.items():
         D=os.path.join(AKAR,tk,'potongan',bj,'');J=json.load(open(D+'pose.json'));im=Image.open(D+f'pose-{n}.png').convert('RGBA');q=J[n];q['lapis']=[];bd=np.asarray(im).copy();dp=None
         if os.path.exists(D+f'pose-{n}-depan.png'):dp=np.asarray(Image.open(D+f'pose-{n}-depan.png').convert('RGBA')).copy()
         for j,en in L:
-            b,l,g=lapis(im,q['sendi'][j],en,tk=='Joko' and n=='pangku');g['j']=j;hapus=b[...,3]<np.asarray(im)[...,3];beda=(b!=np.asarray(im)).any(-1);bd[beda]=b[beda]
+            b,l,g=lapis(im,q['sendi'][j],en,tk=='Joko' and n=='pangku',-16 if m2 and en=='W' else None);g['j']=j;hapus=b[...,3]<np.asarray(im)[...,3];beda=(b!=np.asarray(im)).any(-1);bd[beda]=b[beda]
             z=g['kotak'];Image.fromarray(l).crop(z).save(D+f'pose-{n}-lengan{j}.png')
             if dp is not None:  # lapisan depan (di atas meja atau paket): bagian lengan ini ikut dipisah
                 m=(l[...,3]>0)&(dp[...,3]>0);g['depan']=bool(m.sum()>200);dp[m,3]=0;lb,_=nd.label(dp[...,3]>30);uk=np.bincount(lb.ravel());uk[0]=0;dp[(lb>0)&(uk[lb]<1200)|(lb==0),3]=0

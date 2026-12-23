@@ -10,7 +10,11 @@ LEMBAR={
  'duduk-lorong':('duduk',[('Romi','rangka','kartu',0),('Alin','rangka','kartu',0),None,('Samsul','rangka','kartu',1)]),
  'berdiri-lorong':('berdiri',[('BangUsman','rangka','kartu',0),('PakDarmo','rangka','kartu',0),('BuMaya','rangka','kartu',0),('MpokOneng','rangka','kartu',0),('Joni','rangka','kartu',1)]),
  'joko-paket':('duduk',[('Joko','rangka-kurir-helm','pangku',0),'paket']),
+ 'kursi-m2':('berdirikopi',['kursi-MpokOneng','kursi-PakDarmo','kursi-Alin',('PakDarmo','rangka','kopi',0)]),
+ 'berdua-m2':('teriak',['kursi-berdua',('Samsul','rangka','pasrah',0)]),
 }
+# Pose yang bahunya miring jauh dari pose acuan: s, dx, dy dihitung dari lebar dan letak leher.
+TETAP={('Samsul','teriak'):(.86,-148.,-151.)}
 def potongan(p,n):
     w,al=kunci(baca(B('_lembar-bersama/'+p+'.jpg')));lb,besar,sisa=komponen(al,9000);besar=sorted(sorted(besar,key=lambda k:-k['luas'])[:n],key=lambda k:k['x0']);assert len(besar)==n,(p,len(besar))
     milik={k['id']:i for i,k in enumerate(besar)}
@@ -43,6 +47,7 @@ if __name__=='__main__':
         nama,isi=LEMBAR[p]
         for q,(w,al) in zip(isi,potongan(p,len(isi))):
             if q is None:continue
+            if str(q).startswith('kursi-'):Image.fromarray(np.dstack([w,al*255]).clip(0,255).round().astype(np.uint8)).save(AKAR+f'/../bahan/properti/{q}.png');print(q,al.shape);continue
             if q=='paket':Image.fromarray(np.dstack([w,al*255]).clip(0,255).round().astype(np.uint8)).save(AKAR+'/../bahan/properti/paket-pipih.png');print('paket',al.shape);continue
             n,rk,acuan,balik=q;d=B(f'{n}/potongan/{rk}/');J=json.load(open(d+'pose.json'));A=J[acuan]
             if balik:w,al=w[:,::-1],al[:,::-1]
@@ -50,5 +55,6 @@ if __name__=='__main__':
             sol=np.where((al>.5).any(1))[0][-1];x=np.where((al[int(sol-.10*al.shape[0]):sol+1]>.5).any(0))[0]
             Image.fromarray(np.dstack([w,al*255]).clip(0,255).round().astype(np.uint8)).save(d+f'pose-{nama}.png',compress_level=3)
             J[nama]=dict(s=round(float(s*A['s']),4),dx=round(float(A['dx']+dx*A['s']),1),dy=round(float(A['dy']+dy*A['s']),1),w=al.shape[1],h=al.shape[0],utuh=True,tapak=[float((x[0]+x[-1])/2),float(sol)])
+            if (n,nama) in TETAP:J[nama].update(zip(('s','dx','dy'),TETAP[n,nama]))
             if acuan=='kartu':J[nama]['kartu']=kartu(w,al)
             json.dump(J,open(d+'pose.json','w'),indent=1);print(n,nama,'selisih %.1f'%e,J[nama],flush=True)

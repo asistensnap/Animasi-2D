@@ -58,7 +58,7 @@ function jaringPose(q,B){
   const [a,b,c,d]=l.kotak,m=petak(a,b,c,d,max(2,ceil((c-a)/7)+1),max(2,ceil((d-b)/7)+1))
   return {...l,...m,bobot:m.titik.map(([x,y])=>mulus(l.dari,l.dari+l.lebar,(x-l.poros[0])*l.arah[0]+(y-l.poros[1])*l.arah[1]))}
  })
- return {...petak(0,0,q.w,q.h,2,2),...letak,lapis}
+ return {...(q.duduk?petak(0,0,q.w,q.h,3,ceil(q.h/14)+1):petak(0,0,q.w,q.h,2,2)),...letak,lapis}
 }
 const putarDi=(x,y,P,a)=>{const c=cos(a),s=sin(a),dx=x-P[0],dy=y-P[1];return [P[0]+dx*c-dy*s,P[1]+dx*s+dy*c]}
 const ujungPose=(P,j,sudut)=>{const s=P.sendi?.[j];if(!s)return null;const l=P.jaring.lapis.find(l=>l.j===j),r=p=>l&&sudut?putarDi(...p,l.poros,sudut):p;return {W:r(s[2]),H:r(s[3]),S:s[0]}}
@@ -83,50 +83,77 @@ function hapusGarisLeher(im){
 }
 // Besar kepala terhadap badan. Gambar aslinya ada yang berkepala terlalu besar, jadi disamakan: tinggi kepala dengan rambut sekitar 28 sampai 30 cm.
 const BESAR_KEPALA={'Alin/rangka':.83,'Joko/rangka-kurir-helm':.81}
-export async function muatBoneka(nama,baju='rangka'){
- const kunci=nama+'/'+baju
+const PAD_LEHER=120 // sama dengan PAD di leher_menyatu.py
+function buangUjung(im,hapus){
+ if(!hapus)return im
+ const a=createCanvas(im.width,im.height),g=a.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,im.height)
+ const b=createCanvas(im.width,im.height),h=b.getContext('2d');h.drawImage(hapus,0,0);const m=h.getImageData(0,0,im.width,im.height).data
+ for(let i=0;i<m.length;i+=4)if(m[i])d.data[i+3]*=1-m[i]/255
+ g.putImageData(d,0,0);return a
+}
+// menyatu: leher milik badan saja, kepala dipotong tepat di garis rahang (bahan-gambar/leher_menyatu.py). Pakai ini untuk semua tokoh baru.
+// salinan: tokoh yang sama dengan batas kerah sendiri, misalnya saat berdiri dan duduk. cermin: kepala menoleh ke arah sebaliknya sepanjang bidikan.
+export async function muatBoneka(nama,baju='rangka',{salinan='',cermin=false,menyatu=false}={}){
+ const kunci=nama+'/'+baju+'/'+salinan+(menyatu?'/menyatu':'')
  if(gudang.has(kunci))return gudang.get(kunci)
  const dir=AKAR+nama+'/potongan/'+baju+'/',R=JSON.parse(fs.readFileSync(dir+'rangka.json','utf8')),T={}
- const bk=BESAR_KEPALA[kunci];if(bk){const K=R.kepala;K.pos=[0,1].map(i=>K.pos[i]+K.poros[i]*K.s*(1-bk));K.s*=bk}
+ const bk=BESAR_KEPALA[nama+'/'+baju];if(bk){const K=R.kepala;K.pos=[0,1].map(i=>K.pos[i]+K.poros[i]*K.s*(1-bk));K.s*=bk}
  for(const n of ['badan','bawah','kaki',...TANGAN.map(t=>'lengan-'+t)])T[n]=Tekstur.dariGambar(await loadImage(dir+n+'.png'))
  if(fs.existsSync(dir+'bahu.png'))T.bahu=Tekstur.dariGambar(await loadImage(dir+'bahu.png'))
  const it=await loadImage(dir+'leher.png'),ct=createCanvas(it.width,it.height),gt=ct.getContext('2d');gt.drawImage(it,0,0);const topeng=gt.getImageData(0,0,it.width,it.height).data
- const wajah={},dirK=AKAR+nama+'/potongan/'
- const kepala=async sel=>wajah[sel]??=await (async()=>{
-  const im=await loadImage(dirK+(R.kepala.folder||'')+'kepala-'+sel+'.png'),c=createCanvas(im.width,im.height),g=c.getContext('2d')
+ const wajah={},dirK=AKAR+nama+'/potongan/',folderK=menyatu?'menyatu/':R.kepala.folder||'',dirW=dirK+folderK
+ // Ekspresi yang punya versi tanpa mulut (bahan-gambar/wajah_polos.py) ikut memuat versi itu dan bentuk bibirnya, dipakai saat bicara.
+ const kepala=async sel=>{if(!sel.endsWith('-polos')&&!wajah[sel+'-polos']&&fs.existsSync(dirW+'kepala-'+sel+'-polos.png')){await kepalaSatu(sel+'-polos');for(const b of ['b1','b2','b3','b4','b5'])wajah['mulut-'+b]??=Tekstur.dariGambar(await loadImage(dirW+'mulut-'+b+'.png'))}
+  if(sel==='b2'&&R.kepala.bibir&&!wajah['b1-tanpa']&&fs.existsSync(dirW+'kepala-b1-tanpa.png')){await kepalaSatu('b1-tanpa');for(const b of ['b2','b3','b4','b5'])wajah['bibir-'+b]=Tekstur.dariGambar(await loadImage(dirW+'bibir-'+b+'.png'))}
+  return kepalaSatu(sel)}
+ const kepalaSatu=async sel=>wajah[sel]??=await (async()=>{
+  if(menyatu&&!fs.existsSync(dirW+'kepala-'+sel+'.png'))throw Error('Wajah '+nama+' '+sel+' belum punya versi tanpa leher. Tambahkan garis rahangnya di mesin/bahan-gambar/leher_menyatu.py lalu jalankan.')
+  const im=await loadImage(dirW+'kepala-'+sel+'.png'),c=createCanvas(im.width,im.height),g=c.getContext('2d')
   if(R.kepala.balik){g.translate(im.width,0);g.scale(-1,1)}
   g.drawImage(im,0,0);g.setTransform(1,0,0,1,0,0)
+  if(menyatu)return Tekstur.dariGambar(c)
   // Leher di atas kulit badan memudar, di atas kerah dibuang (leher.png dari siapkan.py). Rambut tetap utuh.
   const [x0,x1,y0]=R.kepala.leher,d=g.getImageData(0,0,im.width,im.height),utuh=R.kepala.rambutLeher
-  if(!o.T.leher){const e=createCanvas(im.width,im.height);e.getContext('2d').putImageData(d,0,0);o.T.leher=Tekstur.dariGambar(e)}
-  for(let y=max(0,floor(y0)-60);y<im.height;y++)for(let x=max(0,floor(x0));x<=min(im.width-1,x1);x++){
-   const i=(y*im.width+x)*4,f=min(topeng[i]/255,o.kerah?o.kerah(x,y):1);if(f>=1)continue
+  // dagu-<ekspresi>.png (bahan-gambar/dagu_utuh.py): bagian dagu yang tidak boleh ikut memudar, supaya garisnya tidak putus di atas kerah.
+  const pd=dir+'dagu-'+sel.replace('-polos','')+'.png';let dagu=null;if(fs.existsSync(pd)){const e=createCanvas(im.width,im.height),q=e.getContext('2d');q.drawImage(await loadImage(pd),0,0);dagu=q.getImageData(0,0,im.width,im.height).data}
+  if(!sel.endsWith('-polos')){/* tiap ekspresi memakai lehernya sendiri, supaya garis rahang wajah lain tidak mengintip */const e=createCanvas(im.width,im.height);e.getContext('2d').putImageData(d,0,0);o.leher[sel]=Tekstur.dariGambar(e)}
+  const lk=im.width,tk=im.height,xa=min(lk-1,x1);for(let y=max(0,floor(y0)-60);y<tk;y++)for(let x=max(0,floor(x0));x<=xa;x++){
+   const i=(y*lk+x)*4,f=max(dagu?dagu[i]/255:0,min(topeng[i]/255,o.kerah?o.kerah(x,y):1));if(f>=1)continue
    const r=d.data[i],h=d.data[i+1],b=d.data[i+2]
    if(R.kepala.leherKulit&&!(r>185&&r-h<72&&h>125||h>r-14&&h>110))continue
-   if(utuh&&r+h+b<230&&utuh[y*im.width+x])continue
+   if(utuh&&r+h+b<230&&utuh[y*lk+x])continue
    d.data[i+3]*=f
   }
   g.putImageData(d,0,0)
   return Tekstur.dariGambar(c)
  })()
- const o={nama,R,T,kepala,wajah,skala:R.cm/ (R.tinggi-60)}
+ // Wajah yang arah kepalanya berbeda dari b6 (mata tertutup) tidak berkedip: kelopaknya akan meleset dan kacamatanya berbayang.
+ const D=menyatu&&fs.existsSync(dirW+'dagu.json')?JSON.parse(fs.readFileSync(dirW+'dagu.json','utf8')):{},tanpaKedip=new Set(Object.keys(D).filter(n=>D.b6&&hypot(D[n][0]-D.b6[0],D[n][1]-D.b6[1])>20))
+ const o={nama,R,T,kepala,wajah,tanpaKedip,menyatu,leher:{},skala:R.cm/ (R.tinggi-60)}
  // Pose lengan utuh dimuat bila diminta: await o.pose('pangku'), lalu o.pose2.pangku siap dipakai.
  const DP=fs.existsSync(dir+'pose.json')?JSON.parse(fs.readFileSync(dir+'pose.json','utf8')):null
+ o.kursi=DP?._kursi||null // letak kursi pada pose duduk utuh (bahan-gambar/duduk_utuh.py)
  o.pose2={};o.pose=async(n,ubah)=>{
   if(o.pose2[n])return o.pose2[n];if(!DP?.[n])throw Error('Pose lengan tidak ada: '+nama+' '+n)
   const q=DP[n];let im=await loadImage(dir+'pose-'+n+'.png');if(R.kepala.rahang)im=hapusGarisLeher(im);if(ubah)im=ubah(im,q)
-  if(!o.kerah){ // kerah, handuk atau baju selalu di depan leher kepala, tetapi tidak pernah menutup dagu
-   const k=createCanvas(im.width,im.height),g=k.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,im.height).data,B=R.badan,K=R.kepala,J={x:B.pos[0]+q.dx*B.s,y:B.pos[1]+q.dy*B.s,s:q.s*B.s}
-   const baju=(x,y)=>{x=round((K.pos[0]+x*K.s-J.x)/J.s);y=round((K.pos[1]+y*K.s-J.y)/J.s);if(x<0||y<0||x>=im.width||y>=im.height)return 0;const i=(y*im.width+x)*4,r=d[i],h=d[i+1],b=d[i+2];return d[i+3]>150&&!(r>150&&r-h>25&&r-h<88&&r-b>40&&r-b<128)?1:0}
+  // Leher menyatu: ujung leher badan yang bergaris potong dibuang, sambungannya ke atas digambar di belakang badan.
+  const adaHapus=menyatu&&fs.existsSync(dir+'pose-'+n+'-hapus.png'),hapus=adaHapus?await loadImage(dir+'pose-'+n+'-hapus.png'):null
+  if(menyatu)im=buangUjung(im,hapus)
+  if(!o.kerah&&!menyatu){ // kerah, handuk atau baju selalu di depan leher kepala, tetapi tidak pernah menutup dagu
+   const lebar=im.width,tinggi=im.height,k=createCanvas(lebar,tinggi),g=k.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,im.width,im.height).data,B=R.badan,K=R.kepala,J={x:B.pos[0]+q.dx*B.s,y:B.pos[1]+q.dy*B.s,s:q.s*B.s}
+   const baju=(x,y)=>{if(cermin)x=2*K.poros[0]-x;x=round((K.pos[0]+x*K.s-J.x)/J.s);y=round((K.pos[1]+y*K.s-J.y)/J.s);if(x<0||y<0||x>=lebar||y>=tinggi)return 0;const i=(y*lebar+x)*4,r=d[i],h=d[i+1],b=d[i+2];return d[i+3]>150&&!(r>150&&r-h>25&&r-h<88&&r-b>40&&r-b<128)?1:0}
    const mx=(K.mata[0]+K.mata[2])/2,my=(K.mata[1]+K.mata[3])/2,rx=(K.mata[2]-K.mata[0])*.63,ry=K.dagu[1]-my+6
    if(K.rahang){ // batas rahang digambar khusus: di bawahnya hanya leher gambar badan yang tampak, jadi garis leher tidak dobel
     const e=createCanvas(K.ukuran[0],K.ukuran[1]),h=e.getContext('2d');h.fillStyle='#fff';h.beginPath();h.moveTo(K.rahang[0][0]-200,0);for(const p of K.rahang)h.lineTo(...p);h.lineTo(K.rahang.at(-1)[0]+200,0);h.fill();const a=h.getImageData(0,0,...K.ukuran).data
-    const isi=(x,y)=>{x=round((K.pos[0]+x*K.s-J.x)/J.s);y=round((K.pos[1]+y*K.s-J.y)/J.s);return x<0||y<0||x>=im.width||y>=im.height?0:d[(y*im.width+x)*4+3]>150?1:0}
+    const isi=(x,y)=>{x=round((K.pos[0]+x*K.s-J.x)/J.s);y=round((K.pos[1]+y*K.s-J.y)/J.s);return x<0||y<0||x>=lebar||y>=tinggi?0:d[(y*lebar+x)*4+3]>150?1:0}
     o.kerah=(x,y)=>{let n=0,m=0;for(let u=-2;u<=2;u+=2)for(let v=-2;v<=2;v+=2){n+=isi(x+u,y+v);const X=x+u*.5|0,Y=y+v*.5|0;m+=X<0||Y<0||X>=e.width||Y>=e.height?0:a[(Y*e.width+X)*4+3]/255}return max(m/9,1-n/9)}
    }else o.kerah=(x,y)=>{const muka=1-mulus(.96,1.03,hypot((x-mx)/rx,(y-my)/ry));if(muka>=1)return 1;let n=0;for(let a=-2;a<=2;a+=2)for(let b=-2;b<=2;b+=2)n+=baju(x+a,y+b);return max(muka,1-n/9)}
+   // Batas kerah sama untuk semua ekspresi, jadi tiap titik cukup dihitung sekali.
+   const hitung=o.kerah,[kw,kh]=K.ukuran,peta=new Float32Array(kw*kh).fill(-1);o.kerah=(x,y)=>{if(x<0||y<0||x>=kw||y>=kh)return hitung(x,y);const i=y*kw+x;return peta[i]>=0?peta[i]:(peta[i]=hitung(x,y))}
   }
-  const L=q.lapis?.length?q.lapis:null,muat=async(f,olah)=>{let g=await loadImage(dir+'pose-'+n+f+'.png');if(olah&&R.kepala.rahang)g=hapusGarisLeher(g);if(olah&&ubah)g=ubah(g,q);return Tekstur.dariGambar(g)}
-  return o.pose2[n]={...q,nama:n,tek:Tekstur.dariGambar(im),depan:q.depan?await muat('-depan'):null,jaring:jaringPose(q,R.badan),
+  const L=q.lapis?.length?q.lapis:null,muat=async(f,olah)=>{let g=await loadImage(dir+'pose-'+n+f+'.png');if(olah&&R.kepala.rahang)g=hapusGarisLeher(g);if(olah&&ubah)g=ubah(g,q);if(olah&&menyatu)g=buangUjung(g,hapus);return Tekstur.dariGambar(g)}
+  const leher=adaHapus?Tekstur.dariGambar(await loadImage(dir+'pose-'+n+'-leher.png')):null
+  return o.pose2[n]={...q,nama:n,tek:Tekstur.dariGambar(im),depan:q.depan?await muat('-depan'):null,jaring:jaringPose(q,R.badan),leher,
    badan:L?await muat('-badan',true):null,depanBadan:L&&q.depan&&q.depanSisa?await muat('-depanbadan'):null,lengan:L?await Promise.all(L.map(l=>muat('-lengan'+l.j))):null}
  }
  const L=R.lengan,K=R.kaki
@@ -167,16 +194,27 @@ export const TENANG={
 }
 
 // Menyatukan ekspresi, mulut dan kedipan menjadi satu gambar kepala pada ukuran yang diperlukan.
+// Bibir bicara dari lapisan bibir-b2..b5 (bahan-gambar/bibir_lapis.py), dirapatkan ke bibir atas sebesar g. Dagu dan pipi tidak ikut bergerak.
+function tempelBibir(D,w,h,s,T,[mx,ya,yb,hw],g){
+ const gx=g>1?1+(g-1)*.75:lerp(.84,1,g),lb=hw*1.3*max(1,gx),x0=max(0,floor((mx-lb)*s)),x1=min(w,(mx+lb)*s|0),y0=max(0,floor((ya-14)*s)),y1=min(h,(ya+(yb+14-ya)*g+2)*s|0),d=T.data
+ for(let y=y0;y<y1;y++){
+  const v=(y+.5)/s,Y=(v<=ya?v:ya+(v-ya)/g)*s-.5,j=Y|0,b=Y-j;if(j<0||j>=h-1)continue
+  for(let x=x0;x<x1;x++){
+   const X=(mx+((x+.5)/s-mx)/gx)*s-.5,i=X|0,a=X-i;if(i<0||i>=w-1)continue
+   const q=(j*w+i)*4,r=q+w*4,A=(1-a)*(1-b),B=a*(1-b),C=(1-a)*b,E=a*b,al=(d[q+3]*A+d[q+7]*B+d[r+3]*C+d[r+7]*E)/255;if(al<.004)continue
+   const o=(y*w+x)*4,n=1-al;for(let k=0;k<4;k++)D[o+k]=d[q+k]*A+d[q+4+k]*B+d[r+k]*C+d[r+4+k]*E+D[o+k]*n
+  }
+ }
+}
 function susunWajah(o,p,skala){
  const K=o.R.kepala,ambil=n=>o.wajah[n]?.ambil?.(skala)
  const A=ambil(p.wajah);if(!A)throw Error('Wajah belum dimuat: '+o.nama+' '+p.wajah)
  // Kelopak menutup tegas seperti anime, tidak memudar pelan.
  const kedip=max(0,min(1,(p.kedip-.38)*4.2))
- const B=p.wajahLama&&p.campur<1?ambil(p.wajahLama):null,M=p.mulut?ambil(p.mulut):null,N=p.mulutLama&&p.campurMulut<1?ambil(p.mulutLama):null,P=kedip>.02?ambil('b6'):null
- const kunci=[A.s,p.wajah,B?p.wajahLama+p.campur.toFixed(2):'',p.mulut||'',N?p.mulutLama+p.campurMulut.toFixed(2):'',P?kedip.toFixed(2):'',(p.lirik||0).toFixed(2)].join()
+ const B=p.wajahLama&&p.campur<1?ambil(p.wajahLama):null,M=p.mulut?ambil(p.mulut):null,N=p.mulutLama&&p.campurMulut<1?ambil(p.mulutLama):null,P=kedip>.02&&!o.tanpaKedip?.has(p.wajah)?ambil('b6'):null
+ const kunci=[A.s,p.wajah,B?p.wajahLama+p.campur.toFixed(2):'',p.mulut||'',N?p.mulutLama+p.campurMulut.toFixed(2):'',P?kedip.toFixed(2):'',(p.lirik||0).toFixed(2),p.mulut&&K.bibir?(p.buka??1).toFixed(2):''].join()
  if(o.siap?.kunci===kunci)return o.siap.t
- const {w,h,s}=A,D=new Uint8ClampedArray(A.data)
- if(B){const f=p.campur;for(let i=0;i<D.length;i++)D[i]=B.data[i]+(A.data[i]-B.data[i])*f}
+ const {w,h,s}=A;let D
  const oles=(T,x0,y0,x1,y1,topeng)=>{
   for(let y=max(0,floor(y0*s));y<min(h,y1*s);y++)for(let x=max(0,floor(x0*s));x<min(w,x1*s);x++){
    const f=topeng((x+.5)/s,(y+.5)/s);if(f<=.004)continue
@@ -184,8 +222,29 @@ function susunWajah(o,p,skala){
   }
  }
  const [mx,my,rx,ry]=K.mulut,elips=(x,y)=>1-mulus(.80,1.12,hypot((x-mx)/rx,(y-my)/ry))
- if(N)oles(N,mx-rx*1.2,my-ry*1.2,mx+rx*1.2,my+ry*1.2,elips)
- if(M){const f=N?p.campurMulut:1;oles(M,mx-rx*1.2,my-ry*1.2,mx+rx*1.2,my+ry*1.2,(x,y)=>elips(x,y)*f)}
+ // Satu wajah lengkap dengan bibirnya. Wajah polos: hanya bibir yang ditempel. Wajah lain: daerah mulut diganti seluruhnya.
+ const olesMulut=(T,f)=>oles(T,mx-rx*1.2,my-ry*1.2,mx+rx*1.2,my+ry*1.2,(x,y)=>elips(x,y)*f)
+ const satu=(nama,T)=>{
+  // Bukaan mulut mengikuti keras suara (p.buka): wajah tanpa mulut, lalu bibirnya ditempel dengan bukaan yang pas.
+  const lapis=p.buka&&p.mulut&&p.mulut!=='b1'&&!K.balik?ambil('bibir-'+p.mulut):null
+  if(lapis){const polos=ambil(nama+'-polos');D=new Uint8ClampedArray((polos||T).data);if(!polos)olesMulut(ambil('b1-tanpa'),1);tempelBibir(D,w,h,s,lapis,K.bibir,max(.3,min(1.5,p.buka)));return D}
+  const polos=p.mulut&&!K.balik?ambil(nama+'-polos'):null,m=polos&&ambil('mulut-'+p.mulut),l=polos&&N?ambil('mulut-'+p.mulutLama):null
+  D=new Uint8ClampedArray((m&&(!N||l)?polos:T).data)
+  if(m&&(!N||l)){
+   const f=l?p.campurMulut:1,y0=max(0,floor((my-ry*1.3)*s)),y1=min(h,(my+ry*1.3)*s),x0=max(0,floor((mx-rx*1.3)*s)),x1=min(w,(mx+rx*1.3)*s)
+   for(let y=y0;y<y1;y++)for(let x=x0;x<x1;x++){const i=(y*w+x)*4,a=1-m.data[i+3]/255,b=l?1-l.data[i+3]/255:1;if(a===1&&b===1)continue;for(let k=0;k<4;k++){const d=D[i+k],v=m.data[i+k]+d*a;D[i+k]=l?(l.data[i+k]+d*b)*(1-f)+v*f:v}}
+  }else{if(N)olesMulut(N,1);if(M)olesMulut(M,N?p.campurMulut:1)}
+  return D
+ }
+ if(B){const b=satu(p.wajahLama,B),a=satu(p.wajah,A),f=p.campur;for(let i=0;i<a.length;i++)a[i]=b[i]+(a[i]-b[i])*f}else satu(p.wajah,A)
+ // Lirikan: bola mata digeser di dalam kelopaknya. kepala.biji di rangka.json = [[x,y,rx,ry],...] titik tengah dan besar bola mata.
+ if(p.lirik&&K.biji)for(const [ex,ey,rx,ry] of K.biji){
+  const RX=rx*2.3,RY=ry*1.55,g=max(-1,min(1,p.lirik))*rx*.62,x0=max(0,floor((ex-RX)*s)),x1=min(w,(ex+RX)*s|0),y0=max(0,floor((ey-RY)*s)),y1=min(h,(ey+RY)*s|0),lama=new Uint8ClampedArray((x1-x0+1)*4)
+  for(let y=y0;y<y1;y++){
+   lama.set(D.subarray((y*w+x0)*4,(y*w+x1)*4))
+   for(let x=x0;x<x1;x++){const r=hypot(((x+.5)/s-ex)/RX,((y+.5)/s-ey)/RY),f=1-mulus(.42,1,r);if(f<=.004)continue;const u=max(0,min(x1-x0-1.001,x-x0-g*s*f)),i=u|0,q=u-i,o=(y*w+x)*4;for(let k=0;k<4;k++)D[o+k]=lama[i*4+k]*(1-q)+lama[i*4+4+k]*q}
+  }
+ }
  if(P){const [a,b,c,d]=K.mata,f=sat(kedip),z=12;oles(P,a-z,b-z,c+z,d+z,(x,y)=>f*mulus(a-z,a+z*.4,x)*(1-mulus(c-z*.4,c+z,x))*mulus(b-z,b+z*.4,y)*(1-mulus(d-z*.4,d+z,y)))}
  const t={s,w,h,data:D};o.siap={kunci,t}
  return t
@@ -193,6 +252,8 @@ function susunWajah(o,p,skala){
 
 let lembar=null
 // c: kanvas yang sudah digeser sehingga (0,0) = titik lantai di tengah kaki, satuan titik pose. arah 1 kanan, -1 kiri.
+// Untuk mesin/periksa.mjs: saat aktif, tokoh tidak dilukis, hanya letak kepala, pose dan wajahnya yang dicatat.
+export const catatan={aktif:false,isi:[]}
 export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,barangTengah,barang,barangDepan,tanpaKaki=false,tanpaBawah=false,sorot=null}={}){
  const p={...TENANG,...pose,tangan0:{...TENANG.tangan0,...pose.tangan0},tangan1:{...TENANG.tangan1,...pose.tangan1},kaki0:{...TENANG.kaki0,...pose.kaki0},kaki1:{...TENANG.kaki1,...pose.kaki1}}
  const M=c.getTransform(),W=c.canvas.width,H=c.canvas.height,{R}=o
@@ -217,7 +278,10 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
  const dasar=panggul(px,py)
  // Pose gambar: badan atas condong utuh dari pinggul dan bernapas sangat pelan. Tidak ada bagian baju yang melar sendiri.
  const kaku=!!p.lengan,sudutKaku=kaku?(utuh?0:mp+cd+bk*.5):0,porosKaku=[px,utuh?lantai:py+70],dasarKaku=utuh?[px+p.pinggulX,lantai+p.pinggulY]:panggul(...porosKaku),naik=1+(utuh?.0016:.0034)*p.napas+(p.tegak||0),cK=cos(sudutKaku),sK=sin(sudutKaku)
+ // Pose duduk utuh: kaki dan pinggul diam di kursi. Dari pangkuan ke dada condongnya bertambah halus, jadi badan selalu menyatu dengan kaki.
+ const duduk=p.lengan&&o.pose2[p.lengan.kini]?.duduk?o.pose2[p.lengan.kini]:null
  const badan=(x,y)=>{
+  if(duduk){const [ex,ey]=duduk.engsel,[t0,t1]=duduk.tekuk,w=1-mulus(t1,t0,y),a=sudutKaku*w,ca=cos(a),sa=sin(a),dx=x-ex,dy=(y-ey)*(1+(naik-1)*w);return [ex+dx*ca-dy*sa+p.pinggulX*w,ey+dx*sa+dy*ca+p.pinggulY*w]}
   if(kaku){const dx=x-porosKaku[0],dy=(y-porosKaku[1])*naik;return [dasarKaku[0]+dx*cK-dy*sK,dasarKaku[1]+dx*sK+dy*cK]}
   if(y>=py+70)return panggul(x,y)
   const t=(py-y)/tinggiBadan
@@ -320,7 +384,7 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
  // Pose lengan utuh. pl = {kini, lama, campur, putar:[sudut0,sudut1]}
  const pl=p.lengan,susun=pl&&(()=>{
   const P=o.pose2[pl.kini];if(!P)throw Error('Pose lengan belum dimuat: '+o.nama+' '+pl.kini)
-  const daftar=[];if(pl.lama&&pl.campur<1)daftar.push({P:o.pose2[pl.lama],alfa:1})
+  const daftar=[];if(pl.lama&&pl.campur<1&&!!o.pose2[pl.lama].duduk===!!P.duduk)daftar.push({P:o.pose2[pl.lama],alfa:1})
   daftar.push({P,alfa:daftar.length?pl.campur:1});return daftar
  })()
  const gambarPose=(depan=false)=>{for(const {P,alfa} of susun){
@@ -353,12 +417,19 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
  }
  // Leher utuh di belakang badan menutup celah di atas kerah saat kepala bergerak.
  const gambarLeher=()=>{
-  if(!o.T.leher)return
+  if(o.menyatu){ // sambungan leher ikut badan persis, jadi tidak pernah bergeser dari kerahnya
+   if(susun)for(const {P,alfa} of susun)if(P.leher){const J=P.jaring,s=J.s,t=P.leher,nx=6,ny=8,v=new Float32Array((nx+1)*(ny+1)*4);let i=0
+    for(let r=0;r<=ny;r++)for(let k=0;k<=nx;k++){const u=k/nx*t.w,w=r/ny*t.h,q=badan(J.x0+u*s,J.y0+(w-PAD_LEHER)*s);v[i++]=q[0];v[i++]=q[1];v[i++]=u;v[i++]=w}
+    lukisJaring(L,t.ambil(skala*s),kirim(v),petakKotak(ny+1,nx+1),{warna:terang,alfa})}
+   return
+  }
+  // kepala.leherDari di rangka.json: pakai leher satu wajah untuk semua ekspresi.
+  const leher=o.leher[Kp.leherDari]||o.leher[p.wajahLama&&p.campur<.5?p.wajahLama:p.wajah]||Object.values(o.leher)[0];if(!leher)return
   const kc=17,b0=max(0,floor((Kp.leher[2]-70)/(Kp.ukuran[1]/18))),v=new Float32Array(o.jkepala.length*4)
   o.jkepala.forEach(([u,w],i)=>{const q=kepalaDi(u,w);v[i*4]=q[0];v[i*4+1]=q[1];v[i*4+2]=u;v[i*4+3]=w})
-  lukis(o.T.leher,v,o.ikepala.slice(b0*(kc-1)*6))
+  lukis(leher,v,o.ikepala.slice(b0*(kc-1)*6))
  }
- const kotakSorot=susun?(()=>{const [x,y]=panggul(...pusat),a=[x-300,y-(pusat[1]-R.lehery)-330,0,0,x+300,utuh?lantai:y+110,0,0];kirim(a);return [min(a[0],a[4]),a[1],abs(a[4]-a[0]),a[5]-a[1]]})():undefined
+ const kotakSorot=susun?(()=>{const [x,y]=panggul(...pusat),a=[x-300,y-(pusat[1]-R.lehery)-330,0,0,x+300,utuh?lantai:duduk?duduk.jaring.y0+duduk.h*duduk.jaring.s:y+110,0,0];kirim(a);return [min(a[0],a[4]),a[1],abs(a[4]-a[0]),a[5]-a[1]]})():undefined
  const tuang=()=>{
   // Lembar tokoh dipindah ke kanvas utama.
   if(L.x1<L.x0||L.y1<L.y0)return
@@ -367,10 +438,11 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
   if(sorot)sorot(d.data,w,h,L.x0,L.y0,kotakSorot)
   bagiAlfa(d.data,d.data)
   L.g.clearRect(0,0,W,H);L.g.putImageData(d,L.x0,L.y0)
-  c.save();c.setTransform(1,0,0,1,0,0);c.drawImage(L.kanvas,L.x0,L.y0,w,h,L.x0,L.y0,w,h);c.restore();L.bersih()
+  c.save();(c.murni||c.setTransform).call(c,1,0,0,1,0,0);c.drawImage(L.kanvas,L.x0,L.y0,w,h,L.x0,L.y0,w,h);c.restore();L.bersih()
  }
  const titik={bahu0:keLayar(lengan[0].S),bahu1:keLayar(lengan[1].S),tangan0:keLayar(lengan[0].W),tangan1:keLayar(lengan[1].W),sudut0:lengan[0].sudut,sudut1:lengan[1].sudut,ujung0:keLayar(lengan[0].H||lengan[0].W),ujung1:keLayar(lengan[1].H||lengan[1].W),
   kepala:keLayar(kepalaDi(Kp.ukuran[0]/2,Kp.mata[1])),ubun:keLayar(kepalaDi(Kp.ukuran[0]/2,20)),mulut:keLayar(kepalaDi(Kp.mulut[0],Kp.mulut[1])),panggul:keLayar(pusat),lutut0:keLayar(kaki[0].E),lutut1:keLayar(kaki[1].E),miringKepala:putarK*arah,arah}
+ if(catatan.aktif){const v=new Float32Array([...kepalaDi(Kp.ukuran[0]/2,Kp.mata[1]),0,0,...kepalaDi(...Kp.dagu),0,0,...kepalaDi(Kp.ukuran[0]/2,20),0,0]);kirim(v);catatan.isi.push({nama:o.nama,mata:[v[0],v[1]],dagu:[v[4],v[5]],ubun:[v[8],v[9]],skala:skala*Kp.s,pose:p.lengan?.kini,pudar:p.lengan?.lama,wajah:p.wajah,menyatu:!!(o.menyatu||R.kepala.rahang)});return titik}
  const sela=f=>{if(f){tuang();c.save();f(c,titik);c.restore()}}
  sela(barangBelakang)
  if(susun){

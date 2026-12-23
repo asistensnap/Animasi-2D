@@ -24,6 +24,8 @@ Panduan ini merangkum cara membuat adegan dengan tokoh bergambar (`mesin/rig/bon
 
 Di tiap folder tokoh, `gambar-asli` berisi lembar asli dan `potongan` berisi gambar yang dipakai mesin. Jangan memakai isi `bahan\suara\7-berhak-cipta` untuk film yang diunggah.
 
+Aturan singkat yang wajib diikuti ada di skill `.agents/skills/animasi-2d-film/SKILL.md`. Berkas ini penjelasan lengkapnya.
+
 ## Urutan kerja
 
 Render penuh dilakukan **sekali saja, paling akhir**. Semua koreksi dilakukan pada gambar diam, karena jauh lebih cepat.
@@ -31,8 +33,8 @@ Render penuh dilakukan **sekali saja, paling akhir**. Semua koreksi dilakukan pa
 1. **Baca naskah menit itu.** Buat daftar gerak tangan, posisi duduk atau berdiri, benda yang dipegang dan ekspresi yang diperlukan.
 2. **Pakai ulang yang sudah ada.** Pose tiap tokoh tercatat di `pose.json` miliknya. Pesan gambar baru hanya untuk yang belum ada, dikumpulkan jadi satu lembar.
 3. **Susun bidikan, tempo dan suara.**
-4. **Buat papan gambar**, satu gambar untuk tiap bidikan, lalu periksa dengan daftar di bawah.
-5. **Pemilik film melihat papan gambar.** Koreksi di tahap ini.
+4. **Buat papan gambar**, satu gambar untuk tiap bidikan, jalankan `periksa.mjs`, lalu periksa dengan daftar di bawah.
+5. **Kirim contoh 480p** setelah lolos `periksa.mjs` dan `periksa_video.py`. Koreksi di tahap ini.
 6. **Render penuh.** Periksa hasilnya, lalu hapus video lama.
 
 ## Perintah
@@ -48,6 +50,10 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 | `node ADEGAN lukisan 5.7-9.8 52-61` | menggambar ulang hanya detik yang berubah, sisanya disalin dari gambar lama tanpa turun mutu |
 | `node ADEGAN susun` | menyusun video dari gambar yang sudah ada: transisi, teks, suara (beberapa menit) |
 | `node ADEGAN buat` | keduanya sekaligus, video penuh 1080p 60 fps |
+| `node ADEGAN contoh` | contoh kecil 480p dengan suara dan transisi, beberapa menit |
+| `node Film/mesin/periksa.mjs ADEGAN` | mencari potongan yang meloncat, kepala yang melompat atau goyang, pose yang berganti di tengah bidikan, dan leher yang belum menyatu (sekitar 1 menit) |
+| `node Film/mesin/periksa-leher.mjs ADEGAN <Tokoh> keluar.png` | leher satu tokoh dari dekat, untuk semua pose dan wajah yang dipakai |
+| `python Film/mesin/periksa_video.py ADEGAN video.mp4` | lompatan gambar dan kecocokan bibir di video jadi |
 | `node Film/mesin/uji.mjs` | pemeriksaan mesin |
 
 Papan gambar bisa dibuat tiga sekaligus. Jangan lebih, komputer hanya punya empat inti.
@@ -109,12 +115,19 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 | --- | --- |
 | Lengan disambung dari potongan lalu ditekuk | satu gambar badan atas utuh untuk tiap gerak tangan |
 | Kaki duduk dibuat dengan menekuk kaki berdiri | gambar badan utuh yang memang duduk |
-| Kursi dan kaki digambar terpisah | kursi dan badan bawah dalam satu gambar |
+| Badan atas yang berdiri ditempel di atas kaki duduk (pinggul tidak menyatu) | satu gambar duduk utuh dari leher sampai sepatu, lihat **Tokoh duduk** |
+| Dua tokoh berdempetan di satu kursi | satu duduk, satu berdiri, beri jarak antar badan |
+| Tangan menyentuh kepala digambar tanpa melihat kepalanya | beri kepala biru polos sebagai acuan, lihat **Tokoh duduk** |
 | Benda ditempel di atas tangan | tangan dan benda digambar bersama, atau kepalan digambar ulang di depan benda |
 | Gambar badan ditekuk atau dilenturkan supaya terlihat bergerak | badan kaku diputar sedikit dari pinggul, lengan bawah jadi lapisan sendiri yang berputar di siku (`lapis_lengan.py`) |
 | Pose berganti di tengah bidikan | pose berganti tepat di potongan gambar, lalu tangan mendarat pelan |
 | Tempo cepat terus | jeda ditambah lewat tabel `JEDA`, tanpa mengubah waktu yang lain |
-| Leher kepala menimpa leher badan | batas `rahang` di `rangka.json`, di bawahnya hanya leher badan yang tampak |
+| Badan, kepala dan kamera berayun terus supaya terlihat hidup | akting tenang, lihat **Gerak yang tenang** |
+| Huruf dibagi rata sepanjang kalimat untuk gerak bibir | `bibir.py`, lihat **Gerak bibir** |
+| Kepala dan badan masing-masing punya leher | leher milik badan saja, lihat **Leher menyatu** |
+| Memotong ke tokoh yang sama dengan ukuran hampir sama | satu bidikan panjang dengan kamera yang mendekat, atau ganti sudut, lihat **Potongan gambar** |
+| Mengguncang kamera saat adegan ramai | kamera tenang, mulut dan garis cepat yang bekerja |
+| Contoh tanpa transisi, jadi yang dinilai berbeda dari hasil akhir | `contoh` memakai transisi yang sama dengan video akhir |
 | Menilai hasil dari video penuh | menilai dari papan gambar dan potongan yang diperbesar |
 
 ## Membuat gambar pose baru
@@ -127,6 +140,57 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
    - `kursi_kaki.py` untuk kursi beserta badan bawah
    - `lapis_lengan.py` untuk memisahkan lengan bawah yang harus bergerak. Tambahkan posenya ke `DAFTAR`
 4. Lihat hasil potongan di atas latar adegan sebelum dipakai.
+
+## Tokoh duduk
+
+Badan, celana, kaki dan sepatu harus **satu gambar**. Kursinya gambar sendiri di belakang badan. Semua lembar ada di `tokoh-anime/_lembar-duduk/`.
+
+1. Minta gambar tokoh duduk di kursi, tanpa kepala, latar hijau polos (`<Nama>-kursi.jpg`). Pinggul di atas dudukan, dua kaki menapak.
+2. Dari gambar itu minta versi tanpa kursi, lalu versi kursi kosong (`<Nama>-kosong.jpg`). Kanvas, ukuran dan letak harus sama persis.
+3. Untuk pose lain, minta hanya lengannya yang diubah. Badan dan kaki tetap (`<Nama>-<pose>.jpg`).
+4. Kalau tangannya menyentuh kepala (menutup kuping), tempel kepala biru polos di letak aslinya lebih dulu, lalu minta tangannya digambar di depan kepala itu (`<Nama>-<pose>-biru.jpg`).
+5. Jalankan `duduk_utuh.py <Nama>`, lalu `depan_poligon.py` untuk tangan atau gelas di depan muka, lalu `lapis_lengan.py m2` untuk lengan yang melambai. Hasilnya pose `duduk-<pose>`.
+6. Di adegan pakai `dudukDi(...)` dari `panggung-casting.mjs`. Kaki dan pinggul diam di kursi, condongnya hanya dari pangkuan ke dada.
+
+Tokoh yang berdiri dan duduk di film yang sama memakai salinan sendiri (`muatBoneka(nama, 'rangka', {salinan})`), karena batas kerahnya berbeda.
+
+## Gerak yang tenang
+
+Mulai adegan 2, semua tokoh memakai `tenang:true` di `pemain(...)`. Badan diam kalau tidak ada alasan bergerak.
+
+- Tidak ada ayunan terus-menerus di badan, kepala, tangan atau kamera. Yang terus jalan hanya napas dan kedipan.
+- Kepala mengangguk hanya di kata yang paling ditekan, bukan di tiap kata.
+- Menoleh: mata melirik dulu, kepala menyusul sambil sedikit menunduk dan berkedip, badan ikut belakangan, rambut paling akhir.
+- Satu tangan cukup satu gerak yang jelas. Lambaian paling banyak dua kali.
+- Pose, wajah dan sikap yang ditulis dekat potongan gambar otomatis digeser tepat ke potongan.
+- Di dalam satu bidikan, wajah hanya boleh berganti ke gambar yang arah kepala dan poninya sama. Alin: `b1` sampai `b8`, `e1`, `e5`, `f1`, `f2`, `f5`, `s1` (khawatir), `s2` (sepi), `s3` (senyum kecil). Wajah `e3`, `e4`, `e7`, `e8`, `f3`, `f4`, `f7`, `f8` digambar dari arah lain, jadi pakai hanya untuk satu bidikan penuh.
+
+## Leher menyatu
+
+Setiap kepala dipotong tepat di garis rahang, dan leher hanya digambar bersama badan. Waktu kepala menoleh atau menunduk, lehernya tetap menempel di kerah dan tidak pernah terlihat patah.
+
+- Pakai `muatBoneka(nama, baju, {menyatu:true})`. Kalau ada wajah yang belum punya versi tanpa leher, mesinnya berhenti dan menyebutkan wajahnya.
+- Potongannya dibuat `mesin/bahan-gambar/leher_menyatu.py <Tokoh>`. Untuk tokoh baru isi `rahang` (garis rahang dari kiri ke kanan) dan `pose` (tempat leher dipotong, tepi kiri dan kanannya). Wajah yang rahangnya di tempat lain ditulis di `lain`.
+- Baris "PERIKSA" berarti garis rahangnya bergeser jauh dari perkiraan. Lihat gambarnya.
+- Lihat hasil akhirnya dengan `periksa-leher.mjs`.
+- Scene 1 memakai cara lama dan sudah disetujui, jadi tidak diubah.
+
+## Gerak bibir
+
+`mesin/bahan-suara/bibir.py <folder dialog>` mencocokkan rekaman huruf demi huruf dan menulis `bibir.json`. Jalankan lagi setiap kali rekaman diganti. Kata dengan e keras (seperti "besti", "rame") ditambahkan ke `E_KERAS`. Untuk memeriksa, tambahkan `--gambar keluar.png kode1 kode2`. Baris "periksa" berarti ada huruf mati yang ditandai terlalu lama; lihat gambarnya, lalu tulis urutan yang benar di `bibir-koreksi.json` kalau memang meleset. Besar bukaan mulut mengikuti keras suara. Bibirnya lapisan sendiri dari `bahan-gambar/bibir_lapis.py`, jadi dagu dan pipi tidak ikut tertarik. Tokoh baru perlu `kepala.bibir` dan `kepala.biji` di `rangka.json`.
+
+## Contoh dulu, baru render
+
+`node menit-N.mjs contoh` membuat video kecil 480p lengkap dengan suara di `menit-N/contoh/`, sekitar 7 menit. Potongan rendernya disatukan dengan satu kali penyandian. Kalau hanya disambung, gambar berdenyut halus di tiap sambungan. Kirim ini dulu. Render 1080p baru dijalankan setelah contohnya disetujui, dan contohnya dihapus setelah itu.
+
+## Potongan gambar
+
+- Setelah dipotong, gambarnya harus ganti tokoh, ganti sudut, atau berubah ukuran paling sedikit 25%. Kalau tidak, tokohnya terlihat meloncat.
+- Kalau tidak ada yang perlu diganti, jangan dipotong. Tulis beberapa langkah kamera di satu bidikan: `[detik,x,y,z,x1,y1,z1,lama]`.
+- Bidikan dari sudut lain diberi `{sudut:'belakang'}`, supaya `periksa.mjs` tahu itu memang sudut berbeda.
+- Transisi paling banyak sekitar 4 per menit, hanya saat bagian ceritanya berganti.
+- Pose dan bentuk kepala berganti tepat di potongan.
+- Kalimat yang diteriakkan diberi `teriak:true` di daftar ucapan.
 
 ## Penyuntingan
 

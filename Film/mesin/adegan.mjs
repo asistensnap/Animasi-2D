@@ -56,8 +56,18 @@ function dariRekaman(u){
  const tekan=kata.map(k=>{let i=0;while(i<N-1&&c[i]/c[N]*n<k)i++;while(i<N-1&&h[i]<.2)i++;return u.a+i/100+.04})
  return {...u,b:u.b??u.a+N/100,mulut,tekan}
 }
+// bibir = [[detik, bentuk]] dari mesin/bahan-suara/bibir.py: sudah dicocokkan huruf demi huruf dengan rekaman. kata = [[teks, mulai, selesai]] dalam waktu film.
+function dariBibir(u){
+ const e=u.amplop||[],keras=(a,b)=>{let m=0;for(let i=max(0,floor((a-u.a)*100));i<min(e.length,(b-u.a)*100);i++)m=max(m,e[i]);return m}
+ // Tekanan kalimat: hanya kata yang paling terasa, berjarak minimal 0,75 detik, supaya kepala tidak mengangguk di tiap kata.
+ const pilih=[],calon=u.kata.map(([w,a,b])=>({t:a+.05,n:keras(a,b)*(.5+min(.6,b-a))})).sort((x,y)=>y.n-x.n)
+ for(const c of calon)if(pilih.every(t=>abs(t-c.t)>.75))pilih.push(c.t)
+ const n=e.length,rata=e.map((_,i)=>{let s=0,k=0;for(let j=max(0,i-3);j<=min(n-1,i+3);j++){const w=4-abs(j-i);s+=e[j]*w;k+=w}return s/k}),atas=[...rata].sort((x,y)=>y-x)[floor(n*.06)]||1
+ return {...u,b:u.b,keras:t=>{const x=(t-u.a)*100,i=max(0,min(n-2,floor(x)));return sat((rata[i]+(rata[i+1]-rata[i])*sat(x-i))/atas)},mulut:[...u.bibir.map(([t,b])=>[u.a+t,b]),[u.b,'M']],tekan:pilih.sort((a,b)=>a-b)}
+}
 export function siapkanUcapan(daftar){
  return daftar.map(u=>{
+  if(u.bibir)return dariBibir(u)
   if(u.amplop)return dariRekaman(u)
   const q=waktuTaksiran(u.teks),k=(u.b-u.a-.05)/q.lama,mulut=[],tekan=[]
   for(const [kata,a,b] of q.words){
@@ -76,7 +86,7 @@ function mulutPada(ucapan,siapa,t){
  if(i<0)return {kini:'M',lama:null,campur:1,tekan:0,u}
  let k=0;for(const s of u.tekan)k+=.62*exp(-(((t-s-.05)/.17)**2));k=1-exp(-k)
  // Seperti anime: bentuk mulut berganti langsung. Dari tertutup ke terbuka atau sebaliknya lewat satu bentuk kecil, dua bingkai.
- const kini=u.mulut[i][1],lalu=i?u.mulut[i-1][1]:'M',antara=t-u.mulut[i][0]<.032&&(kini==='M')!==(lalu==='M')&&kini!=='S'&&lalu!=='S'
+ const kini=u.mulut[i][1],lalu=i?u.mulut[i-1][1]:'M',antara=!u.bibir&&t-u.mulut[i][0]<.032&&(kini==='M')!==(lalu==='M')&&kini!=='S'&&lalu!=='S'
  return {kini:antara?'S':kini,lama:null,campur:1,tekan:k,u}
 }
 
@@ -97,7 +107,66 @@ export const lambai=(a,b,n,kuat)=>t=>{const u=(t-a)/(b-a);if(u<=0||u>=1)return 0
 export const gabung=(...f)=>t=>f.reduce((n,g)=>n+g(t),0)
 // Tekanan suara untuk anggukan kepala: naik turun lembut, juga di awal dan akhir kalimat.
 function tekanan(ucapan,siapa,t){let k=0;for(const u of ucapan)if(u.siapa===siapa&&t>u.a-.6&&t<u.b+.7)for(const s of u.tekan)k+=.62*exp(-(((t-s-.05)/.17)**2));return 1-exp(-k)}
-export function pemain(o,{ucapan=[],siapa,biji=0,kedipan=null,wajah=[[0,'b1']],gerak={},tangan0,tangan1,dasar={},hidup=1,mulut='biasa',lengan=null,ayun={}}){
+// ---------- Akting tenang (dipakai mulai adegan 2) ----------
+// Badan diam saat tidak ada alasan bergerak. Setiap gerak punya awal dan akhir yang halus, tanpa ayunan terus-menerus:
+// mata melirik lebih dulu, lalu kepala menoleh sambil sedikit menunduk dan berkedip, badan ikut belakangan, rambut menyusul lalu berhenti.
+// potong = detik potongan gambar. Pose, wajah, dan sikap yang ditulis dekat potongan (0,24 detik) digeser tepat ke potongan, supaya tidak ada yang melompat di tengah bidikan.
+const langkahLembut=(t,d)=>haluskan(t/d), tabelRambut=new Map()
+// Jarak rambut dari kepala saat kepala bergerak satu langkah selama d detik: tertinggal, lewat sedikit, lalu diam. Dihitung sekali per lama gerak.
+function ikutRambut(t,d){
+ const k=d.toFixed(2);let T=tabelRambut.get(k)
+ if(!T){const w=2*PI*1.55,z=.36,h=1/480;T=[];let y=0,v=0;for(let i=0;i<(d+3)*480;i++){const x=langkahLembut(i*h,d);v+=(w*w*(x-y)-2*z*w*v)*h;y+=v*h;if(i%4===0)T.push(y-x)}tabelRambut.set(k,T)}
+ const u=t*120;if(u<=0||u>=T.length-1)return 0;const i=u|0;return T[i]+(T[i+1]-T[i])*(u-i)
+}
+const kePotong=(t,potong)=>{let b=null;for(const p of potong)if(abs(p-t)<.24&&(b===null||abs(p-t)<abs(b-t)))b=p;return b}
+// Daftar perubahan [mulai, selisih, lama]. Di potongan gambar 85% sikap baru langsung ada, sisanya mendarat pelan.
+function perubahan(kunci,potong){
+ const r=[];for(let i=1;i<kunci.length;i++){const [t,v,o={}]=kunci[i],s=v-kunci[i-1][1];if(!s)continue;const p=kePotong(t,potong),d=o.lama||min(1.5,1.2/(o.f||1.45)+.10+.12*min(1.5,abs(s)))
+  if(p!==null)r.push([p,s*.85,0],[p,s*.15,1.1]);else r.push([t,s,d])}
+ return {awal:kunci[0][1],ubah:r}
+}
+const nilaiPada=(J,t,geser=0)=>{let v=J.awal;for(const [s,x,d] of J.ubah)v+=d?x*langkahLembut(t-s-geser,d):t>=s?x:0;return v}
+function pemainTenang(o,{ucapan=[],siapa,biji=0,wajah=[[0,'b1']],gerak={},dasar={},hidup=1,mulut='biasa',lengan=null,ayun={},potong=[],rambutPanjang=1}){
+ const W=wajah.map(([t,n])=>[kePotong(t,potong)??t,n]),L=lengan?.map(([t,...x])=>[kePotong(t,potong)??t,...x]),w=ganti(W),J={},fungsi={}
+ for(const [n,k] of Object.entries(gerak))typeof k==='function'?fungsi[n]=k:J[n]=perubahan(k,potong)
+ const ay=Object.fromEntries(Object.entries(ayun).map(([n,k])=>[n,typeof k==='function'?k:jalur(k,{f:1.1})])),perlu=new Set(['b1','b2','b3','b4','b5','b6',...wajah.map(x=>x[1])]);if(mulut!=='biasa')Object.values(MULUT[mulut]).forEach(x=>perlu.add(x))
+ const diPotong=t=>potong.some(p=>abs(p-t)<.001),toleh=(J.toleh?.ubah||[]).filter(([,s,d])=>d&&abs(s)>=.4)
+ // Kedipan: saat wajah berganti di tengah bidikan, dan di tengah tolehan besar. Selain itu kedipan alami.
+ const kedipan=[...W.slice(1).filter((x,i)=>x[1]!==W[i][1]&&!diPotong(x[0])).map(x=>x[0]),...toleh.map(([t,,d])=>t+d*.42)].sort((a,b)=>a-b).reduce((n,k)=>n.length&&k-n.at(-1)<1?n:[...n,k],[])
+ return {perlu:[...perlu],siap:()=>Promise.all([...[...perlu].map(x=>o.kepala(x)),...(L?[...new Set(L.map(x=>x[1]))].map(x=>o.pose(x)):[])]),pose(t){
+  const m=mulutPada(ucapan,siapa,t),q=t+biji*2.31,e=w(t),p={...dasar},napas=sin(q*2*PI*.23)
+  for(const n in J)p[n]=nilaiPada(J[n],t);for(const n in fungsi)p[n]=fungsi[n](t)
+  let tek=0;for(const u of ucapan)if(u.siapa===siapa&&t>u.a-1&&t<u.b+1)for(const s of u.tekan){const x=t-s-.04;tek+=.8*exp(-((x/(x<0?.15:.30))**2))}tek=1-exp(-tek)
+  p.napas=(p.napas||0)+napas*1.15;p.condong=(p.condong||0)*.85+tek*.007;p.tunduk=(p.tunduk||0)+tek*.15+.018*napas;p.miring=(p.miring||0)*.9+hidup*.004*sin(q*.47)
+  p.toleh=(p.toleh||0)+hidup*.02*sin(q*.31+1)
+  // Tolehan: kepala turun sedikit di tengah jalan, mata mendahului, badan ikut belakangan.
+  let lirik=0;for(const [s,x,d] of J.toleh?.ubah||[]){if(!d)continue;const u=(t-s)/d;if(u>0&&u<1)p.tunduk+=min(.22,abs(x)*.22)*sin(PI*haluskan(u))**2;lirik+=x*(langkahLembut(t-s+.16,.20)-langkahLembut(t-s-.04,d));p.condong+=.024*x*langkahLembut(t-s-.16,d*1.25);p.miring+=.028*x*langkahLembut(t-s-.03,d*1.1)}
+  p.lirik=max(-1,min(1,lirik*1.15+(p.lirik||0)))
+  // Rambut punya berat sendiri: tertinggal, lewat sedikit, lalu diam.
+  let rb=0;for(const [n,k] of [['toleh',.55],['miring',4.5],['condong',3.5],['tunduk',.12]])for(const [s,x,d] of J[n]?.ubah||[])if(d)rb+=k*x*ikutRambut(t-s,d)
+  p.rambut=(p.rambut||0)+rambutPanjang*.62*Math.tanh(rb/.62)
+  if(L){const l=lenganPada(L,t),d=n=>ay[n]?ay[n](t):0;l.putar=[l.masuk[0]+d('siku0')+tek*.010,l.masuk[1]+d('siku1')-tek*.010];p.lengan=l}
+  p.wajah=e.kini;p.wajahLama=diPotong(t-e.sejak)?null:e.lama;p.campur=p.wajahLama?e.campur:1
+  const tutup=['b8','e1','b6','e7','f2','f7'].includes(e.kini)
+  p.kedip=tutup?0:max(kedip(q,biji,kedipan.map(k=>k+biji*2.31)),...kedipan.map(k=>kelopak(t-k)))
+  if(tutup)p.lirik=0
+  if(m){
+   p.mulut=MULUT.biasa[m.kini];p.mulutLama=null;p.campurMulut=1
+   // Bukaan mulut: membesar pelan saat huruf mulai, mengikuti keras suara, lalu mengecil sebelum bibir rapat. Tokoh kalem (mulut:'datar') membuka lebih kecil.
+   const u=m.u;if(u.bibir&&m.kini!=='M'){
+    let i=0;while(i+1<u.mulut.length&&u.mulut[i+1][0]<=t)i++
+    const L=u.keras(t+.02),[a,b]={A:[.46,.54],E:[.42,.38],S:[.55,.45],O:[.62,.38]}[m.kini],lalu=u.mulut[i-1]?.[1],habis=(u.mulut[i+1]?.[0]??u.b)-t,nanti=u.mulut[i+1]?.[1]
+    let g=(a+b*L)*(mulut==='datar'?.70:mulut==='biasa'?1:.88);if(!lalu||lalu==='M')g*=.55+.45*mulus(-.01,.055,t-u.mulut[i][0]);else if(m.kini==='A')g*=.78+.22*mulus(0,.05,t-u.mulut[i][0]);if(!nanti||nanti==='M')g*=.55+.45*mulus(0,.055,habis)
+    if(u.teriak)g=min(1.5,g*2.1) // kalimat yang diteriakkan: mulut terbuka lebih besar dari ukuran biasa
+    p.buka=round(max(.32,g)*16)/16
+   }
+  }
+  return p
+ }}
+}
+export function pemain(o,pilihan){
+ if(pilihan.tenang)return pemainTenang(o,pilihan)
+ const {ucapan=[],siapa,biji=0,kedipan=null,wajah=[[0,'b1']],gerak={},tangan0,tangan1,dasar={},hidup=1,mulut='biasa',lengan=null,ayun={}}=pilihan
  const gantiWajah=wajah.slice(1).filter((x,i)=>x[1]!==wajah[i][1]).map(x=>x[0]).reduce((n,k)=>n.length&&k-n.at(-1)<.7?n:[...n,k],[]),w=ganti(wajah),g=Object.fromEntries(Object.entries(gerak).map(([n,k])=>[n,typeof k==='function'?k:jalur(k)])),t0=tangan0&&jalur(tangan0,{f:1.9,z:.74}),t1=tangan1&&jalur(tangan1,{f:1.8,z:.76})
  const nilai=(n,t)=>g[n]?g[n](t):dasar[n]||0,ay=Object.fromEntries(Object.entries(ayun).map(([n,k])=>[n,typeof k==='function'?k:jalur(k,{f:1.8})])),perlu=new Set(['b1','b2','b3','b4','b5','b6',...wajah.map(x=>x[1])])
  if(mulut!=='biasa')Object.values(MULUT[mulut]).forEach(x=>perlu.add(x))
