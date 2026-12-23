@@ -49,6 +49,7 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 | `node ADEGAN lukisan` | menggambar ulang filmnya saja, tanpa teks dan suara (sekitar 20 menit untuk 1 menit film) |
 | `node ADEGAN lukisan 5.7-9.8 52-61` | menggambar ulang hanya detik yang berubah, sisanya disalin dari gambar lama tanpa turun mutu |
 | `node ADEGAN susun` | menyusun video dari gambar yang sudah ada: transisi, teks, suara (beberapa menit) |
+| `node Film/editor/gabung.mjs <episode> 1 2` | menggabungkan scene menjadi satu film 1080p, lihat **Menggabungkan scene** |
 | `node ADEGAN buat` | keduanya sekaligus, video penuh 1080p 60 fps |
 | `node ADEGAN contoh` | contoh kecil 480p dengan suara dan transisi, beberapa menit |
 | `node Film/mesin/periksa.mjs ADEGAN` | mencari potongan yang meloncat, kepala yang melompat atau goyang, pose yang berganti di tengah bidikan, dan leher yang belum menyatu (sekitar 1 menit) |
@@ -173,6 +174,9 @@ Setiap kepala dipotong tepat di garis rahang, dan leher hanya digambar bersama b
 - Potongannya dibuat `mesin/bahan-gambar/leher_menyatu.py <Tokoh>`. Untuk tokoh baru isi `rahang` (garis rahang dari kiri ke kanan) dan `pose` (tempat leher dipotong, tepi kiri dan kanannya). Wajah yang rahangnya di tempat lain ditulis di `lain`.
 - Baris "PERIKSA" berarti garis rahangnya bergeser jauh dari perkiraan. Lihat gambarnya.
 - Lihat hasil akhirnya dengan `periksa-leher.mjs`.
+- Leher harus terlihat di bawah dagu, dengan bayangan yang sama di semua wajah. Kalau dagunya menutupi leher, naikkan kepala dengan `naik` di `muatBoneka` (Alin 20).
+- Tokoh berambut panjang diberi `rambut` (warna, lebar kiri, lebar kanan) dan `bahu` (panjang, tebal): rambut di belakang leher dan di atas bahu, supaya latar tidak tembus di sela-selanya.
+- Kepala berambut panjang miring paling banyak sekitar 0,03. Lebih dari itu rambutnya terangkat dari bahu.
 - Scene 1 memakai cara lama dan sudah disetujui, jadi tidak diubah.
 
 ## Gerak bibir
@@ -219,6 +223,11 @@ Logo digambar oleh `logo()` di `mesin/tulisan.mjs`, lebarnya 142 piksel di pojok
 - Yang berisiko untuk monetisasi adalah video yang terasa diproduksi massal dari cetakan yang sama. Setiap episode harus punya cerita, adegan dan lelucon yang berbeda.
 - Aturannya bisa berubah. Cek https://support.google.com/youtube/answer/14328491 sebelum mengunggah. Terakhir dicek 23 Desember 2026.
 
+## Keras suara
+
+- Setiap kalimat disamakan dengan `telinga(...)` di `campur_casting.py`: keras menurut telinga, bagian diam tidak dihitung. Teriakan boleh sekitar 2,5 dB lebih keras.
+- Bandingkan per kalimat dengan scene yang sudah disetujui, bukan hanya keras rata-rata videonya.
+
 ## Suara suasana
 
 Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama sepanjang film.
@@ -239,6 +248,18 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 - Dua tokoh tidak bicara bersamaan. Beri jarak minimal 0,03 detik, termasuk saat dialognya memotong kalimat orang lain.
 - Rekaman dialog tidak boleh disambung di tengah kata atau diubah lajunya.
 - Setelah ditambah, transkripsikan campuran akhirnya. Kalau dialog jadi tidak jelas, suasananya yang diturunkan.
+
+## Menggabungkan scene
+
+`node Film/editor/gabung.mjs <episode> 1 2` menyusun satu film dari gambar bersih dan potongan suara tiap scene, bukan dari MP4 jadi. Jadi mutu gambarnya tidak turun, layar gelap di akhir scene hilang, dan logo hanya masuk sekali.
+
+- Setiap scene perlu `lukisan` dan `susun --proyek` lebih dulu.
+- `2` atau `2:kamera`: kamera bergeser dari tokoh lama ke tokoh baru. Untuk scene di ruangan yang sama.
+- `3:lebur`: gambar melebur pelan. Hanya untuk pindah tempat atau waktu, karena wajahnya sempat bertumpuk.
+- Selama sambungan kedua scene tetap video hidup. Gambar yang membeku atau dikaburkan terlihat seperti ngelag.
+- Musik dan suara ruangan menyilang pelan. Dialog dan efek tetap utuh.
+- Tulisan REC diam di layar. Awal scene digambar lagi dengan `TANPA_REC=1`.
+- `BUKA-EDITOR.cmd` membuka seluruh film. Proyek scene 1 saja tersimpan di `proyek-scene-1.json`.
 
 ## Editor
 

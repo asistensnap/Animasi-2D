@@ -93,11 +93,12 @@ function buangUjung(im,hapus){
 }
 // menyatu: leher milik badan saja, kepala dipotong tepat di garis rahang (bahan-gambar/leher_menyatu.py). Pakai ini untuk semua tokoh baru.
 // salinan: tokoh yang sama dengan batas kerah sendiri, misalnya saat berdiri dan duduk. cermin: kepala menoleh ke arah sebaliknya sepanjang bidikan.
-export async function muatBoneka(nama,baju='rangka',{salinan='',cermin=false,menyatu=false}={}){
- const kunci=nama+'/'+baju+'/'+salinan+(menyatu?'/menyatu':'')
+export async function muatBoneka(nama,baju='rangka',{salinan='',cermin=false,menyatu=false,naik=0}={}){
+ const kunci=nama+'/'+baju+'/'+salinan+(menyatu?'/menyatu':'')+(naik?'/naik'+naik:'')
  if(gudang.has(kunci))return gudang.get(kunci)
  const dir=AKAR+nama+'/potongan/'+baju+'/',R=JSON.parse(fs.readFileSync(dir+'rangka.json','utf8')),T={}
  const bk=BESAR_KEPALA[nama+'/'+baju];if(bk){const K=R.kepala;K.pos=[0,1].map(i=>K.pos[i]+K.poros[i]*K.s*(1-bk));K.s*=bk}
+ if(naik)R.kepala.pos=[R.kepala.pos[0],R.kepala.pos[1]-naik*R.kepala.s] // kepala dinaikkan supaya lehernya terlihat (hanya untuk leher menyatu)
  for(const n of ['badan','bawah','kaki',...TANGAN.map(t=>'lengan-'+t)])T[n]=Tekstur.dariGambar(await loadImage(dir+n+'.png'))
  if(fs.existsSync(dir+'bahu.png'))T.bahu=Tekstur.dariGambar(await loadImage(dir+'bahu.png'))
  const it=await loadImage(dir+'leher.png'),ct=createCanvas(it.width,it.height),gt=ct.getContext('2d');gt.drawImage(it,0,0);const topeng=gt.getImageData(0,0,it.width,it.height).data

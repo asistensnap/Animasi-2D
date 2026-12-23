@@ -18,6 +18,8 @@ const ROOT=path.join(EPISODE,nama,'editor'),HASIL=path.join(EPISODE,nama,'hasil'
 const baca=p=>JSON.parse(fs.readFileSync(p,'utf8'))
 const tulis=(p,o)=>{const s=p+'.baru';fs.writeFileSync(s,JSON.stringify(o,null,1));fs.renameSync(s,p)}
 const TIPE={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json','.mp4':'video/mp4','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.webp':'image/webp','.flac':'audio/flac','.wav':'audio/wav','.mp3':'audio/mpeg','.m4a':'audio/mp4'}
+// Film gabungan memakai gambar dan suara scene lain di menit-N/editor (lihat gabung.mjs).
+const milikFilm=b=>/^\.\.\/menit-\d+\/editor\//.test(b)?didalam(path.join(EPISODE,nama),b.slice(3)):didalam(ROOT,b)
 const didalam=(dasar,p)=>{const q=path.resolve(dasar,p);if(q!==dasar&&!q.startsWith(dasar+path.sep))return null;return fs.existsSync(q)&&fs.statSync(q).isFile()?q:null}
 function kirim(req,res,p){ // berkas dengan dukungan loncat posisi, dibutuhkan oleh pemutar video
  const n=fs.statSync(p).size,r=/^bytes=(\d*)-(\d*)$/.exec(req.headers.range||''),h={'content-type':TIPE[path.extname(p).toLowerCase()]||'application/octet-stream','accept-ranges':'bytes','cache-control':'no-cache'}
@@ -29,7 +31,7 @@ const badan=async(req,batas)=>{const L=[];let n=0;for await(const b of req){n+=b
 // Proyek yang disimpan harus masuk akal dan hanya menunjuk berkas di folder editor.
 function periksa(p){
  if(!p||!Array.isArray(p.gambar)||!Array.isArray(p.suara)||!Array.isArray(p.teks)||!p.sumber)throw Error('Isi proyek tidak lengkap.')
- for(const s of [...Object.values(p.sumber),...p.suara])if(!didalam(ROOT,String(s.berkas)))throw Error('Berkas tidak ditemukan: '+s.berkas)
+ for(const s of [...Object.values(p.sumber),...p.suara])if(!milikFilm(String(s.berkas)))throw Error('Berkas tidak ditemukan: '+s.berkas)
  for(const k of p.gambar)if(!p.sumber[k.sumber]||!Number.isInteger(k.a)||!Number.isInteger(k.b)||k.b<=k.a||!(k.laju>=.1&&k.laju<=8)||(k.beku!=null&&!(Number.isInteger(k.beku)&&k.beku>0&&k.beku<36000)))throw Error('Potongan gambar tidak wajar: '+k.nama)
  for(const u of p.teks)if(!(u.b>u.a)||(u.jenis==='foto'&&!p.sumber[u.kode]))throw Error('Teks tidak wajar: '+(u.teks||u.nama||u.jenis))
  for(const s of p.suara)if(!(s.mulai>=-60&&s.lama>0&&s.a>=0))throw Error('Potongan suara tidak wajar: '+s.nama)
@@ -73,6 +75,7 @@ const layanan=http.createServer(async(req,res)=>{
    if(jalan==='/api/proyek'){const awal=baca(AWAL),saya=fs.existsSync(SAYA)?baca(SAYA):null;return json(res,{episode:nama,awal,saya:saya&&saya.versi===awal.versi?saya:null,pustaka:pustaka(),mutu:MUTU})}
    if(jalan==='/api/ekspor')return json(res,kerja)
    const peta=[['/aplikasi/',SINI],['/mesin/',path.join(FILM,'mesin')],['/ep/',ROOT],['/pustaka/',PUSTAKA],['/bahan/',path.join(FILM,'bahan')]].find(([a])=>jalan.startsWith(a))
+   if(/^\/menit-\d+\/editor\//.test(jalan)){const p=milikFilm('..'+jalan);if(p&&TIPE[path.extname(p).toLowerCase()])return kirim(req,res,p)}
    if(peta){const p=didalam(peta[1],jalan.slice(peta[0].length));if(p&&!p.includes(LARANG)&&TIPE[path.extname(p).toLowerCase()])return kirim(req,res,p)}
    res.writeHead(404);return res.end()
   }

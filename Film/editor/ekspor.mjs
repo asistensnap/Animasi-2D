@@ -25,7 +25,7 @@ async function satuBingkai(berkas,n,LX,LY){ // satu bingkai sebagai kanvas
  const k=createCanvas(LX,LY);k.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(b.buffer,b.byteOffset,b.length),LX,LY),0,0);return k
 }
 // Membaca bingkai berurutan dari satu video tanpa menumpuknya di memori.
-function pembaca(berkas,mulai,jumlah,LX,LY){
+export function pembaca(berkas,mulai,jumlah,LX,LY){
  const d=spawn(binary('ffmpeg'),['-v','error','-nostdin','-threads','1','-ss',awal(mulai),'-i',berkas,'-frames:v',String(jumlah),'-vf',saring(LX,LY),'-f','rawvideo','-'],{stdio:['ignore','pipe','inherit'],windowsHide:true})
  const it=d.stdout[Symbol.asyncIterator]();let sisa=null;const isi=Buffer.allocUnsafe(LX*LY*4),data=new ImageData(new Uint8ClampedArray(isi.buffer,isi.byteOffset,isi.length),LX,LY)
  return {async maju(){let n=0;while(n<isi.length){if(!sisa){const q=await it.next();if(q.done)return null;sisa=q.value}const k=min(sisa.length,isi.length-n);sisa.copy(isi,n,0,k);n+=k;sisa=k<sisa.length?sisa.subarray(k):null}return data},tutup(){d.stdout.destroy();d.kill()}}

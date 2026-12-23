@@ -26,7 +26,7 @@ T={
   pose={'duduk-permisi duduk-kopi duduk-seruput':dict(lebih=14,potong=[(140,462),(160,474),(178,490),(218,521),(266,541),(314,547),(345,545),(372,530)],L=[(153,490),(156,465),(158,380)],R=[(354,550),(358,532),(362,440)]),
    'berdirikopi':dict(rata=True,potong=[(100,505),(134,514),(162,523),(214,519),(300,500)],L=[(128,530),(122,490),(124,400)],R=[(296,500),(289,460),(287,380)])}),
  'Alin':dict(kulit=True,lewati=['e2','e3','e4','e7','e8'],rahang=[(262,400),(281,427),(300,445),(330,466),(360,482),(384,488),(402,476),(430,452)],kiri=[(274,427),(278,470),(277,502),(287,517),(302,547),(304,572),(298,592),(290,610)],kanan=12,dalam=[(312,505),(376,500),(383,547),(430,562),(445,575),(456,590),(470,660),(312,660)],
-  pose={'duduk-tas duduk-dada duduk-kibas duduk-peluk':dict(potong=[(285,440),(298,443),(338,466),(378,482),(420,490)],L=[(294,470),(297,440),(298,350)],R=[(411,505),(413,480),(415,390)])}),
+  pose={'duduk-tas duduk-dada duduk-kibas duduk-peluk':dict(rambut=(104,52,38,74,34),bahu=(150,13),potong=[(285,440),(298,443),(338,466),(378,482),(420,490)],L=[(294,470),(297,440),(298,350)],R=[(411,505),(413,480),(415,390)])}),
  'Samsul':dict(lain={'e1':eSamsul(1,-7),'e2':eSamsul(1,9),'e3':eSamsul(-1,10),'e4':eSamsul(-1,0),'e5':eSamsul(1,3),'e6':eSamsul(3,-9),'e7':eSamsul(-1,10),'e8':eSamsul(0,0)},rahang=[(153,438),(162,465),(177,490),(194,512),(230,536),(275,555),(310,567),(335,570),(362,566),(385,553),(402,540),(425,515)],kiri=[(143,444),(135,470),(126,480),(122,515),(100,535)],pose={}),
  'Joni':dict(lewati=['e4'],rahang=[(173,480),(180,508),(189,524),(200,538),(225,559),(250,579),(275,598),(290,606),(303,608),(320,606),(334,597),(342,580)],
   kiri=[(175,500),(176,541),(166,543),(166,580),(158,620),(143,640)],
@@ -79,6 +79,8 @@ def kepala(n,q):
         if q.get('kulit'): # di antara rambut: hanya warna kulit leher yang dibuang
             r,gg,b=a[...,0],a[...,1],a[...,2];kulit=((r>178)&(r-gg<78)&(gg>112))|((gg>r-14)&(gg>110));m=m*np.maximum(nd.gaussian_filter(nd.binary_dilation(kulit&(m>.02),iterations=1).astype(float),.6),topeng(geser(q['dalam'],*g),w,h) if 'dalam' in q else 0)
         a[...,3]*=1-m
+        if q.get('kulit'): # sisa latar hijau di sela rambut: yang terang dibuang, tepi yang gelap dihilangkan warna hijaunya
+            r,gg,b=a[...,0],a[...,1],a[...,2];hijau=(gg>b+14)&(gg>r-4)&(a[...,3]>0);a[...,3]*=1-nd.gaussian_filter((hijau&(gg>95)).astype(float),.5).clip(0,1);a[...,1]=np.where(nd.binary_dilation(hijau,iterations=1),np.minimum(gg,(r+b)/2+2),gg)
         l,c=nd.label(a[...,3]>24);u=nd.sum(np.ones_like(l),l,range(1,c+1))
         for i in np.where(u<420)[0]:
             ys,xs=np.where(l==i+1)
@@ -98,7 +100,7 @@ def pose(n,q):
                 y0=next(y for y in np.arange(G[0,1],G[-1,1],-1.) if y<=potongY(yl(G,y))+4*f);x0=yl(G,y0);r=int(9*f);X=np.arange(int(x0)-r,int(x0)+r+1);baris=slice(int(y0),int(y0+6*f))
                 b=((lum[baris][:,X]<85)&(a[baris][:,X,3]>120)).sum(0).astype(float)*np.exp(-((X-x0)/(6*f))**2)
                 if b.sum()>1:G[:,0]+=(np.average(X,weights=b)-x0)*np.clip((G[:,1]-G[-1,1])/(y0-G[-1,1]),0,1)
-            H=PAD+int(max(C[:,1].max(),L[:,1].max(),Z[:,1].max()))+40
+            H=PAD+int(max(C[:,1].max(),L[:,1].max(),Z[:,1].max()))+(130 if 'rambut' in c else 40)
             y,x=np.mgrid[:H,:w].astype(float);Y=y-PAD;xl,xr=yl(L,Y),yl(Z,Y);v=np.clip((x-xl)/(xr-xl),0,1)
             # Warna leher diambil sedikit di bawah garis potong tanpa garis hitamnya, lalu diteruskan lurus ke atas.
             kulit=(a[...,3]>250)&(a[...,0]>120)&(a[...,0]-a[...,2]>30);yy,xx=np.mgrid[:h,:w].astype(float);dekat=kulit&(np.abs(yy-np.interp(xx,C[:,0],C[:,1])-12*f)<9*f)&(xx>yl(L,yy)+8*f)&(xx<yl(Z,yy)-8*f)
@@ -113,6 +115,12 @@ def pose(n,q):
             g=Image.new('L',(w*4,H*4));t=ImageDraw.Draw(g);tebal=c.get('tebal',5.2)*f
             for G in(L,Z):t.line([(px*4,(py+PAD)*4) for px,py in rapat(G,1) if py<potongY(px)+5*f],fill=255,width=int(tebal*4),joint='curve')
             g=np.asarray(g.resize((w,H),Image.BOX),float)/255;o[...,:3]=o[...,:3]*(1-g[...,None])+np.array([24,17,13])*g[...,None];o[...,3]=np.maximum(o[...,3],g*255)
+            if 'rambut' in c: # rambut di belakang leher (merah, hijau, biru, lebar kiri, lebar kanan), supaya tidak ada celah yang tembus ke latar
+                *warna,ki,ka=c['rambut'];bawah=C[:,1].max()+62*f;k=topeng([(L[-1,0]-ki*f*.9,L[-1,1]+PAD),(Z[-1,0]+ka*f*.6,Z[-1,1]+PAD),(Z[0,0]+ka*f,bawah+PAD),(L[0,0]-ki*f,bawah+PAD)],w,H);al=o[...,3:]/255
+                if 'bahu' in c: # rambut belakang diteruskan sampai tepat di atas garis bahu kiri (panjang, tebal)
+                    pj,tb=c['bahu'];X=np.arange(max(0,int(L[0,0]-pj*f)),int(L[0,0]));puncak=np.array([np.argmax(a[:,i,3]>128) for i in X],float);tepi=tb*f*np.clip((X-X[0])/(22*f),0,1)
+                    k=np.maximum(k,topeng([*zip(X,puncak-tepi+PAD),*zip(X[::-1],puncak[::-1]+9*f+PAD)],w,H))
+                o[...,:3]=o[...,:3]*al+np.array(warna,float)*(1-al);o[...,3]=np.maximum(o[...,3],k*255)
             simpan(o,d+f'pose-{nama}-leher.png')
             # Ujung leher badan dibuang di atas garis potong, dengan tepi lembut 5 titik. Hanya di antara garis tepi (ditambah tebal garisnya).
             atas=np.clip((np.interp(xx,C[:,0],C[:,1])-yy)/5+.5,0,1);lebar=9*f
