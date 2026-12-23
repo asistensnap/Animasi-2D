@@ -1,0 +1,30 @@
+JUDUL: Contoh
+GAYA: campur
+SUBTITLE: ya
+MUSIK: ya
+CHANNEL:
+
+# Baris yang diawali tanda pagar adalah catatan, tidak masuk film.
+# GAYA:    dhot, riplay, campur
+# LOKASI:  gang, kantin, pantai, atap (boleh ditambah: malam)
+# TOKOH:   ADIT, NARA, BU YATI
+# EMOSI:   biasa senang manis curiga sindir sebal marah kaget panik gugup malu ngakak sedih bangga datar
+#          imut ngambek ngantuk bengong nangis terharu putusasa syok pusing ngamuk licik malas
+#          berbinar cinta semangat takut
+# GAMBAR:  dekat, wajah, berdua, lebar (kosongkan saja, mesin memilih sendiri)
+# ARAHAN:  (datang NARA) (pergi NARA) (reaksi ADIT kaget) (hening 1.2) (lebar 2)
+#          (sisipan tiang) (sisipan foto) (sisipan langit)
+#          (pegang ADIT kamera) (pegang NARA foto) (pegang ADIT kado) (lepas ADIT)
+#          (teks Keesokan harinya)
+
+LOKASI: kantin
+(datang NARA)
+
+NARA [curiga]: Kamu ngapain di sini?
+(reaksi ADIT kaget 0.8)
+ADIT [gugup]: Nggak ngapa-ngapain, kok.
+(hening NARA datar 1.2)
+NARA [sindir]: Terus itu bakso siapa?
+ADIT [malu]: Punya kamu. Tadinya.
+NARA [marah]: Adit!
+(lebar 1.8)

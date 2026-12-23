@@ -36,6 +36,27 @@ Hasil masuk ke `out/test-episode.mp4`. Demo publik dapat dirender dengan musik d
 
 [Bentuk vokal Adit](media/vokal.png) · [Penutupan bibir Nara](media/bibir.png) · [Hitungan satu hingga tiga](media/hitung.png)
 
+## Mesin film dari naskah
+
+Folder [Film](Film/BACA-DULU.md) mengubah naskah teks menjadi film 1080p 60 fps. Mesin mengatur bidikan, ekspresi, gerak bibir, efek, musik dan subtitle. Semuanya berjalan di komputer sendiri.
+
+```sh
+npm ci
+node scripts/compile-cast.mjs
+node Film/mesin/uji.mjs
+node Film/mesin/film.mjs cek Film/episode/00-Contoh
+```
+
+| Bagian | Berkas |
+| --- | --- |
+| Cara menulis naskah | [BACA-DULU.md](Film/BACA-DULU.md) |
+| Urutan kerja dan daftar periksa film anime bergambar | [CARA-KERJA.md](Film/CARA-KERJA.md) |
+| Rig tokoh bergambar | [boneka.mjs](Film/mesin/rig/boneka.mjs) |
+| Kamera, transisi dan garis cepat | [sunting.mjs](Film/mesin/sunting.mjs) |
+| Pemotong lembar gambar menjadi pose | [bahan-gambar](Film/mesin/bahan-gambar/) |
+
+Gambar tokoh anime, naskah film dan rekaman suara tidak disertakan. Mesin naskah tetap jalan dengan tokoh Adit, Nara dan Bu Yati yang digambar dari kode.
+
 ## Arsip V4 · Adit di Kantin
 
 ![Adit berjalan, menoleh, dan mengangkat ponsel di kantin](media/Adit-Kantin.gif)

@@ -18,6 +18,14 @@ __pycache__/
 .voice-tools/
 .agents/
 .remotion/
+.runtime/
+Film/tokoh-anime/
+Film/latar-anime/
+Film/bahan/
+Film/episode/*/hasil/
+Film/episode/*/suara/
+Film/episode/*/bahan/
+Film/lembar-ekspresi.jpg
 src/generated.json
 src/cast-browser.js
 assets/characters/karakter_a/atlas-adit.png
