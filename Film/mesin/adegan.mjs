@@ -6,7 +6,6 @@ import {createCanvas,loadImage} from './rig/mesh.mjs'
 import {muatBoneka,gambarBoneka,duduk} from './rig/boneka.mjs'
 import {waktuTaksiran,kedip,kelopak} from './akting.mjs'
 import {pasangLogo} from './tulisan.mjs'
-import {pasangKanvas} from './transisi.mjs'
 const {min,max,sin,cos,PI,exp,abs,floor,round,sqrt,hypot}=Math
 export const W=1920,H=1080
 export const sat=x=>min(1,max(0,x)),mulus=(a,b,x)=>{const u=sat((x-a)/(b-a));return u*u*(3-2*u)},lerp=(a,b,t)=>a+(b-a)*t
@@ -153,11 +152,11 @@ export function vinyet(c,kuat=.30){const g=c.createRadialGradient(W/2,H*.47,H*.4
 
 // Subtitle, kartu nama dan logo ada di tulisan.mjs, karena dipakai juga oleh editor.
 export {subtitle,kartuNama,ikon,logo} from './tulisan.mjs'
-export async function siapkanLogo(){pasangKanvas(createCanvas);pasangLogo(await loadImage(berkas('bahan/logo-2d.png')))}
-// Bingkai kamera perekam dengan lampu REC
+export async function siapkanLogo(){pasangLogo(await loadImage(berkas('bahan/logo-2d.png')))}
+// Bingkai kamera perekam dengan lampu REC. Sudut kanan atas sengaja kosong karena itu tempat logo.
 export function bingkaiRekam(c,t,mulai=0,kuat=1){
  c.save();c.globalAlpha=kuat;c.strokeStyle='rgba(255,255,255,.85)';c.lineWidth=5;const p=70,l=86
- for(const [x,y,a,b] of [[p,p,1,1],[W-p,p,-1,1],[p,H-p,1,-1],[W-p,H-p,-1,-1]]){c.beginPath();c.moveTo(x+l*a,y);c.lineTo(x,y);c.lineTo(x,y+l*b);c.stroke()}
+ for(const [x,y,a,b] of [[p,p,1,1],[p,H-p,1,-1],[W-p,H-p,-1,-1]]){c.beginPath();c.moveTo(x+l*a,y);c.lineTo(x,y);c.lineTo(x,y+l*b);c.stroke()}
  if(t%1.1<.72){c.fillStyle='#ff3434';c.beginPath();c.arc(p+52,p+54,15,0,7);c.fill()}
  c.fillStyle='#fff';c.font='600 40px Bahnschrift';c.fillText('REC',p+82,p+68)
  const d=max(0,t-mulai),j=n=>String(floor(n)).padStart(2,'0');c.font='500 34px Consolas';c.fillText('00:'+j(d/60)+':'+j(d%60)+':'+j(d%1*24),p+36,H-p-34);c.restore()

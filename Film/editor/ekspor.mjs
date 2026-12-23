@@ -9,14 +9,12 @@ import {once} from 'node:events'
 import {fileURLToPath} from 'node:url'
 import {createCanvas,loadImage,ImageData} from '@napi-rs/canvas'
 import {binary,run,probe,root} from '../../scripts/common.mjs'
-import {pasangKanvas} from '../mesin/transisi.mjs'
 import {pasangLogo} from '../mesin/tulisan.mjs'
 import {W,H,FPS,jadwal,totalBingkai,lamaFilm,isiBingkai,setengahTransisi,bingkaiSumber,polos,gambarKlip,alihGambar,gambarTeks,gambarAkhir,bagianBicara,titikKeras,pengaliMundur,TURUN,NAIK,penguat} from './susun.mjs'
 const {min,max,round,floor}=Math
 const SR=48000,INI=fileURLToPath(import.meta.url),FILM=path.dirname(path.dirname(INI))
 export const MUTU={tinggi:{crf:13,skala:1,nama:'1080p kualitas tinggi',untuk:'Untuk diunggah ke YouTube'},duaka:{crf:16,skala:4/3,nama:'2K (2560 x 1440)',untuk:'Gambarnya tidak lebih detail, tapi YouTube biasanya menampilkannya lebih tajam. Lebih lama'},ringan:{crf:23,skala:1,nama:'1080p ringan',untuk:'Ukuran kecil, untuk dikirim lewat chat'}}
 export const NAMA_EKSPOR={tinggi:'-edit',duaka:'-edit-2K',ringan:'-edit-ringan'}
-pasangKanvas(createCanvas)
 
 // ---------- Gambar ----------
 const awal=n=>String(max(0,(n-.25)/FPS))

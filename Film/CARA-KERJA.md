@@ -45,6 +45,7 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 | `node ADEGAN lembar papan.jpg 12.5 13.0` | papan gambar pada detik tertentu |
 | `node ADEGAN gambar 12.5 folder` | satu gambar ukuran penuh |
 | `node ADEGAN lukisan` | menggambar ulang filmnya saja, tanpa teks dan suara (sekitar 20 menit untuk 1 menit film) |
+| `node ADEGAN lukisan 5.7-9.8 52-61` | menggambar ulang hanya detik yang berubah, sisanya disalin dari gambar lama tanpa turun mutu |
 | `node ADEGAN susun` | menyusun video dari gambar yang sudah ada: transisi, teks, suara (beberapa menit) |
 | `node ADEGAN buat` | keduanya sekaligus, video penuh 1080p 60 fps |
 | `node Film/mesin/uji.mjs` | pemeriksaan mesin |
@@ -83,8 +84,11 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 - [ ] Bidikan panjang diberi zoom pelan.
 - [ ] Zoom cepat ke wajah untuk kaget, zoom keluar untuk memperlihatkan kelucuan.
 - [ ] Kepala tidak terpotong dan tidak tertutup logo atau subtitle.
-- [ ] Transisi besar tidak dipakai di setiap potongan, supaya tetap terasa. Potongan lain memakai larut halus 0,24 detik.
-- [ ] Transisi mulai dan berhenti pelan. Tidak ada geseran yang mendadak.
+- [ ] Transisi besar tidak dipakai di setiap potongan, supaya tetap terasa. Potongan lain dipotong langsung.
+- [ ] Tidak ada gambar yang ditumpuk tembus pandang atau dikaburkan saat berganti. Larut 0,2 detik membuat wajah bertumpuk dan pengguna melihatnya seperti lag.
+- [ ] Transisi mulai dan berhenti pelan. Tidak ada geseran yang mendadak. Lihat bingkai pertama transisi: gambar berikutnya tidak boleh sudah tampak di tepi.
+- [ ] Tinggi kepala dengan rambut sekitar 28 sampai 30 cm untuk semua tokoh dewasa. Atur di `BESAR_KEPALA` dalam `mesin/rig/boneka.mjs`. Helm ikut mengecil bersama kepala.
+- [ ] Tokoh yang duduk berjajar terlihat sama besar. Tokoh di samping orang gemuk mudah tampak kekecilan.
 
 **Suara**
 - [ ] Jeda diisi efek lucu, tetapi tidak menimpa ucapan.
@@ -96,7 +100,7 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 
 **Berkas**
 - [ ] Klip dan gambar pembuka memakai sumber HD.
-- [ ] Logo PNG tembus pandang, tanpa kotak.
+- [ ] Logo PNG tembus pandang, tanpa kotak. Tidak ada garis atau benda lain tepat di belakang logo, termasuk sudut bingkai REC.
 - [ ] Video lama dihapus setelah video baru lolos pemeriksaan.
 
 ## Yang terbukti gagal dan gantinya
@@ -157,14 +161,19 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 
 | Adegan | Suasana |
 | --- | --- |
-| Tempat ramai (gang, lorong) | terdengar jelas dan hidup, naik di sela kalimat |
-| Ada yang bicara | turun, kira-kira 20 sampai 24 dB di bawah dialog |
-| Ruang studio | dengung lampu, AC tua, kru samar. Tidak ada suara gang di sini |
+| Tempat ramai (gang, lorong) | terdengar hidup saat tidak ada yang bicara. Di bawah dialog cukup kicau burung yang pelan dan rata |
+| Ada yang bicara | minimal 23 dB di bawah dialog |
+| Ruang studio | kru sangat samar, dengung rendah dibuang. Tidak ada suara gang di sini |
 | Jeda canggung atau semua orang diam | suasana ikut mati, supaya sepinya terasa lucu |
 | Gerakan yang terlihat | diberi suara kecil: gesekan baju, kursi berderit, pena menulis |
 
 - Naskah menang. Kalau naskah menulis adegannya hening, jangan ditambah suara.
 - Cari dulu di `bahan/suara`. Kalau tidak ada yang pas, buat di ElevenLabs dan simpan di `bahan/suara/9-buatan-elevenlabs`.
+- Suasana di bawah dialog minimal 23 dB lebih pelan dari suara tokoh. Di adegan ramai tanpa dialog, sekitar 8 dB lebih pelan.
+- Jangan memakai suasana yang berdengung rendah (mesin motor, AC, wajan) di bawah dialog. Buang nada di bawah 160 Hz, dan di pembuka cukup kicau burung.
+- Keras suasana harus rata. Naik turun cepat di sela kata terdengar seperti noise.
+- Dua tokoh tidak bicara bersamaan. Beri jarak minimal 0,03 detik, termasuk saat dialognya memotong kalimat orang lain.
+- Rekaman dialog tidak boleh disambung di tengah kata atau diubah lajunya.
 - Setelah ditambah, transkripsikan campuran akhirnya. Kalau dialog jadi tidak jelas, suasananya yang diturunkan.
 
 ## Editor

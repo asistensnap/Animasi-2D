@@ -81,10 +81,13 @@ function hapusGarisLeher(im){
  }
  g.putImageData(k,0,0);return c
 }
+// Besar kepala terhadap badan. Gambar aslinya ada yang berkepala terlalu besar, jadi disamakan: tinggi kepala dengan rambut sekitar 28 sampai 30 cm.
+const BESAR_KEPALA={'Alin/rangka':.83,'Joko/rangka-kurir-helm':.81}
 export async function muatBoneka(nama,baju='rangka'){
  const kunci=nama+'/'+baju
  if(gudang.has(kunci))return gudang.get(kunci)
  const dir=AKAR+nama+'/potongan/'+baju+'/',R=JSON.parse(fs.readFileSync(dir+'rangka.json','utf8')),T={}
+ const bk=BESAR_KEPALA[kunci];if(bk){const K=R.kepala;K.pos=[0,1].map(i=>K.pos[i]+K.poros[i]*K.s*(1-bk));K.s*=bk}
  for(const n of ['badan','bawah','kaki',...TANGAN.map(t=>'lengan-'+t)])T[n]=Tekstur.dariGambar(await loadImage(dir+n+'.png'))
  if(fs.existsSync(dir+'bahu.png'))T.bahu=Tekstur.dariGambar(await loadImage(dir+'bahu.png'))
  const it=await loadImage(dir+'leher.png'),ct=createCanvas(it.width,it.height),gt=ct.getContext('2d');gt.drawImage(it,0,0);const topeng=gt.getImageData(0,0,it.width,it.height).data
