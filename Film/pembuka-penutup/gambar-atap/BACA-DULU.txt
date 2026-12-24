@@ -1,0 +1,11 @@
+Cara membuat 300 gambar pembuka (Film/bahan/gerak/pembuka-atap). Hanya perlu diulang kalau gerak atau suaranya berubah.
+Salinan skrip dari .runtime/kerja/pembuka-penutup; jalankan di folder itu (gambar sementaranya di flow3/ dan v4/).
+
+Bahan: Film/bahan/gerak/pembuka-atap-asli/bapak.mp4 dan kucing.mp4 (video Google Flow, 24 gambar per detik, 1080p).
+1. ffmpeg: bapak.mp4 jadi flow3/k2/001.jpg dst, kucing.mp4 jadi flow3/k3/001.jpg dst. flow3/k3b = k3 dengan garis mata gambar 36, 37, 38 dibersihkan.
+2. v4/pelat-tangan.png = latar di belakang tangan: nilai tengah gambar 62 sampai 112 langkah 5, potongan y 0-660, x 520-900.
+3. v4/siap.py   = pisahkan tangan, badan, tujuh jemuran, ekor kucing, dan latar kosong dari satu gambar diam (gambar 10). tiang.mjs = tiang jemuran.
+4. v4/buat.py   = semua gerak dengan kurva halus: lambaian (T = lama satu lambaian), kepala, napas, kedip, jemuran, ekor.
+                  Hanya mulut dan kepala kucing dari video, dipaskan ke rekaman suara di tabel K.
+5. v4/angguk.py = haluskan anggukan kucing (jalankan "buat.py 0 1 -" dulu, lalu angguk.py, lalu buat.py lagi).
+6. ukur-goyang.py = ukur getar tiap bagian. Jemuran dan badan harus di bawah 0,05 titik.

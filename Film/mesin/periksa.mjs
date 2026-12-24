@@ -14,7 +14,7 @@ const letak=[path.resolve(file),fileURLToPath(new URL('../'+file.replaceAll('\\'
 const M=await import(pathToFileURL(letak).href),B=M.BIDIKAN,total=round(M.LAMA*FPS),K=.1
 const kanvas=createCanvas(W*K,H*K),c=kanvas.getContext('2d'),asli=c.setTransform.bind(c);c.murni=asli;c.setTransform=(a,b,d,e,f,g)=>typeof a==='number'?asli(a*K,b*K,d*K,e*K,f*K,g*K):asli(a)
 // Untuk periksa_video.py: letak potongan dan bentuk mulut tiap bingkai.
-if(process.argv[3]==='--bibir'){const bibir=[];for(const u of M.UCAPAN){const A=await M.muat[u.siapa]();let s='';for(let t=u.a;t<u.b;t+=1/FPS)s+=(A.main.pose(t).mulut||'-').slice(-1);bibir.push([u.id,u.a,s])}
+if(process.argv[3]==='--bibir'){const bibir=[];for(const u of M.UCAPAN.filter(u=>M.muat[u.siapa])){const A=await M.muat[u.siapa]();let s='';for(let t=u.a;t<u.b;t+=1/FPS)s+=(A.main.pose(t).mulut||'-').slice(-1);bibir.push([u.id,u.a,s])}
  fs.writeFileSync(process.argv[4],JSON.stringify({potongan:B.map(s=>[s.a,s.alih?.[1]??TRANSISI[s.alih?.[0]]?.lama??0]),bibir}));process.exit(0)}
 catatan.aktif=true
 const F=B.map(s=>ceil(s.a*FPS-1e-6)),ke=f=>{let i=0;while(i+1<F.length&&F[i+1]<=f)i++;return i}

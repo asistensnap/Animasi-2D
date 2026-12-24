@@ -52,6 +52,8 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 | `node ADEGAN lukisan 5.7-9.8 52-61` | menggambar ulang hanya detik yang berubah, sisanya disalin dari gambar lama tanpa turun mutu |
 | `node ADEGAN susun` | menyusun video dari gambar yang sudah ada: transisi, teks, suara (beberapa menit) |
 | `node Film/editor/gabung.mjs <episode> 1 2` | menggabungkan scene menjadi satu film 1080p, lihat **Menggabungkan scene** |
+| `python Film/mesin/ratakan_film.py <episode>` | meratakan suara seluruh film gabungan, lihat **Film lengkap** |
+| `node Film/editor/lengkap.mjs <episode>` | memasang pembuka dan penutup, hasilnya `-LENGKAP.mp4`, lihat **Film lengkap** |
 | `node ADEGAN buat` | keduanya sekaligus, video penuh 1080p 60 fps |
 | `node ADEGAN contoh` | contoh kecil 480p dengan suara dan transisi, beberapa menit |
 | `node Film/mesin/periksa.mjs ADEGAN` | mencari potongan yang meloncat, kepala yang melompat atau goyang, pose yang berganti di tengah bidikan, dan leher yang belum menyatu (sekitar 1 menit) |
@@ -209,6 +211,33 @@ Cara kedua, kalau video Flow tidak bisa atau hasilnya jelek: gambar pose langkah
 
 Bidikannya harus memperlihatkan kaki. Kalau kakinya tidak perlu terlihat, potong ke orang lain lalu kembali saat tokohnya sudah sampai.
 
+## Kendaraan yang lewat cepat di video Flow
+
+Contohnya Vespa di penutup. Dua hal yang selalu rusak: penghalusan otomatis ke 60 gambar per detik merobek kendaraannya, dan video Flow sendiri melelehkan wajah pengendaranya di beberapa gambar. Caranya (`mesin/bahan-gambar/vespa/`, jalankan berurutan dari folder kerja):
+
+1. `halus60.py`: haluskan seluruh videonya. Orang yang berjalan hasilnya bagus, kendaraannya nanti diganti.
+2. `lacak_vespa.py`: ukur letak kendaraan di tiap gambar asli.
+3. `topeng_vespa.py`: pisahkan kendaraan dari latar (yang tetap sama kalau digeser mengikuti kendaraan = kendaraan).
+4. `pasang_vespa.py`: geser kendaraannya sebagai satu benda utuh di atas latar yang bersih, bayangannya ikut, wajah yang leleh diganti wajah bersih dari gambar terdekat, dan orang di belakang sela diambil dari gambar sesudah kendaraan lewat.
+
+Lihat hasilnya diperbesar di tiap gambar. Orang yang diam boleh diambil dari gambar lain, orang yang berjalan tidak.
+
+**Cara yang lebih baik (dipakai di penutup versi 2, sesudah pemilik film melihat Joni dan Samsul masih goyang dan kabur):** jangan ambil kendaraannya dari video sama sekali. Minta satu gambar kendaraan beserta penumpangnya di latar hijau, kecilkan sekali saja ke ukuran layar, lalu geser dengan jumlah titik bulat yang sama di tiap bingkai (tidak pernah setengah titik, tidak diayun). Yang bergerak sendiri hanya baut rodanya, diputar sesuai jarak. Bayangannya digambar di bawah roda. Skripnya `mesin/bahan-gambar/pembuka-penutup/vespa_hijau.py` dan fungsi `vespa` di `pembuka-penutup.mjs`.
+
+**Kamera goyang di video Flow:** video yang tampak diam tetap bergeser sampai 1 titik bolak-balik dan terlihat bergetar. Luruskan tiap bingkai ke gambar diam, lalu pakai gambar diam itu sebagai latar dan ambil hanya orangnya dengan tepi longgar (`pasang_jalan.py`). Latar di belakang orang diambil dari akhir video itu sendiri supaya menyatu.
+
+## Benda yang dipegang dan bergerak
+
+Tangan dan badan boleh dari video Flow, tetapi benda kakunya diganti satu gambar yang bersih.
+
+1. `sapu_scene5.py` atau `layar_scene5.py`: badan dan tangan dari video. Putaran yang diulang disatukan ujungnya dengan `putar`. Video Flow hanya digambar sekitar 8 kali per detik, jadi gerak yang cepat akan berbayang; pakai bagian yang pelan saja, atau susun dari potongan gambar.
+2. `sapu_bersih.py lacak`: letak ikatan sapu dikunci ke tangan, arah dan lengkungnya dari bentuk sapu lama. `sapu_bersih.py pasang`: sapu lama dibuang, sapu bersih dipasang.
+3. Gambar dekat tangan mengambil sapu disusun dari potongan (`ambil_scene5.py`): tembok kosong, pengki, telapak di belakang sapu, sapu, lalu jempol dan jari di depannya. Ukurannya 12 titik per cm.
+4. Tangan menaruh atau melepas benda (`headphone_scene5.py`): jangan memperlambat video. Bingkainya jadi berbayang dan tangannya hampir tidak bergerak. Minta tiga gambar ke Flow dari satu gambar yang sama: tempatnya kosong, bendanya saja di latar hijau, tangannya saja di latar hijau dengan jari lengkap. Letaknya sama persis dengan gambar asal, jadi tinggal disusun: jari di belakang benda, benda, lalu jempol di depannya. Geraknya: turun dan menyentuh, jari membuka, tangan pergi searah lengan, lalu bendanya diam sendiri sebentar. Kabel digambar sendiri supaya ujung bawahnya diam.
+5. Pengki di tangan Nara: `pengki_nara.py`, pose `pengki-kecil-cermin`.
+6. Lihat tepi tokohnya diperbesar dua kali dari gambar 1080p. Kalau bergerigi, haluskan dengan `mulus` di `sapu_bersih.py`: bentuk tepinya dihaluskan, dan warnanya rata-rata garis hitam di dekatnya. Jangan menyalin warna titik terdekat: garis hitamnya jadi putus-putus.
+7. Tangan yang salah gambar di video diganti dengan `tangan_yati.py`: Flow membetulkan tangannya di gambar asli, lalu hanya lengan bawah dan tangan yang baru ditempel dan mengikuti badan di setiap bingkai (`lacak`, lalu `sapu_bersih.py pasang`). Ukur dulu skala dan geseran gambar Flow terhadap aslinya (`PETA`), karena Flow kadang melebarkan kanvasnya. Kalau posenya berubah di tengah gerakan, pasangkan titik yang sama di kedua gambar (`SAMA`) supaya garisnya tidak dobel.
+
 ## Leher menyatu
 
 Setiap kepala dipotong tepat di garis rahang, dan leher hanya digambar bersama badan. Waktu kepala menoleh atau menunduk, lehernya tetap menempel di kerah dan tidak pernah terlihat patah.
@@ -278,14 +307,17 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 | Adegan | Suasana |
 | --- | --- |
 | Tempat ramai (gang, lorong) | terdengar hidup saat tidak ada yang bicara. Di bawah dialog cukup kicau burung yang pelan dan rata |
-| Ada yang bicara | minimal 23 dB di bawah dialog |
+| Ada yang bicara | minimal 23 dB di bawah dialog kalau ada musik; sekitar 18 dB kalau adegannya tanpa musik |
 | Ruang studio | kru sangat samar, dengung rendah dibuang. Tidak ada suara gang di sini |
 | Jeda canggung atau semua orang diam | suasana ikut mati, supaya sepinya terasa lucu |
 | Gerakan yang terlihat | diberi suara kecil: gesekan baju, kursi berderit, pena menulis |
 
 - Naskah menang. Kalau naskah menulis adegannya hening, jangan ditambah suara.
 - Cari dulu di `bahan/suara`. Kalau tidak ada yang pas, buat di ElevenLabs dan simpan di `bahan/suara/9-buatan-elevenlabs`.
-- Suasana di bawah dialog minimal 23 dB lebih pelan dari suara tokoh. Di adegan ramai tanpa dialog, sekitar 8 dB lebih pelan.
+- Adegan tanpa musik tidak boleh terasa kosong. Pengguna menegur scene 5 karena suasananya 27 dB di bawah dialog dan isinya nada rendah yang tidak keluar dari pengeras suara HP. Ukur menurut telinga (`telinga` di `campur_casting.py`), bukan rms biasa: saat hening sekitar 16 dB di bawah dialog, saat ada yang bicara sekitar 18 dB. Isinya harus punya nada tinggi (jangkrik, angin, daun).
+- Dialog selalu paling keras: setiap kalimat minimal 12 dB di atas jumlah semua suara lain. Cek per kalimat dengan `imbang_suara.py`. Bunyi sapu dan musik diturunkan saat ada yang bicara, bukan dialognya yang dinaikkan.
+- Setiap gerak yang terlihat punya bunyi: menengok, berdiri, melangkah, mengambil dan menaruh benda, menarik tangan. Bunyinya jatuh tepat di bingkai kejadiannya.
+- Di adegan yang ada musiknya, suasana di bawah dialog minimal 23 dB lebih pelan dari suara tokoh. Di adegan ramai tanpa dialog, sekitar 8 dB lebih pelan.
 - Jangan memakai suasana yang berdengung rendah (mesin motor, AC, wajan) di bawah dialog. Buang nada di bawah 160 Hz, dan di pembuka cukup kicau burung.
 - Keras suasana harus rata. Naik turun cepat di sela kata terdengar seperti noise.
 - Dua tokoh tidak bicara bersamaan. Beri jarak minimal 0,03 detik, termasuk saat dialognya memotong kalimat orang lain.
@@ -303,10 +335,39 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 - `2` atau `2:kamera`: kamera bergeser dari tokoh lama ke tokoh baru. Untuk scene di ruangan yang sama.
 - `3:lebur`: gambar melebur pelan. Hanya untuk pindah tempat atau waktu, karena wajahnya sempat bertumpuk.
 - `4:lebur:30:51`: melebur 30 bingkai (setengah detik) dan membuang 51 bingkai terakhir scene sebelumnya. Untuk scene yang dibuka klaper: leburannya selesai tepat saat klaper menutup, musik lama terpotong oleh bunyi itu, dan klapernya tidak berbunyi dua kali. Angka keduanya = panjang scene lama dikurangi detik klaper penutupnya, dikali 60.
+- `5:lebur:50:0:20`: untuk scene lama yang berakhir gelap (lampu mati). Gelapnya ditahan 20 bingkai lagi, lalu scene baru muncul pelan selama 50 bingkai dan suaranya ikut naik. Tanpa penahan, gelapnya terlalu singkat dan terasa seperti kedipan. Panjang lebur harus lebih pendek dari layar gelapnya (scene 4: 60 bingkai).
+- Sebelum menggabungkan, ukur keras dialog setiap scene. Nilai tengahnya harus sama, paling jauh 0,5 dB.
 - Selama sambungan kedua scene tetap video hidup. Gambar yang membeku atau dikaburkan terlihat seperti ngelag.
 - Musik dan suara ruangan menyilang pelan. Dialog dan efek tetap utuh.
 - Tulisan REC diam di layar. Awal scene digambar lagi dengan `TANPA_REC=1`.
 - `BUKA-EDITOR.cmd` membuka seluruh film. Proyek scene 1 saja tersimpan di `proyek-scene-1.json`.
+
+## Pembuka dan penutup tetap
+
+Keputusan pemilik film, 24 Desember 2026: **setiap film memakai pembuka yang sama dan penutup yang sama; pembuka dan penutup berbeda satu sama lain.** Jangan dibuat ulang untuk film baru. Hasil jadinya ada di `pembuka-penutup/OPENING` dan `pembuka-penutup/CLOSING`.
+
+- Pembuka (5 detik, versi 4) = atap rumah sore hari seperti video pembuka lama milik pemilik film (`Opening.mp4`): bapak bersarung melambai, kucing oren kecil di tembok atap bilang "Subscribe!" dengan suara kartun yang pelan. Musiknya "TOON Opening", **paling keras** (setara dialog film, -13,5 LUFS), kucingnya 5 dB di bawah musik. **Tidak ada tulisan sama sekali** (`TULISAN=false`), tidak ada ketawa. Versi 1 (kentongan), 2 (kucing berkacamata) dan 3 (gerak langsung dari video Flow) ditolak.
+- Penutup (12 detik) = satu adegan 2D lalu logo. Adegannya: di depan Gang Holiwud, Joni dan Samsul lewat naik Vespa, Bu Yati dan Alin berjalan pergi; gang meredup, logo digaris, lalu logo jadi. **Tidak ada kata-kata** seperti terima kasih atau sampai jumpa. **Pagar gang selalu terbuka. Alin lebih tinggi dari Bu Yati.** Klipnya selesai tepat saat lingkarannya habis menutup.
+- **Tidak ada layar hitam di mana pun:** tidak di ujung pembuka, tidak di antara bagian, dan tidak ditahan sesudah lingkaran penutup habis.
+- Musik penutup memakai **versi pertama** (musik gang santai, kentongan, dan ketawa kecil di akhir), atas permintaan pemilik film.
+- Gerak: `pembuka-penutup/pembuka-penutup.mjs`. Logo digambar dengan kode dari `mesin/logo.mjs` (`BENTUK`). Kalau `logo.mjs` diubah, `bahan/logo-2d.png` harus tetap sama persis.
+- Gambar gang: **latarnya satu gambar diam** (`bahan/gerak/penutup-gang-jalan-kosong.jpg`). Dari video Flow (`penutup-gang-jalan-asli.mp4`) hanya Bu Yati, Alin dan bayangannya yang diambil, jadi latarnya tidak mungkin bergoyang. Vespanya satu gambar tajam yang digeser 12 titik penuh tiap bingkai. Skripnya di `mesin/bahan-gambar/pembuka-penutup/`.
+- Gambar pembuka: `bahan/gerak/pembuka-atap/`, cara membuatnya di `pembuka-penutup/gambar-atap/BACA-DULU.txt`. Pelajarannya: **video Flow jangan diputar bolak-balik atau dipercepat apa adanya**, karena jemuran, sarung, dan kaki ikut bergetar ("masih goyang goyang tidak mulus"). Pisahkan tiap bagian dari satu gambar diam, gerakkan dengan kurva halus, dan biarkan yang lain diam. Ukur dengan `ukur-goyang.py`: getar jemuran dan badan harus di bawah 0,05 titik. Kepala kucing di video Flow bergetar 1 titik bahkan saat diam, jadi saat diam pakai satu gambar tetap. **Benda yang diikat harus terlihat tempat mengikatnya** (tali jemuran tanpa tiang ditolak), dan kucing tidak boleh terlalu besar.
+- Suara: `pembuka-penutup/suara.py`. Semuanya buatan ElevenLabs. Waktunya dibaca dari berkas gerak, jadi bunyi dan gerak tidak bisa bergeser sendiri-sendiri. Musiknya 120 ketukan per menit; ukur letak pukulan musik dari berkasnya sebelum dipasang, jangan dikira-kira.
+- Setengah detik terakhir pembuka melebur ke gambar pertama film (diam), lalu filmnya baru berjalan. Sapuan awal penutup menutup 1,3 detik terakhir film yang masih bergerak. Penutup dipasang paling akhir. Semuanya dikerjakan `editor/lengkap.mjs`, jangan disusun tangan.
+- Perintah: `node Film/pembuka-penutup/pembuka-penutup.mjs video pembuka keluar.mp4 --film folder` (folder berisi 0001.jpg dan seterusnya dari film) dan `python Film/pembuka-penutup/suara.py folder`.
+
+## Film lengkap
+
+Dipakai pertama kali 24 Desember 2026 untuk scene 1 sampai 5. Urutannya selalu: `gabung.mjs` (gambar), `ratakan_film.py` (suara), `lengkap.mjs` (pembuka dan penutup).
+
+**`python Film/mesin/ratakan_film.py <episode>`** mengukur setiap kalimat menurut telinga, lalu menulis perubahannya ke `editor/proyek-awal.json` dan `editor/ratakan.json`. Boleh diulang, hasilnya tidak bertumpuk. Sesudah `gabung.mjs` dijalankan lagi, alat ini juga harus dijalankan lagi.
+
+- Setiap kalimat disamakan dengan nilai tengah semua kalimat (di film ini -12,6 LUFS). Teriakan dan tawa boleh 1,5 dB lebih keras. Kalimat yang diucapkan berdua dihitung sebagai satu suara.
+- Suasana tiap scene paling pelan 23 dB di bawah dialog. Sebelumnya scene 1 sampai 4 sekitar 28 dB di bawah dialog dan scene 5 hanya 18, jadi pergantiannya terasa.
+- Dialog minimal 12 dB di atas jumlah suara lain. Yang diturunkan hanya efek atau musik pendek yang memang menutupi kalimat itu.
+
+**`node Film/editor/lengkap.mjs <episode>`** menyalin gambar film apa adanya, tidak dikompres ulang. Yang digambar baru hanya pembuka, penutup, dan beberapa detik sebelum penutup, dengan setelan video yang sama persis (`--gabung`). Kalau setelan di `ekspor.mjs` diubah, `SETELAN` di `lengkap.mjs` dan `--gabung` di `pembuka-penutup.mjs` harus ikut diubah. Skripnya berhenti sendiri kalau setelannya berbeda.
 
 ## Editor
 

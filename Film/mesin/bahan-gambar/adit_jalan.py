@@ -1,4 +1,4 @@
-# Adit berjalan ke kanan. Sumber: Film/bahan/gerak/adit-jalan-asli.mp4, video 4 detik 1080p dari Google Flow (Frames: gambar awal dan akhir dari rakitan film di latar hijau).
+# Adit berjalan ke kanan (scene 4, take 48). Sumber: Film/bahan/gerak/adit-jalan-asli.mp4, video 4 detik 1080p dari Google Flow (Frames: gambar awal dan akhir dari rakitan film di latar hijau).
 # Jalankan berurutan dari folder kerja yang kosong di .runtime/kerja:
 #   python adit_jalan.py ambil    pecah videonya jadi gambar
 #   python adit_jalan.py lacak    ukur telapak yang menapak di tiap bingkai (kotak telapaknya ditulis di bawah, dari melihat gambarnya)

@@ -1,6 +1,6 @@
 ---
 name: animasi-2d-film
-description: Aturan wajib film anime 2D di D:\Animasi 2D\Film. Pakai setiap kali membuat atau merevisi scene, menit, episode, tokoh, pose, gerak, leher, bibir, transisi, suara, contoh 480p atau render 1080p film ini, juga saat pengguna bilang "lanjut scene", "patah", "goyang", "leher", atau "lipsync".
+description: Aturan wajib film anime 2D di D:\Animasi 2D\Film . Pakai setiap kali membuat atau merevisi scene, menit, episode, tokoh, pose, gerak, leher, bibir, transisi, suara, contoh 480p atau render 1080p film ini, juga saat pengguna bilang "lanjut scene", "patah", "goyang", "leher", atau "lipsync".
 ---
 
 # Film anime 2D: aturan supaya tidak revisi berulang
@@ -33,7 +33,8 @@ Baca dulu: `Film/POSISI-TERAKHIR.md` (yang sudah selesai dan langkah berikutnya;
 5. Render contoh kecil: `node menit-N.mjs contoh` (480p, beberapa menit).
 6. Periksa contohnya: `python Film/mesin/periksa_video.py <menit-N.mjs> <contoh.mp4>`, lalu lihat sendiri beberapa gambar dari videonya.
 7. Baru kirim contoh ke pengguna. Setelah disetujui: `lukisan`, `susun --proyek`, lalu gabungkan dengan scene sebelumnya memakai `node Film/editor/gabung.mjs <episode> 1 2 ...` (1080p). Lalu bersih-bersih.
-8. Catat pelajaran baru di sini dan di `CARA-KERJA.md`.
+8. Kalau semua scene sudah disetujui: `python Film/mesin/ratakan_film.py <episode>`, lalu `node Film/editor/lengkap.mjs <episode>`. Hasilnya `-LENGKAP.mp4` dengan pembuka dan penutup. Rinciannya di `CARA-KERJA.md` bagian "Film lengkap".
+9. Catat pelajaran baru di sini dan di `CARA-KERJA.md`.
 
 Pastikan video yang diperiksa benar-benar yang baru: cocokkan jam berkasnya dengan jam render selesai.
 
@@ -53,6 +54,8 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - `tenang:true` untuk semua tokoh. Badan, kepala, tangan dan kamera diam kalau tidak ada alasan bergerak. Yang terus jalan hanya napas dan kedipan.
 - Menoleh: mata dulu, kepala menyusul sambil sedikit menunduk dan berkedip, badan belakangan.
 - **Berjalan harus benar-benar melangkah** (keputusan pemilik film, 24 Desember 2026, berlaku untuk semua film): kaki bergantian melangkah, lengan mengayun pelan, telapak yang menapak diam di lantai, mulai dan berhentinya pelan. Badan yang berdiri **tidak boleh digeser** ke tempat lain di dalam bidikan. Buat videonya di Flow dari gambar awal dan gambar akhir tokohnya. Kalau video Flow tidak bisa atau hasilnya jelek, buat dari gambar seperti biasa: beberapa pose langkah berurutan. Caranya di `CARA-KERJA.md` bagian "Berjalan".
+- **Kendaraan yang lewat (Vespa) di video Flow selalu diperiksa diperbesar.** Penghalusan otomatis merobeknya dan wajah pengendaranya sering leleh. Caranya di `Film/CARA-KERJA.md` bagian "Kendaraan yang lewat cepat di video Flow".
+- **Video Flow tidak boleh diputar bolak-balik atau dipercepat apa adanya** (pembuka ditolak 24 Desember 2026: "masih terlihat goyang goyang tidak mulus"). Benda yang seharusnya diam (jemuran, sarung, kaki) ikut bergetar. Pisahkan bagian yang bergerak dari satu gambar diam, gerakkan dengan kurva halus, lalu ukur dengan `Film/pembuka-penutup/gambar-atap/ukur-goyang.py`. Benda yang digantung atau diikat harus terlihat tempat mengikatnya.
 - Gambar badan tidak pernah ditekuk atau dilenturkan. Gerak tangan baru berarti gambar pose baru.
 - Pose berganti **tepat di potongan gambar**, tidak pernah di tengah bidikan.
 - Wajah yang bentuk kepalanya berbeda (dagu bergeser lebih dari 20 titik, misalnya seri `e` Samsul) hanya dipakai mulai tepat di potongan, dan tidak berkedip.
@@ -63,8 +66,11 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 
 - Tangan atau benda tidak digerakkan sebagai lapisan sendiri. Kertas turun = gambar pose lain, digantikan tepat di potongan (potong dulu ke tokoh lain, lalu kembali). Lapisan lengan yang digeser terlihat copot.
 - Setiap tangan tersambung ke pergelangan, siku dan bahu. Jumlahnya dua, besarnya sama, dan tingginya masuk akal.
+- **Tangan yang tidak memegang apa-apa juga diperiksa dari dekat, di gambar asal sebelum dijadikan video.** Pergelangannya lurus dengan lengan bawah. Berkacak pinggang berarti jempol di sabuk dan jari ke depan, atau tangan tergantung bebas. Telapak terbuka di punggung dengan pergelangan menekuk terlihat patah.
 - Setiap benda dipegang tangan yang terlihat, atau jelas bersandar pada sesuatu. Tidak ada benda yang muncul sendiri dari balik pintu.
 - Ukuran benda dibandingkan dengan kepala (sekitar 28 cm dengan rambut): kerupuk sekitar sepertiga kepala, gelas sepertiga, kertas A4 sedikit lebih tinggi dari wajah.
+- **Benda yang sama harus sama ukurannya di semua bidikan, dekat maupun jauh.** Ukur dalam sentimeter sebelum mengirim: panjang benda dibagi titik per cm, dan di gambar dekat bandingkan dengan kepalan tangan (10 cm). Ukuran tetap: sapu lidi 79 cm (satu gambar, `bahan/properti/sapu.png`), pengki 28 cm, kepalan 10 cm. Pernah ditolak karena sapunya 72, 80 dan 57 cm di tiga bidikan ("sapu dan tangan dan pengki harus proporsional").
+- **Benda kaku yang bergerak (sapu, pengki, papan) jangan dibiarkan dari video.** Di antara dua gambar asli garisnya bergelombang dan berbayang. Lacak letak dan arahnya, lalu pasang satu gambar yang bersih (`mesin/bahan-gambar/sapu_bersih.py`). Periksa bingkai antara, bukan hanya bingkai aslinya.
 - Kalau sebuah gerakan sulit digambar, sederhanakan adegannya. Adegan sederhana yang rapi lebih baik daripada gerakan sulit yang aneh.
 
 ## Potongan dan transisi
@@ -87,10 +93,12 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 
 ## Tokoh dan suara
 
-- Gambar pose dan tokoh dibuat di Google Flow lebih dulu (Chrome pengguna), dengan gambar tokoh aslinya sebagai acuan. Kalau Flow tidak bisa atau kena batas, baru pakai Gemini. **Jangan memakai atau mencari gambar di Higgsfield**: gambar film ini tidak ada di sana. Suara lewat ElevenLabs.
+- Gambar pose dan tokoh dibuat di Google Flow lebih dulu, lewat browser bawaan Claude (pengguna sudah login di sana, keputusan 24 Desember 2026; extension Chrome hanya kalau ada kendala), dengan gambar tokoh aslinya sebagai acuan. Kalau Flow tidak bisa atau kena batas, baru pakai Gemini. **Jangan memakai atau mencari gambar di Higgsfield**: gambar film ini tidak pernah ada di sana. Suara lewat ElevenLabs.
 - Duduk: satu gambar utuh dari leher sampai sepatu. Dua tokoh tidak berdempetan.
+- Sebelum film lengkap dikirim, jalankan `ratakan_film.py`. Pemilik film selalu meminta suara stabil di seluruh film dan dialog paling keras.
 - Keras setiap kalimat harus setara scene 1. `campur_casting.py` meratakannya dengan `telinga(...)` (keras menurut telinga, bagian diam tidak dihitung). Keras rata-rata satu film saja tidak cukup: beberapa kalimat pernah 3 dB lebih pelan.
-- Satu tokoh satu suara di semua episode. Suara suasana paling sedikit 23 dB di bawah ucapan. Bunyi HP pelan, tetap terdengar.
+- Satu tokoh satu suara di semua episode. Dialog selalu paling keras: minimal 12 dB di atas jumlah suara lain di setiap kalimat (`mesin/imbang_suara.py`). Suasana 23 dB di bawah ucapan kalau ada musik, sekitar 18 dB kalau tanpa musik, dan isinya harus punya nada tinggi supaya terdengar di HP. Setiap gerak yang terlihat punya bunyi. Bunyi HP pelan, tetap terdengar.
+- Tangan menaruh atau melepas benda disusun dari potongan gambar bersih (`headphone_scene5.py`), tidak dari video yang diperlambat. Video yang diperlambat selalu berbayang.
 
 - Adegan yang banyak heningnya: beri `penguat` yang sama dengan scene yang sudah disetujui di `C.selesai(...)` (angkanya di `editor/suara.json`). Kalau dibiarkan otomatis, kalimatnya jadi sekitar 1 dB terlalu keras.
 - Tangan yang **gemetar kecil di tempatnya** memakai `getar:{kotak,pudar,geser}` pada pose utuh: tangan dan kertasnya bergetar, memudar halus sebelum siku, jadi tidak ada yang lepas. Jangan memakai lapisan lengan terpisah. Benda yang berpindah tempat, misalnya naskah turun, memakai pose lain tepat di potongan.
@@ -99,7 +107,7 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - Tinggi tokoh di depan pintu dihitung, bukan dikira-kira: bukaan pintu sekitar 205 cm, jadi titik per cm = tinggi bukaan : 205, sedikit lebih besar kalau berdiri lebih ke depan. Pakai angka itu untuk `sk`.
 - Lihat juga ujung rambut panjang. Gambar kepala yang rambutnya terpotong lurus di bahu harus diberi ujung meruncing.
 - Alis dobel saat berkedip berarti alis wajah itu lebih tinggi daripada wajah mata tertutup (`b6`). Matikan kedipannya di wajah itu.
-- Unduhan dan file sementara di D (`.runtime/tmp`). Chrome menyimpan ke folder Downloads di C, jadi pindahkan segera.
+- Unduhan dan file sementara di D (`.runtime/tmp`). Chrome menyimpan ke `folder Downloads di C`, jadi pindahkan segera.
 - Setelah menambah kode ke berkas `Film/mesin`, gambar satu bingkai yang memakainya dulu sebelum menjalankan `contoh`.
 
 ## Tempat dan benda harus masuk akal (koreksi pengguna di scene 4)
@@ -111,6 +119,12 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - Leher dan kerah harus terlihat. Kepala yang menempel di bahu dianggap salah walaupun `periksa.mjs` BAIK.
 - Tokoh yang mengintip: hidung ke bawah tertutup rapat oleh benda di depannya, matanya bebas, badannya ada di belakang. Kepala utuh yang muncul di atas benda terlihat seperti kepala tempelan.
 - Chrome hanya mengizinkan satu unduhan otomatis per tab Gemini. Untuk unduhan berikutnya, buka percakapan yang sama di tab baru.
+
+## Film berikutnya
+
+- Film pertama selesai di scene 5 (keputusan pemilik film, 24 Desember 2026: "tidak usah ada scene 6"). Jangan membuat scene 6.
+- Film sesudahnya dibuat berbeda: seperti film Dhot Design, dialognya jauh lebih banyak dan ceritanya mengalir, dengan penyuntingan tetap bagus dan halus. Baca `Film/GAYA-FILM.md`.
+- **Pembuka dan penutup selalu yang sama** (`Film/pembuka-penutup/OPENING` dan `CLOSING`): pembuka 5 detik = atap rumah, bapak bersarung melambai, kucing kecil bilang "Subscribe!" pelan, musik "TOON Opening" paling keras, **tanpa tulisan apa pun** dan tanpa ketawa. Penutup 12 detik = adegan gang dengan pagar terbuka lalu logo tanpa kata-kata, dengan musik versi pertama (ketawa kecilnya boleh). Tidak ada layar hitam. Jangan dibuat ulang untuk film baru. Rinciannya di `Film/CARA-KERJA.md` bagian "Pembuka dan penutup tetap".
 
 ## Berkomunikasi
 

@@ -50,12 +50,18 @@ node Film/mesin/film.mjs cek Film/episode/00-Contoh
 | Bagian | Berkas |
 | --- | --- |
 | Cara menulis naskah | [BACA-DULU.md](Film/BACA-DULU.md) |
-| Urutan kerja dan daftar periksa film anime bergambar | [CARA-KERJA.md](Film/CARA-KERJA.md) |
+| Alur lengkap dari naskah sampai film jadi | [ALUR-KERJA.md](Film/ALUR-KERJA.md) |
+| Penjelasan dan daftar periksa film anime bergambar | [CARA-KERJA.md](Film/CARA-KERJA.md) |
+| Aturan wajib dan pemeriksaan | [SKILL.md](.agents/skills/animasi-2d-film/SKILL.md) |
+| Arahan untuk Codex dan Claude | [AGENTS.md](AGENTS.md) · [PROMPT-CODEX.md](Film/PROMPT-CODEX.md) |
 | Rig tokoh bergambar | [boneka.mjs](Film/mesin/rig/boneka.mjs) |
 | Kamera, transisi dan garis cepat | [sunting.mjs](Film/mesin/sunting.mjs) |
 | Pemotong lembar gambar menjadi pose | [bahan-gambar](Film/mesin/bahan-gambar/) |
+| Penggabung scene | [gabung.mjs](Film/editor/gabung.mjs) |
+| Perata suara, dialog selalu paling keras | [ratakan_film.py](Film/mesin/ratakan_film.py) |
+| Pembuka dan penutup tetap | [pembuka-penutup](Film/pembuka-penutup/) · [lengkap.mjs](Film/editor/lengkap.mjs) |
 
-Gambar tokoh anime, naskah film dan rekaman suara tidak disertakan. Mesin naskah tetap jalan dengan tokoh Adit, Nara dan Bu Yati yang digambar dari kode.
+Gambar tokoh anime, latar, video, naskah film dan rekaman suara tidak disertakan, jadi film anime bergambar hanya bisa dirender di komputer pemiliknya. Mesin naskah tetap jalan dengan tokoh Adit, Nara dan Bu Yati yang digambar dari kode.
 
 ## Arsip V4 · Adit di Kantin
 

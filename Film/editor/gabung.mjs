@@ -21,9 +21,10 @@ const LEBUR=60 // bingkai (1 detik) tempat kedua scene bertemu; dua-duanya tetap
 //               "3:lebur" = melebur pelan, untuk pindah tempat atau waktu.
 //               "4:lebur:30:51" = melebur 30 bingkai, dan 51 bingkai terakhir scene sebelumnya dibuang. Untuk scene yang dibuka klaper:
 //               leburannya selesai tepat saat klaper menutup, musik lama terpotong oleh bunyinya, dan klaper di akhir scene lama tidak dipakai dua kali.
-const arg=process.argv.slice(2),[episode]=arg,pilih=arg.filter(a=>/^\d+(:(kamera|lebur)(:\d+(:\d+)?)?)?$/.test(a)).map(a=>a.split(':')),scene=pilih.map(a=>Number(a[0])),EP=path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))),'episode',episode),ED=path.join(EP,'editor')
+//               "5:lebur:50:0:20" = untuk scene lama yang berakhir gelap: gelapnya ditahan 20 bingkai lagi, baru scene baru muncul pelan selama 50 bingkai.
+const arg=process.argv.slice(2),[episode]=arg,pilih=arg.filter(a=>/^\d+(:(kamera|lebur)(:\d+(:\d+(:\d+)?)?)?)?$/.test(a)).map(a=>a.split(':')),scene=pilih.map(a=>Number(a[0])),EP=path.join(path.dirname(path.dirname(fileURLToPath(import.meta.url))),'episode',episode),ED=path.join(EP,'editor')
 if(scene.length<2||scene[0]!==1||scene.some((n,i)=>n!==i+1))throw Error('Tulis scene berurutan mulai dari 1, misalnya: 1 2')
-const panjang=i=>pilih[i]?Number(pilih[i][2]||LEBUR):0,buang=i=>pilih[i]?Number(pilih[i][3]||0):0 // i = urutan scene yang datang
+const panjang=i=>pilih[i]?Number(pilih[i][2]||LEBUR):0,buang=i=>pilih[i]?Number(pilih[i][3]||0):0,tahan=i=>pilih[i]?.[1]==='lebur'?Number(pilih[i][4]||0):0 // i = urutan scene yang datang
 const baca=p=>JSON.parse(fs.readFileSync(p,'utf8')),bulat=x=>Math.round(x*1e4)/1e4,db=x=>10**(x/20)
 const letak=n=>n===1?ED:path.join(EP,'menit-'+n,'editor'),dari=(n,b)=>n===1?b:'../menit-'+n+'/editor/'+b
 const awal=path.join(ED,'proyek-awal.json'),satu=path.join(ED,'proyek-scene-1.json')
@@ -31,9 +32,9 @@ if(!baca(awal).scene)fs.copyFileSync(awal,satu) // scene 1 baru disusun ulang: s
 const Q=scene.map(n=>baca(n===1?satu:path.join(letak(n),'proyek-awal.json')))
 const film={nama:Q[0].nama.replace(/-menit-\d+$/,'')+'-scene-'+scene.join('-'),judul:Q[0].judul.replace(/, menit \d+$/,'')+', scene '+scene.slice(0,-1).join(', ')+' dan '+scene.at(-1),scene,penguat:Q[0].penguat,akhir:Q.at(-1).akhir,jalur:Q[0].jalur,sumber:{},gambar:[],suara:[],teks:[]}
 const WARNA=['-pix_fmt','yuv420p','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']
-function lebur(fa,a0,fb,keluar,n,L){
- const u=`(N+1)/${L+1}`,e=`(${u})*(${u})*(3-2*(${u}))`
- run('ffmpeg',['-v','error','-nostdin','-y','-ss',((a0-.25)/FPS).toFixed(5),'-i',fa,'-i',fb,'-filter_complex',`[0:v]setpts=N/${FPS}/TB[a];[1:v]trim=end_frame=${L},setpts=N/${FPS}/TB[b];[a][b]blend=all_expr='A+(B-A)*${e}':shortest=1[v]`,'-map','[v]','-frames:v',String(L),'-r',String(FPS),'-c:v','libx264','-preset','medium','-crf','8',...WARNA,'-an',keluar])
+function lebur(fa,a0,fb,keluar,n,L,T=0){ // T = bingkai pertama yang ditahan sebelum mulai melebur
+ const u=`max(0,N+1-${T})/${L+1}`,tunggu=T?`,tpad=start=${T}:start_mode=clone`:'',e=`(${u})*(${u})*(3-2*(${u}))`
+ run('ffmpeg',['-v','error','-nostdin','-y','-ss',((a0-.25)/FPS).toFixed(5),'-i',fa,'-i',fb,'-filter_complex',`[0:v]setpts=N/${FPS}/TB${tunggu}[a];[1:v]trim=end_frame=${L},setpts=N/${FPS}/TB${tunggu}[b];[a][b]blend=all_expr='A+(B-A)*${e}':shortest=1[v]`,'-map','[v]','-frames:v',String(L+T),'-r',String(FPS),'-c:v','libx264','-preset','medium','-crf','8',...WARNA,'-an',keluar])
 }
 // Kedua gambar dijajarkan seperti satu ruangan panjang, kainnya dileburkan di pertemuannya, lalu kamera bergeser sekali jalan:
 // mulai pelan, cepat di tengah, berhenti pelan. Setiap bingkai tajam: geseran yang dikaburkan terlihat seperti ngelag.
@@ -57,14 +58,14 @@ async function kamera(fa,a0,fb,keluar,n,L){
 }
 let f=0,cap=''
 for(const [i,n] of scene.entries()){
- const q=Q[i],kode='scene'+n,s=q.sumber.film,video=path.join(letak(n),s.berkas),L=panjang(i),L2=panjang(i+1),B2=buang(i+1),mulai=f/FPS,lebih=db(q.penguat-film.penguat),lamaScene=(s.total-B2)/FPS,akhir=i===scene.length-1
+ const q=Q[i],kode='scene'+n,s=q.sumber.film,video=path.join(letak(n),s.berkas),L=panjang(i),L2=panjang(i+1),B2=buang(i+1),T=tahan(i),mulai=(f+T)/FPS,lebih=db(q.penguat-film.penguat),lamaScene=(s.total-B2)/FPS,akhir=i===scene.length-1
  film.sumber[kode]={...s,berkas:dari(n,s.berkas),kecil:dari(n,s.kecil)};cap+=fs.statSync(video).size+JSON.stringify(q)
  if(i){ // potongan sambungan: ujung scene sebelumnya melebur ke awal scene ini, dua-duanya video hidup
   const k='sambungan-'+(n-1)+'-'+n,keluar=path.join(ED,k+'.mp4'),A=Q[i-1].sumber.film,fa=path.join(letak(n-1),A.berkas)
-  await(pilih[i][1]==='lebur'?lebur:kamera)(fa,A.total-buang(i)-L,video,keluar,n,L)
-  const v=probe(keluar).streams[0];if(Number(v.nb_frames)!==L)throw Error('Sambungan berisi '+v.nb_frames+' bingkai')
-  gambarKecil(keluar,path.join(ED,k+'-kecil.jpg'),L);film.sumber[k]={berkas:k+'.mp4',jenis:'video',total:L,kecil:k+'-kecil.jpg'}
-  film.gambar.push({id:'s'+n+'-sambung',nama:'Sambungan scene '+(n-1)+' ke '+n,sumber:k,a:0,b:L,laju:1,zoom:1,x:0,y:0})
+  await(pilih[i][1]==='lebur'?lebur:kamera)(fa,A.total-buang(i)-L,video,keluar,n,L,T)
+  const v=probe(keluar).streams[0];if(Number(v.nb_frames)!==L+T)throw Error('Sambungan berisi '+v.nb_frames+' bingkai')
+  gambarKecil(keluar,path.join(ED,k+'-kecil.jpg'),L+T);film.sumber[k]={berkas:k+'.mp4',jenis:'video',total:L+T,kecil:k+'-kecil.jpg'}
+  film.gambar.push({id:'s'+n+'-sambung',nama:'Sambungan scene '+(n-1)+' ke '+n,sumber:k,a:0,b:L+T,laju:1,zoom:1,x:0,y:0})
  }
  for(const g of q.gambar){
   const k={...g,id:'s'+n+'-'+g.id,sumber:kode};if(i)k.a=Math.max(k.a,L);if(!akhir)k.b=Math.min(k.b,s.total-B2-L2)

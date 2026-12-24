@@ -39,6 +39,7 @@ const MULUT={
  biasa:{M:'b1',S:'b2',A:'b3',O:'b4',E:'b5'},
  datar:{M:'b1',S:'b2',A:'b2',O:'b4',E:'b2'},
  sedih:{M:'e8',S:'b2',A:'b3',O:'b4',E:'b2'},
+ lelah:{M:'b7',S:'b2',A:'b2',O:'b4',E:'b2'}, // bicara pelan tanpa senyum (scene 5)
  marah:{M:'e4',S:'b2',A:'b3',O:'b4',E:'b5'}
 }
 const golong=h=>'mbp'.includes(h)?'M':h==='a'?'A':'ouw'.includes(h)?'O':'ei'.includes(h)?'E':'S'
@@ -151,7 +152,7 @@ function pemainTenang(o,{ucapan=[],siapa,biji=0,wajah=[[0,'b1']],gerak={},dasar=
   p.kedip=tutup?0:max(kedip(q,biji,kedipan.map(k=>k+biji*2.31)),...kedipan.map(k=>kelopak(t-k)))
   if(tutup)p.lirik=0
   if(m){
-   p.mulut=MULUT.biasa[m.kini];p.mulutLama=null;p.campurMulut=1
+   p.mulut=MULUT[mulut==='lelah'?mulut:'biasa'][m.kini];p.mulutLama=null;p.campurMulut=1
    // Bukaan mulut: membesar pelan saat huruf mulai, mengikuti keras suara, lalu mengecil sebelum bibir rapat. Tokoh kalem (mulut:'datar') membuka lebih kecil.
    const u=m.u;if(u.bibir&&m.kini!=='M'){
     let i=0;while(i+1<u.mulut.length&&u.mulut[i+1][0]<=t)i++
