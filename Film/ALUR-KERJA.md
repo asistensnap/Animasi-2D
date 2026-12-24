@@ -44,7 +44,7 @@ Semua perintah dijalankan dari `D:\Animasi 2D`. `EP` berarti `Film/episode/<nama
 
 ## Tahap demi tahap
 
-Jangan melompat tahap. Tahap 6 dan 7 berhenti dulu dan menunggu jawaban pemilik film.
+Jangan melompat tahap. Tahap 6 (storyboard) dan 7 (contoh 480p) berhenti dulu dan menunggu jawaban pemilik film. **Tidak ada video yang dibuat sebelum storyboardnya disetujui.**
 
 ### 1. Naskah
 
@@ -91,14 +91,18 @@ Baca bagian scene itu di `EP/NASKAH.md`. Tulis daftar kebutuhan: kalimat tiap to
 
 **Selesai kalau** keras setiap kalimat setara scene 1, dan bunyi kecil tetap terdengar.
 
-### 6. Periksa gambar, lalu tanya
+### 6. Storyboard, lalu tanya
 
 1. `node Film/mesin/periksa.mjs EP/menit-N.mjs` harus berbunyi **BAIK**.
 2. `node Film/mesin/periksa-leher.mjs EP/menit-N.mjs <Tokoh> keluar.png` untuk setiap tokoh.
 3. Lihat setiap bidikan dalam ukuran besar, satu per satu: tangan, benda, leher, bibir.
-4. Kirim **satu lembar gambar bernomor** ke pemilik film, lalu **berhenti dan tunggu**. Yang salah dibetulkan di gambar dulu.
+4. Buat storyboard: `node Film/mesin/storyboard.mjs EP/menit-N.mjs` (sekitar 10 detik). Isinya satu gambar bernomor tiap bidikan, nama adegan, lamanya, dan dialognya. Hasilnya `EP/contoh/scene-N-storyboard-1.jpg` dan seterusnya. Nama adegan harus dimengerti pemilik film, misalnya "Nara bertanya", ditulis di `cerita` atau `nama` tiap bidikan.
+5. Kirim storyboardnya ke pemilik film **di chat**, lalu **berhenti dan tunggu**. Pemilik film cukup menyebut nomor yang salah.
+6. Yang salah dibetulkan di gambar dulu, lalu kirim lagi nomor itu saja: `node Film/mesin/storyboard.mjs EP/menit-N.mjs 4 9`.
 
-**Selesai kalau** pemilik film bilang gambarnya sudah benar.
+Berlaku untuk semua video: scene baru, revisi gambar, Short, dan klip lain.
+
+**Selesai kalau** pemilik film bilang storyboardnya sudah benar.
 
 ### 7. Contoh 480p, lalu tanya
 

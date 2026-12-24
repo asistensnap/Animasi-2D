@@ -27,7 +27,7 @@ Aturan yang tidak boleh dilanggar:
 - Berkas lama di Film\mesin, Film\editor dan Film\pembuka-penutup tidak diubah.
 - Pembuka dan penutup sudah ada dan selalu sama untuk semua film. Jangan membuat yang baru. Dipasang paling akhir dengan Film\editor\lengkap.mjs.
 - Suara harus stabil di seluruh film dan dialog selalu paling keras. Diperiksa dengan Film\mesin\ratakan_film.py.
-- Gambar dulu, baru video: kirim satu lembar gambar bernomor dan tunggu jawaban saya, lalu contoh 480p dan tunggu lagi, baru 1080p.
+- Setiap video wajib ada storyboardnya dulu. Buat dengan Film\mesin\storyboard.mjs, tampilkan di chat, dan tunggu saya bilang ya. Jangan membuat video apa pun sebelum itu. Sesudahnya contoh 480p dan tunggu lagi, baru 1080p.
 - Suara hanya ElevenLabs, satu tokoh satu suara. Jangan memakai kreditnya sebelum saya bilang ya.
 - Jangan menghapus rekaman, gambar asli, atau berkas yang bukan buatanmu. Jangan mengunggah apa pun ke GitHub atau YouTube.
 
@@ -63,16 +63,16 @@ Dipakai kalau daftar kebutuhannya sudah Anda lihat dan ElevenLabs sudah terhubun
 Lanjut ke suara. Rekam scene 1 film baru di ElevenLabs persis seperti di naskah, voice_id sesuai SUARA-TOKOH.md, satu rekaman untuk semua kalimat satu tokoh. Sebutkan dulu perkiraan kreditnya dan tunggu saya bilang ya. Simpan di folder suara film baru, lalu potong dan buat data bibirnya sesuai ALUR-KERJA.md tahap 2.
 ```
 
-## Prompt 3B: gambar dan susunan adegan
+## Prompt 3B: gambar dan storyboard
 
 ```
-Kerjakan scene 1 film baru sampai lembar gambar bernomor, ikuti ALUR-KERJA.md tahap 3 sampai 6 dengan folder film baru. Lihat dulu bagian Giliran di PAPAN-KERJA.md: kalau masih dipakai Claude, beri tahu saya dan kerjakan yang lain. Gambar baru dibuat di Google Flow lewat Chrome saya, kalau tidak bisa pakai Gemini. Pose dan berkas mesin yang dipakai Film pertama jangan diubah. Setelah lembar gambarnya jadi, kirim ke saya dan berhenti menunggu jawaban.
+Kerjakan scene 1 film baru sampai storyboard, ikuti ALUR-KERJA.md tahap 3 sampai 6 dengan folder film baru. Lihat dulu bagian Giliran di PAPAN-KERJA.md: kalau masih dipakai Claude, beri tahu saya dan kerjakan yang lain. Gambar baru dibuat di Google Flow lewat Chrome saya, kalau tidak bisa pakai Gemini. Pose dan berkas mesin yang dipakai Film pertama jangan diubah. Storyboardnya dibuat dengan Film\mesin\storyboard.mjs: gambar bernomor tiap adegan, dengan nama adegan, lama, dan dialognya. Periksa sendiri setiap gambar dari dekat, tampilkan di chat, lalu berhenti dan tunggu jawaban saya. Jangan membuat video dulu.
 ```
 
-## Prompt 4: gambar sudah benar
+## Prompt 4: storyboard sudah benar
 
 ```
-Gambarnya sudah benar. Lanjut tahap 7 di ALUR-KERJA.md kalau giliran render kosong: buat contoh 480p, periksa, lalu kirim lokasinya dan tunggu jawaban saya.
+Storyboardnya sudah benar. Lanjut tahap 7 di ALUR-KERJA.md kalau giliran render kosong: buat contoh 480p, periksa, lalu kirim lokasinya dan tunggu jawaban saya.
 ```
 
 ## Prompt 5: contoh disetujui
@@ -90,7 +90,7 @@ Semua scene sudah disetujui. Lanjut tahap 9 di ALUR-KERJA.md: ratakan suara selu
 ## Prompt 6: revisi
 
 ```
-Revisi: (tulis semua yang salah di sini, sekaligus). Cari sebabnya, betulkan di gambar dulu, lihat setiap bidikan dalam ukuran besar, dan cari sendiri kesalahan lain yang belum saya sebut. Kirim lembar gambar bernomor sebelum merender lagi.
+Revisi: (tulis semua yang salah di sini, sekaligus). Cari sebabnya, betulkan di gambar dulu, lihat setiap bidikan dalam ukuran besar, dan cari sendiri kesalahan lain yang belum saya sebut. Kirim storyboard untuk nomor yang berubah saja, lalu tunggu saya bilang ya sebelum membuat video lagi.
 ```
 
 ## Prompt 7: berhenti atau limit hampir habis

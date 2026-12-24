@@ -57,6 +57,7 @@ node Film/mesin/film.mjs cek Film/episode/00-Contoh
 | Rig tokoh bergambar | [boneka.mjs](Film/mesin/rig/boneka.mjs) |
 | Kamera, transisi dan garis cepat | [sunting.mjs](Film/mesin/sunting.mjs) |
 | Pemotong lembar gambar menjadi pose | [bahan-gambar](Film/mesin/bahan-gambar/) |
+| Storyboard bernomor, disetujui sebelum membuat video | [storyboard.mjs](Film/mesin/storyboard.mjs) |
 | Penggabung scene | [gabung.mjs](Film/editor/gabung.mjs) |
 | Perata suara, dialog selalu paling keras | [ratakan_film.py](Film/mesin/ratakan_film.py) |
 | Pembuka dan penutup tetap | [pembuka-penutup](Film/pembuka-penutup/) · [lengkap.mjs](Film/editor/lengkap.mjs) |

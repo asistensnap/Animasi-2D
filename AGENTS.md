@@ -15,7 +15,7 @@ Jawab pemilik film dengan bahasa Indonesia yang sederhana, satu langkah kecil se
 
 1. Naskah dari pemilik film. Jangan mengarang atau mengubah dialognya.
 2. Suara dialog, lalu gambar, lalu susun adegan.
-3. Kirim lembar gambar bernomor. **Tunggu jawaban.**
+3. Kirim storyboard bernomor di chat: `node Film/mesin/storyboard.mjs Film/episode/<episode>/menit-N.mjs`. **Tunggu jawaban.**
 4. Kirim contoh 480p. **Tunggu jawaban.**
 5. Render 1080p dan gabungkan scene: `node Film/editor/gabung.mjs <episode> 1 2 3`.
 6. Ratakan suara: `python Film/mesin/ratakan_film.py <episode>`.
@@ -23,6 +23,7 @@ Jawab pemilik film dengan bahasa Indonesia yang sederhana, satu langkah kecil se
 
 ## Yang tidak boleh dilanggar
 
+- Setiap video selalu punya storyboard yang dilihat pemilik film lebih dulu, termasuk revisi gambar, Short dan klip lain. Jangan membuat video apa pun sebelum storyboardnya disetujui.
 - Pembuka dan penutup selalu sama untuk semua film. Jangan membuat yang baru.
 - Dialog selalu paling keras dan sama kerasnya di seluruh film. Suasana dan bunyi gerak tetap ada, tetapi lebih pelan.
 - Tokoh yang pindah tempat benar-benar melangkah. Leher, tangan dan benda yang dipegang diperiksa dari dekat.

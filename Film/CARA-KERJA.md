@@ -35,7 +35,7 @@ Render penuh dilakukan **sekali saja, paling akhir**. Semua koreksi dilakukan pa
 1. **Baca naskah menit itu.** Buat daftar gerak tangan, posisi duduk atau berdiri, benda yang dipegang dan ekspresi yang diperlukan.
 2. **Pakai ulang yang sudah ada.** Pose tiap tokoh tercatat di `pose.json` miliknya. Pesan gambar baru hanya untuk yang belum ada, dikumpulkan jadi satu lembar.
 3. **Susun bidikan, tempo dan suara.**
-4. **Buat papan gambar**, satu gambar untuk tiap bidikan, jalankan `periksa.mjs`, lalu periksa dengan daftar di bawah.
+4. **Buat storyboard** dengan `storyboard.mjs`, satu gambar bernomor untuk tiap bidikan, jalankan `periksa.mjs`, lalu periksa dengan daftar di bawah. **Kirim ke pemilik film dan tunggu persetujuannya sebelum membuat video apa pun.**
 5. **Kirim contoh 480p** setelah lolos `periksa.mjs` dan `periksa_video.py`. Koreksi di tahap ini.
 6. **Render penuh.** Periksa hasilnya, lalu hapus video lama.
 
@@ -45,6 +45,8 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 
 | Perintah | Hasil |
 | --- | --- |
+| `node Film/mesin/storyboard.mjs ADEGAN` | storyboard bernomor dengan nama adegan, lama dan dialog, untuk dikirim ke pemilik film (sekitar 10 detik) |
+| `node Film/mesin/storyboard.mjs ADEGAN 4 9=12.5` | hanya nomor yang direvisi; nomor 9 diambil di detik 12,5 |
 | `node ADEGAN lembar papan.jpg` | papan gambar, dua gambar tiap bidikan |
 | `node ADEGAN lembar papan.jpg 12.5 13.0` | papan gambar pada detik tertentu |
 | `node ADEGAN gambar 12.5 folder` | satu gambar ukuran penuh |
