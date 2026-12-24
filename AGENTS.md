@@ -9,7 +9,7 @@ Jawab pemilik film dengan bahasa Indonesia yang sederhana, satu langkah kecil se
 1. [Film/ALUR-KERJA.md](Film/ALUR-KERJA.md): seluruh alur dari naskah sampai film lengkap, dengan perintah dan folder tiap tahap.
 2. [.agents/skills/animasi-2d-film/SKILL.md](.agents/skills/animasi-2d-film/SKILL.md): aturan wajib dan pemeriksaan sebelum mengirim.
 3. [Film/CARA-KERJA.md](Film/CARA-KERJA.md): penjelasan lengkap dan semua hal yang pernah harus direvisi.
-4. [Film/PROMPT-CODEX.md](Film/PROMPT-CODEX.md): kalimat siap tempel untuk setiap tahap.
+4. [Film/PROMPT-CODEX.md](Film/PROMPT-CODEX.md): satu prompt siap tempel, dari naskah sampai film lengkap.
 
 ## Urutan membuat film
 
