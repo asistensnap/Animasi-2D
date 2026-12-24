@@ -2,6 +2,7 @@
    python Film/mesin/periksa_video.py Film/episode/<nama-episode>/menit-2.mjs <video.mp4>
 Gambar dan letak tokoh diperiksa lebih dulu dengan periksa.mjs."""
 import json,os,subprocess,sys,tempfile
+tempfile.tempdir=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','.runtime','tmp');os.makedirs(tempfile.tempdir,exist_ok=True)  # berkas sementara tetap di D
 import numpy as np
 from scipy.signal import butter,sosfiltfilt
 adegan,video=sys.argv[1:3];SINI=os.path.dirname(os.path.abspath(__file__));salah=[]
@@ -24,6 +25,7 @@ for id,x,s in J['bibir']:
         e=np.clip(E[max(0,i+g):i+g+len(v)],-50,0);c.append(np.corrcoef(v[:len(e)],e)[0,1] if v[:len(e)].std() and e.std() else 0)
     k=int(np.argmax(c));G.append((id,k-12,round(float(c[k]),2)));
     if abs(k-12)>4 and c[k]-c[12]>.12:(salah if c[k]>.6 else ragu).append(f'bibir {id} meleset {k-12} bingkai (kecocokan {c[k]:.2f})')
-print(len(G),'kalimat, geser tengah',np.median([g for _,g,_ in G]),'bingkai, dari',min(g for _,g,_ in G),'sampai',max(g for _,g,_ in G))
+if not G:print('Tidak ada dialog, bibir tidak diperiksa')
+else:print(len(G),'kalimat, geser tengah',np.median([g for _,g,_ in G]),'bingkai, dari',min(g for _,g,_ in G),'sampai',max(g for _,g,_ in G))
 if ragu:print('Lihat dengan bibir.py --gambar:',', '.join(ragu))
 print('\nHARUS DIBETULKAN:\n  '+'\n  '.join(salah) if salah else 'Bibir: BAIK');sys.exit(bool(salah))

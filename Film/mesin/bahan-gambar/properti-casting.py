@@ -1,4 +1,4 @@
-# Lapisan properti untuk film ini: helm depan/belakang, meja depan Sutradara, punggung Sutradara.
+# Lapisan properti untuk film anime: helm depan/belakang, meja depan Sutradara, punggung Sutradara.
 from potong import *
 from PIL import ImageDraw,ImageFilter
 FILM=__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'..','..')).replace('\\','/')  # folder Film, di mana pun proyek ini disimpan

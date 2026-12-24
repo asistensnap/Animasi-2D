@@ -207,13 +207,39 @@ function tempelBibir(D,w,h,s,T,[mx,ya,yb,hw],g){
   }
  }
 }
+// Mulut yang dilukis garis demi garis pada ukuran layar (p.lukisMulut = {w: setengah lebar, h: bukaan, r: bulat 0..1}, titik gambar kepala).
+// Tebal garisnya tetap berapa pun bukaannya, jadi bibir tidak pernah gepeng. Dasarnya wajah '<ekspresi>-bicara' tanpa mulut dan tanpa bayangan bibir bawah (bahan-gambar/mulut_lukis.py).
+// kepala.mulutLukis di rangka.json: x,y = tengah garis bibir saat rapat, atas = batas teratas, bayang = [x,y,setengah lebar] bayangan di bawah bibir.
+function lukisBibir(D,w,h,s,{x:cx,y:y0,atas,bayang,garis=3},{w:W,h:B,r}){
+ const x0=max(0,floor((cx-90)*s)),x1=min(w,ceil((cx+90)*s)),a0=max(0,floor((atas-14)*s)),b0=min(h,ceil((y0+80)*s)),lw=x1-x0,lh=b0-a0,k=createCanvas(lw,lh),g=k.getContext('2d')
+ g.setTransform(s,0,0,s,-x0,-a0);g.lineJoin=g.lineCap='round'
+ const yt=max(atas,y0-B*.36),yb=yt+B,N=28,P=[],bez=(a,b,c,d,t)=>{const u=1-t;return a*u*u*u+3*b*u*u*t+3*c*u*t*t+d*t*t*t}
+ const lx=cx-W,rx=cx+W*.97,ly=lerp(y0+1,yt+B*.16,mulus(12,34,B)),ry=ly-3,at=(yt-.25*(ly+ry)/2)/.75,bw=(yb-.25*(ly+ry)/2)/.75
+ for(let i=0;i<N;i++){ // atas dari kiri ke kanan, lalu bawah dari kanan ke kiri. Bulat: elips yang sedikit miring.
+  const t=i/N,q=[bez(lx,lx+W*.45,rx-W*.50,rx,t),bez(ly,at,at,ry,t)],e=PI+PI*t;P[i]=[q,[cx+4+W*cos(e)+B*.05*-sin(e),(yt+yb)/2+B/2*sin(e)]]
+  const v=[bez(rx,rx-W*.16,lx+W*.52,lx,t),bez(ry,bw,bw,ly,t)],f=PI*t;P[N+i]=[v,[cx+4+W*cos(f)+B*.05*-sin(f),(yt+yb)/2+B/2*sin(f)]]
+ }
+ const T=P.map(([a,b])=>[lerp(a[0],b[0],r),lerp(a[1],b[1],r)]),jalur=()=>{g.beginPath();T.forEach((q,i)=>i?g.lineTo(...q):g.moveTo(...q));g.closePath()}
+ // Bayangan bibir bawah ikut turun saat mulut membuka.
+ const [bx,by,bl]=bayang,yB=by+max(0,yb-y0)*.70,lB=bl*lerp(1,.80,r);g.fillStyle='rgb(190,117,89)';g.beginPath();g.moveTo(bx-lB,yB);g.quadraticCurveTo(bx,yB+3,bx+lB,yB);g.quadraticCurveTo(bx+lB*.5,yB+10.5,bx,yB+10.5);g.quadraticCurveTo(bx-lB*.55,yB+10.5,bx-lB,yB);g.fill()
+ g.strokeStyle='rgb(48,27,20)';g.lineWidth=1.7;g.beginPath();g.moveTo(bx-lB*.82,yB+.6);g.quadraticCurveTo(bx,yB+3.2,bx+lB*.82,yB+.6);g.stroke()
+ g.save();jalur();g.clip();g.fillStyle='rgb(98,49,47)';g.fillRect(cx-90,atas-14,180,100)
+ if(B>9){ // lidah
+  const ty=yb-B*lerp(.46,.40,r),tw=W*lerp(.80,.95,r),tx=cx-W*.06+4*r;g.fillStyle='rgb(158,76,73)';g.beginPath();g.ellipse(tx,ty+B*.42,tw,B*.47,0,0,2*PI);g.fill();g.strokeStyle='rgb(30,17,15)';g.lineWidth=1.5;g.stroke();g.fillStyle='rgb(198,101,95)';g.beginPath();g.ellipse(tx-W*.03,ty+B*.52,tw*.90,B*.46,0,0,2*PI);g.fill()
+ }
+ if(r<.6){ // gigi atas
+  const tg=min(8.5,max(3.4,B*.32))*(1-r/.6);g.fillStyle='rgb(243,239,232)';g.beginPath();for(let i=2;i<=N-2;i++)g.lineTo(T[i][0],T[i][1]-3);for(let i=N-2;i>=2;i--){const u=i/N;g.lineTo(T[i][0],T[i][1]+tg*min(1,sin(PI*u)*1.7))}g.closePath();g.fill();g.strokeStyle='rgb(30,17,15)';g.lineWidth=1.2;g.beginPath();for(let i=2;i<=N-2;i++){const u=i/N;g.lineTo(T[i][0],T[i][1]+tg*min(1,sin(PI*u)*1.7))}g.stroke()
+ }
+ g.restore();jalur();g.strokeStyle='rgb(20,14,12)';g.lineWidth=garis;g.stroke()
+ const d=g.getImageData(0,0,lw,lh).data;for(let y=0;y<lh;y++)for(let x=0;x<lw;x++){const q=(y*lw+x)*4,a=d[q+3]/255;if(!a)continue;const o=((y+a0)*w+x+x0)*4;for(let i=0;i<3;i++)D[o+i]=d[q+i]*a+D[o+i]*(1-a);D[o+3]=d[q+3]+D[o+3]*(1-a)}
+}
 function susunWajah(o,p,skala){
  const K=o.R.kepala,ambil=n=>o.wajah[n]?.ambil?.(skala)
  const A=ambil(p.wajah);if(!A)throw Error('Wajah belum dimuat: '+o.nama+' '+p.wajah)
  // Kelopak menutup tegas seperti anime, tidak memudar pelan.
  const kedip=max(0,min(1,(p.kedip-.38)*4.2))
  const B=p.wajahLama&&p.campur<1?ambil(p.wajahLama):null,M=p.mulut?ambil(p.mulut):null,N=p.mulutLama&&p.campurMulut<1?ambil(p.mulutLama):null,P=kedip>.02&&!o.tanpaKedip?.has(p.wajah)?ambil('b6'):null
- const kunci=[A.s,p.wajah,B?p.wajahLama+p.campur.toFixed(2):'',p.mulut||'',N?p.mulutLama+p.campurMulut.toFixed(2):'',P?kedip.toFixed(2):'',(p.lirik||0).toFixed(2),p.mulut&&K.bibir?(p.buka??1).toFixed(2):''].join()
+ const kunci=[A.s,p.wajah,B?p.wajahLama+p.campur.toFixed(2):'',p.mulut||'',N?p.mulutLama+p.campurMulut.toFixed(2):'',P?kedip.toFixed(2):'',(p.lirik||0).toFixed(2),p.mulut&&K.bibir?(p.buka??1).toFixed(2):'',p.lukisMulut?Object.values(p.lukisMulut).map(x=>x.toFixed(2)).join('/'):''].join()
  if(o.siap?.kunci===kunci)return o.siap.t
  const {w,h,s}=A;let D
  const oles=(T,x0,y0,x1,y1,topeng)=>{
@@ -226,6 +252,7 @@ function susunWajah(o,p,skala){
  // Satu wajah lengkap dengan bibirnya. Wajah polos: hanya bibir yang ditempel. Wajah lain: daerah mulut diganti seluruhnya.
  const olesMulut=(T,f)=>oles(T,mx-rx*1.2,my-ry*1.2,mx+rx*1.2,my+ry*1.2,(x,y)=>elips(x,y)*f)
  const satu=(nama,T)=>{
+  if(p.lukisMulut){const dasar=ambil(nama+'-bicara');if(!dasar)throw Error('Wajah '+o.nama+' '+nama+'-bicara belum dimuat (bahan-gambar/mulut_lukis.py)');D=new Uint8ClampedArray(dasar.data);lukisBibir(D,w,h,s,K.mulutLukis,p.lukisMulut);return D}
   // Bukaan mulut mengikuti keras suara (p.buka): wajah tanpa mulut, lalu bibirnya ditempel dengan bukaan yang pas.
   const lapis=p.buka&&p.mulut&&p.mulut!=='b1'&&!K.balik?ambil('bibir-'+p.mulut):null
   if(lapis){const polos=ambil(nama+'-polos');D=new Uint8ClampedArray((polos||T).data);if(!polos)olesMulut(ambil('b1-tanpa'),1);tempelBibir(D,w,h,s,lapis,K.bibir,max(.3,min(1.5,p.buka)));return D}
@@ -390,6 +417,10 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
  })()
  const gambarPose=(depan=false)=>{for(const {P,alfa} of susun){
   const J=P.jaring,s=J.s,oles=(tek,m,ubah)=>{const v=new Float32Array(m.titik.length*4);m.titik.forEach(([u,w],i)=>{const [a,b]=ubah?ubah(u,w,i):[u,w],r=badan(J.x0+a*s,J.y0+b*s);v[i*4]=r[0];v[i*4+1]=r[1];v[i*4+2]=u-(m.kotak?.[0]||0);v[i*4+3]=w-(m.kotak?.[1]||0)});lukisJaring(L,tek.ambil(skala*s),kirim(v),m.idx,{warna:terang,alfa})}
+  if(p.getar){ // p.getar = {kotak:[x0,y0,x1,y1] titik gambar pose, pudar, geser:[dx,dy,putar]}
+   const {kotak:[x0,y0,x1,y1],pudar,geser:[dx,dy,a]}=p.getar,m=P.jaringHalus??=petak(0,0,P.w,P.h,18,Math.round(P.h/22)),mx=(x0+x1)/2,my=(y0+y1)/2,tek=depan?P.depan:P.tek
+   if(tek)oles(tek,m,(u,w)=>{const f=1-mulus(0,pudar,hypot(max(x0-u,0,u-x1),max(y0-w,0,w-y1)));return [u+(dx-(w-my)*a)*f,w+(dy+(u-mx)*a)*f]});continue
+  }
   const gerak=P.lengan&&[0,1].some(j=>abs(pl.putar?.[j]||0)>1e-4)
   if(!gerak){const tek=depan?P.depan:P.tek;if(tek)oles(tek,J);continue}
   const utama=depan?P.depanBadan:P.badan;if(utama)oles(utama,J)

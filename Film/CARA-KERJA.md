@@ -2,6 +2,8 @@
 
 Panduan ini merangkum cara membuat adegan dengan tokoh bergambar (`mesin/rig/boneka.mjs`) dan semua hal yang pernah harus direvisi. Baca sebelum mengerjakan menit baru.
 
+Alur singkat dari naskah sampai editing ada di `ALUR-KERJA.md`. Berkas ini penjelasan lengkapnya.
+
 ## Lokasi di komputer ini
 
 | Isi | Lokasi |
@@ -55,6 +57,8 @@ Jalankan dari folder utama proyek. `ADEGAN` adalah berkas adegan, misalnya `meni
 | `node Film/mesin/periksa.mjs ADEGAN` | mencari potongan yang meloncat, kepala yang melompat atau goyang, pose yang berganti di tengah bidikan, dan leher yang belum menyatu (sekitar 1 menit) |
 | `node Film/mesin/periksa-leher.mjs ADEGAN <Tokoh> keluar.png` | leher satu tokoh dari dekat, untuk semua pose dan wajah yang dipakai |
 | `python Film/mesin/periksa_video.py ADEGAN video.mp4` | lompatan gambar dan kecocokan bibir di video jadi |
+| `node Film/mesin/dekat-leher.mjs ADEGAN <Tokoh> keluar.png 24 26.2` | leher satu tokoh pada detik tertentu, diperbesar |
+| `python Film/mesin/periksa_keras.py ADEGAN1 video1 ADEGAN2 suara2.wav` | keras tiap kalimat, dibandingkan dengan scene yang sudah disetujui |
 | `node Film/mesin/uji.mjs` | pemeriksaan mesin |
 
 Papan gambar bisa dibuat tiga sekaligus. Jangan lebih, komputer hanya punya empat inti.
@@ -127,6 +131,7 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 | Huruf dibagi rata sepanjang kalimat untuk gerak bibir | `bibir.py`, lihat **Gerak bibir** |
 | Kepala dan badan masing-masing punya leher | leher milik badan saja, lihat **Leher menyatu** |
 | Memotong ke tokoh yang sama dengan ukuran hampir sama | satu bidikan panjang dengan kamera yang mendekat, atau ganti sudut, lihat **Potongan gambar** |
+| Tokoh pindah tempat dengan menggeser gambar berdirinya | langkah sungguhan dengan telapak yang diam di lantai, lihat **Berjalan** |
 | Mengguncang kamera saat adegan ramai | kamera tenang, mulut dan garis cepat yang bekerja |
 | Contoh tanpa transisi, jadi yang dinilai berbeda dari hasil akhir | `contoh` memakai transisi yang sama dengan video akhir |
 | Menilai hasil dari video penuh | menilai dari papan gambar dan potongan yang diperbesar |
@@ -141,6 +146,22 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
    - `kursi_kaki.py` untuk kursi beserta badan bawah
    - `lapis_lengan.py` untuk memisahkan lengan bawah yang harus bergerak. Tambahkan posenya ke `DAFTAR`
 4. Lihat hasil potongan di atas latar adegan sebelum dipakai.
+
+### Berdiri memegang benda, satu gambar utuh
+
+- Lembar tiga pose dibuat dengan gambar tokoh aslinya sebagai acuan, lalu dipotong `mesin/bahan-gambar/naskah_utuh.py`. Skrip itu mencocokkan ukuran dan letak lehernya dengan `pose.jpg` asli, jadi kepala selalu pas.
+- Di `pose.json` pose ini bertanda `utuh:true` dan `tapak` (titik sol sepatu). Badannya tidak condong, hanya bernapas.
+- Benda yang menutup muka punya gambar `pose-<nama>-depan.png`. Gambar itu baru dipakai kalau tokohnya digambar dengan `{barang:()=>{}}`.
+- Orang yang mengintip di balik pintu: celah pintunya diwarnai hijau di gambar latar, dibuat bening, lalu urutannya lorong, tokoh, daun pintu (`celahPintu()` di `menit-3.mjs`).
+- Kalimat yang diucapkan berdua: rekaman kedua ditaruh sendiri supaya kata pertamanya jatuh bersamaan, dan subtitle hanya ditulis sekali.
+
+**Pelajaran scene 3.** Contoh pertama ditolak karena lengan dari pose lain ditempel di atas badan: sikunya tidak pas, besarnya beda, dan terlihat copot saat digeser. Yang berhasil:
+
+- Minta gambar tokoh menghadap depan, kedua lengan simetris, satu lembar berisi tiga tinggi kertas (dada, muka, perut). Pandangan tiga perempat membuat satu lengan tampak lebih pendek.
+- Potong dengan `pose_scene3.py`. Pose untuk `arah:-1` dibuat cerminnya (`depan-dada-cermin`) supaya saku bajunya tetap di sisi yang sama.
+- Benda berjari-jari seperti sapu lidi menyimpan warna hijau latar di sela-selanya. `lidiCokelat` mengubahnya jadi cokelat hanya di daerah sapu.
+- Pintu yang dibuka lebih lebar: daun pintunya dirapatkan ke arah engsel (`pintu-dekat-lebar.png`), bukan digambar ulang.
+- Setelah mengubah `Film/mesin`, bandingkan 22 gambar tiap scene lama dengan mesin sebelum diubah. Hasilnya harus sama persis.
 
 ## Tokoh duduk
 
@@ -165,6 +186,28 @@ Mulai adegan 2, semua tokoh memakai `tenang:true` di `pemain(...)`. Badan diam k
 - Satu tangan cukup satu gerak yang jelas. Lambaian paling banyak dua kali.
 - Pose, wajah dan sikap yang ditulis dekat potongan gambar otomatis digeser tepat ke potongan.
 - Di dalam satu bidikan, wajah hanya boleh berganti ke gambar yang arah kepala dan poninya sama. Alin: `b1` sampai `b8`, `e1`, `e5`, `f1`, `f2`, `f5`, `s1` (khawatir), `s2` (sepi), `s3` (senyum kecil). Wajah `e3`, `e4`, `e7`, `e8`, `f3`, `f4`, `f7`, `f8` digambar dari arah lain, jadi pakai hanya untuk satu bidikan penuh.
+
+## Berjalan
+
+Tokoh yang pindah tempat harus benar-benar melangkah. Gambar berdiri yang digeser di lantai ditolak pemilik film ("harus natural, tidak boleh bergeser saja", 24 Desember 2026).
+
+Cara pertama, video dari Google Flow:
+
+1. Gambar tokohnya dari rig film di latar hijau polos, ukuran penuh sampai sepatu: satu gambar di tempat awal, satu di tempat akhir.
+2. Di Flow pilih Video, Frames, lalu pasang keduanya sebagai Start dan End. Tulis jumlah langkahnya, kamera diam, arah badan tetap, dan langkah terakhir melambat sampai kedua kaki sejajar. Pakai 4 detik atau lebih. Video 3 detik meloncat di langkah terakhir.
+3. Unduh 1080p, langsung pindahkan ke D. Periksa setiap bingkai: kaki rangkap, sepatu berbayang, pose meloncat.
+4. Kunci telapaknya. Di video Flow telapak yang menapak masih mundur sekitar 11 titik per bingkai, dan itu yang terlihat seperti meluncur. Lacak telapak itu, lalu geser seluruh gambarnya supaya telapaknya diam di lantai.
+5. Kalau langkahnya terlalu banyak, buang satu putaran penuh (dua langkah) di antara dua bingkai yang posenya sama.
+6. Saat kedua kaki berpapasan, penghalusan otomatis merobek sepatu dan tangan. Di saat itu pakai bingkai asli yang bersih, digeser mengikuti laju badan, dengan telapak yang menapak tetap diam. Lihat setiap bingkainya di atas latar polos sebelum dipasang.
+7. Langkah terakhir diperlambat sampai sekitar setengah kecepatan, supaya badannya tidak berhenti mendadak.
+8. Haluskan ke 60 bingkai per detik, buang hijaunya, lalu pakai sebagai pengganti rig di bidikan itu saja. Ukuran, warna, bayangan dan tempat berhentinya harus sama dengan rig di bidikan sebelum dan sesudahnya.
+9. Bunyi langkah ditaruh tepat saat tiap telapak menyentuh lantai.
+
+Skripnya `mesin/bahan-gambar/adit_jalan.py` (ambil, lacak, kunci, halus, hijau). Contoh pemakaiannya di adegan: fungsi `aditJalan` di `menit-4.mjs`.
+
+Cara kedua, kalau video Flow tidak bisa atau hasilnya jelek: gambar pose langkah seperti biasa (tumit mendarat, menapak, kaki lewat, mengayun, untuk kaki kiri dan kanan), semuanya satu lembar dengan ukuran sama. Putar berurutan sekitar 8 gambar untuk dua langkah, dan majukan tokohnya tepat sejauh telapak yang menapak, supaya telapak itu tetap diam di lantai.
+
+Bidikannya harus memperlihatkan kaki. Kalau kakinya tidak perlu terlihat, potong ke orang lain lalu kembali saat tokohnya sudah sampai.
 
 ## Leher menyatu
 
@@ -247,6 +290,9 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 - Keras suasana harus rata. Naik turun cepat di sela kata terdengar seperti noise.
 - Dua tokoh tidak bicara bersamaan. Beri jarak minimal 0,03 detik, termasuk saat dialognya memotong kalimat orang lain.
 - Rekaman dialog tidak boleh disambung di tengah kata atau diubah lajunya.
+- Narasi di atas musik ritmis (contoh: scene 4): musik turun 14,5 dB saat ada yang bicara, dan jeda di bawah 0,7 detik tidak menaikkannya lagi. Lelucon yang berbunyi (batuk, "cit", bersin) diletakkan di sela kalimat, bukan di bawahnya.
+- Memotong rekaman baru: jalankan `potong_dialog.py` di folder kerja yang hanya berisi rekaman baru itu, lalu gabungkan hasilnya ke `dialog.json`. Rekaman scene yang sudah disetujui jadi tidak ikut ditulis ulang.
+- Transkripsi langsung dari rekaman buatan ElevenLabs hanya mengembalikan teks yang kita ketik. Untuk mengecek kata yang benar-benar terdengar, tautan mp3-nya dipasang dulu dengan `creative_attach_reference_file`, lalu ditranskripsikan.
 - Setelah ditambah, transkripsikan campuran akhirnya. Kalau dialog jadi tidak jelas, suasananya yang diturunkan.
 
 ## Menggabungkan scene
@@ -256,6 +302,7 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 - Setiap scene perlu `lukisan` dan `susun --proyek` lebih dulu.
 - `2` atau `2:kamera`: kamera bergeser dari tokoh lama ke tokoh baru. Untuk scene di ruangan yang sama.
 - `3:lebur`: gambar melebur pelan. Hanya untuk pindah tempat atau waktu, karena wajahnya sempat bertumpuk.
+- `4:lebur:30:51`: melebur 30 bingkai (setengah detik) dan membuang 51 bingkai terakhir scene sebelumnya. Untuk scene yang dibuka klaper: leburannya selesai tepat saat klaper menutup, musik lama terpotong oleh bunyi itu, dan klapernya tidak berbunyi dua kali. Angka keduanya = panjang scene lama dikurangi detik klaper penutupnya, dikali 60.
 - Selama sambungan kedua scene tetap video hidup. Gambar yang membeku atau dikaburkan terlihat seperti ngelag.
 - Musik dan suara ruangan menyilang pelan. Dialog dan efek tetap utuh.
 - Tulisan REC diam di layar. Awal scene digambar lagi dengan `TANPA_REC=1`.
