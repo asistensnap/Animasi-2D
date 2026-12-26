@@ -50,6 +50,12 @@ Berlaku untuk semua film panjang, untuk Claude dan Codex.
 2. **Mengunci** = gambar, gerak, dan suara scene itu disimpan dan tidak disentuh lagi. Salin ke `EP/kunci/scene-N/`: `menit-N.mjs`, `suara-menit-N.py`, berkas bersama yang dipakainya, campuran suaranya, dan video 480p yang disetujui. Catat tanggalnya di `EP/POSISI-TERAKHIR.md`.
 3. Berkas bersama tidak boleh diubah dengan cara yang mengubah scene yang sudah dikunci. Butuh yang baru, tambahkan fungsi atau berkas baru.
 4. **Jangan membuat 1080p per scene.** Setelah semua scene dikunci, buat 1080p semuanya sekaligus, lalu gabungkan. Hasilnya harus sama dengan 480p yang dikunci, hanya lebih tajam: bandingkan bingkainya sebelum dikirim.
+   **Urutan akhir untuk semua film** (pengguna, 27 Desember 2026: "catat alurnya seperti ini untuk next project", "bukan hanya project ini saja"):
+   a. Scene yang dikunci tidak digabung dulu. Langsung lanjut ke scene berikutnya. Semua revisi diselesaikan di 480p.
+   b. Semua scene sudah dikunci: baru 1080p sekaligus, satu kali. **1080p itu hasil final.**
+   c. Gabungkan semua scene, lalu pasang pembuka dan penutup channel dengan `Film/editor/lengkap.mjs`. Pakai klip yang sudah ada, **jangan dibuat ulang**.
+   d. Urutan film: pembuka channel 5 detik, scene 1 (diawali pembuka sinematik), scene berikutnya, penutup 12 detik.
+   Sebelum langkah b, tanyakan dulu apakah pengguna mau menonton semua 480p yang disambung (saran Claude, belum menjadi aturan).
 5. Video revisi 480p baru dibuang ke Recycle Bin D sesudah film 1080p jadi dan sudah dicek. Gambar, rekaman, dan 480p yang dikunci tidak dibuang.
 
 Alasannya: 1080p memakan waktu komputer yang lama, dan terbuang kalau scene-nya masih direvisi.
@@ -130,6 +136,11 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Wajah kaget** (dagu turun lebih dari 20 titik) hanya berganti tepat di potongan, tidak di tengah bidikan.
 - **Saat takut, mulutnya tidak boleh tersenyum.** Bentuk mulut bicara biasa itu tersenyum, jadi ditukar lewat `TAKUT` di `menit-2.mjs` (b1 ke e8, b3 ke b4, b5 ke b2).
 - **Rambut tertiup kipas**: `p.angin={kuat,t,fase}` di `Film/mesin/rig/boneka-hidup.mjs`. Hanya ujung rambut yang bergerak, muka diam. Garis angin tipis digambar di belakang badan, bukan di depannya.
+- **Pipi tokoh harus bersih** (pemilik film, 27 Desember 2026: "banyak bercak di pipi, hilangkan"). Tidak ada tetes keringat, rona merah, air mata, atau garis arsir di pipi. Rasa takut cukup dari mata, mulut, dan dahi biru. Pakai `aset/wajah_bersih.py` lalu `wajahBersih(o)`; gambar asli tokoh tidak diubah.
+- **Ujung senyum tertinggal di pipi saat bicara** kalau wajahnya belum punya versi tanpa mulut (`-polos`). Lihat wajah yang sedang bicara dari dekat, jangan hanya saat diam.
+- **Benda gelap tepat di belakang kepala** terbaca sebagai bagian rambut: baju gantungan di dinding membuat tokoh seperti berambut panjang. Lihat garis luar kepala di tiap bidikan, geser tokohnya bila perlu.
+- **Bibir yang meleset** (`periksa_video.py` menulis "HARUS DIBETULKAN"): tulis urutannya di `suara/dialog/bibir-koreksi.json` menurut keras suara di video, mulut menutup di b/p/m dan di sela suku kata. Ukur ulang dengan video lama dulu, baru render.
+- **Tempat tokoh dibaca dari cerita.** Kalau ada yang mendengar dari balik tembok, tanyakan dulu ke naskah: orangnya di ruangan lain atau di luar rumah. Di film ini jawabannya di luar.
 - **Bidikan dekat** tidak boleh memotong wajah tokoh lain. Geser kameranya sampai hanya bahu yang terlihat.
 - Gambar storyboard yang kebetulan pas berkedip diambil di detik lain: `storyboard.mjs EP/menit-N.mjs 9=24.5`.
 - Bidikan benda atau aksi lucu paling sedikit 1,6 detik, supaya sempat terbaca.
