@@ -58,7 +58,7 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - **Berjalan harus benar-benar melangkah** (keputusan pemilik film, 24 Desember 2026, berlaku untuk semua film): kaki bergantian melangkah, lengan mengayun pelan, telapak yang menapak diam di lantai, mulai dan berhentinya pelan. Badan yang berdiri **tidak boleh digeser** ke tempat lain di dalam bidikan. Buat videonya di Flow dari gambar awal dan gambar akhir tokohnya. Kalau video Flow tidak bisa atau hasilnya jelek, buat dari gambar seperti biasa: beberapa pose langkah berurutan. Caranya di `CARA-KERJA.md` bagian "Berjalan".
 - **Kendaraan yang lewat (Vespa) di video Flow selalu diperiksa diperbesar.** Penghalusan otomatis merobeknya dan wajah pengendaranya sering leleh. Caranya di `Film/CARA-KERJA.md` bagian "Kendaraan yang lewat cepat di video Flow".
 - **Video Flow tidak boleh diputar bolak-balik atau dipercepat apa adanya** (pembuka ditolak 24 Desember 2026: "masih terlihat goyang goyang tidak mulus"). Benda yang seharusnya diam (jemuran, sarung, kaki) ikut bergetar. Pisahkan bagian yang bergerak dari satu gambar diam, gerakkan dengan kurva halus, lalu ukur dengan `Film/pembuka-penutup/gambar-atap/ukur-goyang.py`. Benda yang digantung atau diikat harus terlihat tempat mengikatnya.
-- Gambar badan tidak pernah ditekuk atau dilenturkan. Gerak tangan baru berarti gambar pose baru.
+- Gambar badan, lengan, dan tangan **tidak pernah** ditekuk atau dilenturkan, sedikit pun. Gerak tangan baru berarti gambar pose baru, dan posenya hanya berganti saat seluruh gambarnya berganti. Wajib `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` sampai BAIK (pengguna, 26 Desember 2026: tangan yang ditekuk terlihat "gaya ai cacat").
 - Pose berganti **tepat di potongan gambar**, tidak pernah di tengah bidikan.
 - Wajah yang bentuk kepalanya berbeda (dagu bergeser lebih dari 20 titik, misalnya seri `e` Samsul) hanya dipakai mulai tepat di potongan, dan tidak berkedip.
 - Kamera tidak diguncang. Guncangan membuat adegan terlihat patah.
@@ -66,7 +66,7 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 
 ## Tangan dan benda
 
-- Tangan atau benda tidak digerakkan sebagai lapisan sendiri. Kertas turun = gambar pose lain, digantikan tepat di potongan (potong dulu ke tokoh lain, lalu kembali). Lapisan lengan yang digeser terlihat copot.
+- Tangan atau benda tidak digerakkan sebagai lapisan sendiri. Kertas turun = gambar pose lain, digantikan tepat di potongan (potong dulu ke tokoh lain, lalu kembali). Lapisan lengan yang digeser terlihat copot. Satu-satunya pengecualian: lengan utuh yang dipotong di jahitan baju, digambar di belakang badan, dan berputar di bahu, seperti `lengan-naik.mjs` di film ini.
 - Setiap tangan tersambung ke pergelangan, siku dan bahu. Jumlahnya dua, besarnya sama, dan tingginya masuk akal.
 - **Tangan yang tidak memegang apa-apa juga diperiksa dari dekat, di gambar asal sebelum dijadikan video.** Pergelangannya lurus dengan lengan bawah. Berkacak pinggang berarti jempol di sabuk dan jari ke depan, atau tangan tergantung bebas. Telapak terbuka di punggung dengan pergelangan menekuk terlihat patah.
 - Setiap benda dipegang tangan yang terlihat, atau jelas bersandar pada sesuatu. Tidak ada benda yang muncul sendiri dari balik pintu.

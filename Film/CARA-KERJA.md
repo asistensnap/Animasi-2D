@@ -81,6 +81,7 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 - [ ] Tinggi tokoh pas dengan pintu, kursi dan tokoh lain.
 
 **Gerak**
+- [ ] `mesin/periksa-tangan.mjs` BAIK: tidak ada tangan yang dibengkokkan, pose tidak berganti saat kamera bergeser.
 - [ ] Dada, baju dan lengan tidak melar atau bergelombang. Yang boleh bergerak hanya putaran kaku.
 - [ ] Siku diperbesar pada sudut terjauhnya. Tidak ada celah, garis putus atau serabut hitam.
 - [ ] Kedipan pelan dan satu kali, sekitar 0,3 detik. Di adegan ramai, tokohnya tidak berkedip bersamaan.
@@ -436,3 +437,11 @@ Untuk musik komedi Short 01, periksa juga versi mono pada rentang 380–7000 Hz.
 Waktu dihitung dari awal cerita. Tampilkan batas awal dan akhir menit serta waktu masuk dan keluar tiap bidikan, gerak, kamera, durasi, dialog, suasana dan waktu efek. Gunakan satu gambar bernomor dari mesin storyboard ditambah rincian gerak. Contoh ada di folder storyboard Short 02. Pengguna bisa mendengar setiap bagian di HTML dan mencetak PDF. Semua video tetap menunggu persetujuan.
 
 Gambar acuan terbaru Bang Usman ada di aset/scene-1/Bang-Usman-2D-tubuh-utuh.png milik Short 02. Pertahankan hubungan lebar kepala termasuk telinga, bahu dan pinggang. Sisakan bagian bawah tubuh di gambar berdua. Pada Oneng perpanjang leher badan ke belakang rahang dan jaga bayangan di bawah dagu saat ia menoleh. Periksa juga benda yang semula di atas meja agar tidak tergambar dua kali ketika sudah di tangan.
+
+Untuk komedi Short 01, beri jeda antarpotongan musik mengikuti dialog. Pertahankan suasana gang pelan di sela musik. Dengarkan sambungan suasana tanpa dialog agar bunyi khas seperti kokok ayam tidak berulang tiap beberapa detik. Contoh ada di suara/Simak-Scene-2.html dalam folder Short 01.
+
+Pada gambar lebar yang kembali ke bangku yang sama, gunakan satu gambar acuan utuh untuk kedua pose. Bandingkan posisi kaki, bibir bangku, pagar dan dompet. Periksa arah jari yang menyentuh benda dalam tampilan Detail. Contoh ada di contoh/scene-2/BUKA-STORYBOARD.html dalam folder Short 01.
+
+Jika periksa_video.py menandai perubahan kecil pada latar yang diam, lihat gambar sebelum dan sesudahnya serta jenis bingkai lewat ffprobe. Pada Short 01 scene 2, bingkai I di tengah gambar gerobak sempat mengubah detail latar. Mengatur bingkai kunci pada awal setiap bidikan menjaga detail tetap stabil. Contoh ada di contoh-tegak-2.mjs.
+
+Untuk Short 02, tampilkan satu bidikan besar per halaman dengan nomor, waktu, durasi, gerak, dialog dan bunyi. Contoh ada di storyboard/besar.mjs. Untuk gumaman dua bunyi, periksa keduanya pada grafik rekaman. Tampilkan detail mulut sebelum dan sesudah jeda seperti di storyboard/revisi-11. Cocokkan data gerak dengan suara sebelum render, lalu periksa lagi video hasilnya.

@@ -39,6 +39,7 @@ ATURAN YANG TIDAK BOLEH DILANGGAR:
 - Pembuka dan penutup selalu sama untuk semua film. Jangan membuat yang baru.
 - Dialog selalu paling keras dan sama kerasnya di seluruh film. Suasana dan efek suara tetap ada, tetapi lebih pelan.
 - Suara hanya dari ElevenLabs, satu tokoh satu suara, tidak pernah diganti. Jangan memakai kredit sebelum saya bilang ya.
+- Tangan dan lengan tidak pernah dibengkokkan. Pose tangan hanya berganti saat seluruh gambarnya berganti. Kalau harus terangkat, lengannya satu lapisan utuh yang berputar di bahu. Jalankan `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` sampai BAIK sebelum membuat contoh 480p.
 - Tokoh yang berjalan harus benar-benar melangkah. Tangan, leher, dan benda harus proporsional dan sama ukurannya di semua gambar.
 - Semua pengerjaan di D, tidak ada yang di C. Berkas sementara di D:\Animasi 2D\.runtime\kerja. Unduhan yang masuk ke Downloads di C langsung dipindah ke D.
 - Berkas lama di Film\mesin, Film\editor, dan Film\pembuka-penutup tidak diubah. Menambah berkas baru boleh.

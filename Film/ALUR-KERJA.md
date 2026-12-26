@@ -95,7 +95,7 @@ Baca bagian scene itu di `EP/NASKAH.md`. Tulis daftar kebutuhan: kalimat tiap to
 
 1. `node Film/mesin/periksa.mjs EP/menit-N.mjs` harus berbunyi **BAIK**.
 2. `node Film/mesin/periksa-leher.mjs EP/menit-N.mjs <Tokoh> keluar.png` untuk setiap tokoh.
-3. Lihat setiap bidikan dalam ukuran besar, satu per satu: tangan, benda, leher, bibir.
+3. Lihat setiap bidikan dalam ukuran besar, satu per satu: tangan, benda, leher, bibir. Jalankan juga `mesin/periksa-tangan.mjs`, harus BAIK.
 4. Buat storyboard: `node Film/mesin/storyboard.mjs EP/menit-N.mjs` (sekitar 10 detik). Isinya satu gambar bernomor tiap bidikan, nama adegan, lamanya, dan dialognya. Hasilnya `EP/contoh/scene-N-storyboard-1.jpg` dan seterusnya. Nama adegan harus dimengerti pemilik film, misalnya "Nara bertanya", ditulis di `cerita` atau `nama` tiap bidikan.
 5. Kirim storyboardnya ke pemilik film **di chat**, lalu **berhenti dan tunggu**. Pemilik film cukup menyebut nomor yang salah.
 6. Yang salah dibetulkan di gambar dulu, lalu kirim lagi nomor itu saja: `node Film/mesin/storyboard.mjs EP/menit-N.mjs 4 9`.
