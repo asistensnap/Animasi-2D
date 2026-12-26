@@ -1,5 +1,7 @@
 # Cara kerja film anime bergambar
 
+**Arahan pemilik untuk Codex Short 02, 26 Desember 2026.** Untuk gambar baru atau revisi pakai ImageGen langsung dengan gambar acuan proyek. Tidak perlu Google Flow, Gemini atau Chrome untuk episode ini. Simpan versi baru di folder aset episode. Suara tetap dari ElevenLabs. Persetujuan storyboard tetap wajib sebelum membuat video.
+
 Panduan ini merangkum cara membuat adegan dengan tokoh bergambar (`mesin/rig/boneka.mjs`) dan semua hal yang pernah harus direvisi. Baca sebelum mengerjakan menit baru.
 
 Alur singkat dari naskah sampai editing ada di `ALUR-KERJA.md`. Berkas ini penjelasan lengkapnya.
@@ -169,6 +171,8 @@ Perbesar bagian yang diperiksa. Kesalahan kecil tidak terlihat di gambar utuh.
 
 ## Tokoh duduk
 
+Periksa siluet di antara kedua paha dengan skala kamera yang sama. Ujung bawah celana harus menyentuh bidang dudukan. Ukur titik bawah tiap sol terpisah. Waktu kaki selonjor, bayangan harus mengikuti sol baru. Cek dari dekat dan dari kepala sampai kaki, termasuk saat tokoh akan bangkit.
+
 Badan, celana, kaki dan sepatu harus **satu gambar**. Kursinya gambar sendiri di belakang badan. Semua lembar ada di `tokoh-anime/_lembar-duduk/`.
 
 1. Minta gambar tokoh duduk di kursi, tanpa kepala, latar hijau polos (`<Nama>-kursi.jpg`). Pinggul di atas dudukan, dua kaki menapak.
@@ -241,6 +245,8 @@ Tangan dan badan boleh dari video Flow, tetapi benda kakunya diganti satu gambar
 7. Tangan yang salah gambar di video diganti dengan `tangan_yati.py`: Flow membetulkan tangannya di gambar asli, lalu hanya lengan bawah dan tangan yang baru ditempel dan mengikuti badan di setiap bingkai (`lacak`, lalu `sapu_bersih.py pasang`). Ukur dulu skala dan geseran gambar Flow terhadap aslinya (`PETA`), karena Flow kadang melebarkan kanvasnya. Kalau posenya berubah di tengah gerakan, pasangkan titik yang sama di kedua gambar (`SAMA`) supaya garisnya tidak dobel.
 
 ## Leher menyatu
+
+Periksa juga proporsi terhadap lembar pose dan gambar yang sudah disetujui. Samakan ukuran kepala pada dua gambar perbandingan lalu bandingkan bahu, lebar tengkuk dan jarak dagu ke kerah. Untuk benda berpindah tangan, samakan skala kamera sebelum mengukur. Pemeriksaan gerak otomatis tidak menilai ukuran benda atau kesesuaian tubuh dengan model.
 
 Setiap kepala dipotong tepat di garis rahang, dan leher hanya digambar bersama badan. Waktu kepala menoleh atau menunduk, lehernya tetap menempel di kerah dan tidak pernah terlihat patah.
 
@@ -392,3 +398,29 @@ Aturan untuk siapa pun yang mengerjakan episode, termasuk Claude dan Codex:
 5. Perubahan cara menggambar transisi, teks atau aturan suara dilakukan di `editor/susun.mjs`, supaya pratinjau dan hasil ekspor tetap sama.
 
 Revisi teks, suara dan transisi cukup `susun`. Hanya perubahan gambar tokoh, gerak dan ekspresi yang butuh `lukisan` lagi.
+
+## Memeriksa kebutuhan Short vertikal
+
+Pelajaran dari pendataan 26 Desember 2026. Buka gambar pose sebelum menandainya siap. Nama `duduk` saja tidak menjelaskan alas kaki, benda yang sudah dipegang, atau tangan mana yang bebas. Jika perlu penyesuaian, simpan versi baru di folder episode sendiri.
+
+Pisahkan durasi naskah dari durasi lengkap. Hitung pembuka 5 detik dan penutup 12 detik. Pada 60 fps, sapuan 78 bingkai di `editor/lengkap.mjs` menutupi 1,3 detik terakhir. Periksa apakah ucapan dan gerak terakhir masih terbaca. Kotak gambar `mesin/storyboard.mjs` berukuran 960 × 540. Tampilkan seluruh gambar 9:16 dengan proporsi asli di tengah kotak dan periksa juga versi tegak ukuran penuh.
+
+## Estimasi kredit dialog
+
+Pada MCP ElevenLabs, pemeriksaan biaya dialog dengan `estimate_only=true` bisa membuat draf Flow di akun meskipun tidak menghasilkan suara dan tidak memotong kredit. Catat teks dan jumlah pilihan saat estimasi agar tidak perlu membuat draf berulang. Angka estimasi sudah mencakup jumlah pilihan yang diminta.
+
+## Storyboard vertikal untuk Short
+
+Untuk contoh vertikal 480p, gunakan kanvas 480 × 854 dan rasio piksel 1281:1280 agar rasio tampilan tepat 9:16. Periksa dengan ffprobe. Pada 1080 × 1920 pikselnya persegi. Cek takarir di atas gambar jadi agar tidak menutupi benda yang sedang dibahas.
+
+Contoh ada di [papan-tegak.mjs](episode/<nama-episode>/papan-tegak.mjs). Pilih detik saat mata terbuka dan mulut sesuai kata. Jalankan storyboard.mjs lewat skrip episode, lalu ambil bagian 9:16 dari tiap kotak pada lembar yang sama agar gambarnya mudah dilihat di ponsel. Kalau satu ucapan melintasi dua gambar, pisahkan teks keterangannya berdasarkan waktu kata. Rekaman dan data bibir tetap utuh.
+
+Saat benda dalam gambar diganti, dengarkan lagi efek pada saat benda disentuh. Simpan campuran revisi dengan nama sendiri agar contoh dan hasil 1080p memakai suara yang sama.
+
+Untuk Short 01, pemilik meminta hanya teks dialog di dalam adegan. Saat percakapan duduk, kunci pusat dan skala kamera. Bandingkan area latar yang sama pada awal, tengah dan akhir bidikan. Gerak zoom yang berulang di setiap potongan bisa terasa bergoyang walau pemeriksaan lompatan lolos. Periksa juga bagian tengah sapuan agar dua potongan wajah tidak terlihat menyatu.
+
+### Short 02 · Proporsi saat duduk dan suara ruangan
+
+Bandingkan gambar berdua dengan gambar-asli/pose.jpg tiap pemain. Samakan tinggi kepala di kedua gambar, lalu periksa bahu, perut, tengkuk dan jarak dagu ke kerah. Pose duduk dan pose setengah badan bisa memakai skala gambar sumber berbeda. Pada Short 02 kepala Oneng semula terlalu besar saat duduk. Badan Usman perlu digambar ulang mengikuti perut dan lengan pada gambar asli. Jangan menampilkan kartu pengenalan nama dan pekerjaan di episode ini.
+
+Untuk jeda setelah dialog, hitung dari jumlah sampel WAV terakhir. Pembulatan detik di berkas dialog.json bisa menggeser awal efek beberapa sampel. Contoh pengukuran ada di suara/cek-1.py di episode Short 02. Dengarkan campuran lengkap sesudah semua koreksi.

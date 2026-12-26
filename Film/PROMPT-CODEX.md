@@ -30,7 +30,8 @@ URUTAN KERJA. Di setiap tanda [TUNGGU], berhenti dan jangan lanjut sebelum saya 
    b. Gambar yang belum ada dibuat di Google Flow lewat Chrome saya. Kalau Flow tidak bisa, pakai Gemini.
    c. Susun adegannya, jalankan semua pemeriksaan, lalu buat storyboard dengan Film\mesin\storyboard.mjs: gambar bernomor tiap adegan, dengan nama adegan, lama, dan dialognya. Periksa sendiri setiap gambar dari dekat, lalu tampilkan di chat. [TUNGGU]
    d. Buat contoh 480p, periksa, lalu tampilkan. [TUNGGU]
-   e. Render 1080p dan gabungkan dengan scene sebelumnya dengan sambungan yang halus. Beri tahu lokasinya, lalu lanjut ke scene berikutnya.
+   e. Kalau saya jawab "oke lock", kunci scene itu: gambar, gerak, dan suaranya disimpan dan tidak disentuh lagi. Lalu langsung lanjut ke scene berikutnya. Kalau saya jawab "revisi", betulkan hanya yang saya sebut dan kirim 480p lagi.
+   f. Jangan membuat 1080p per scene. Setelah semua scene dikunci, buat 1080p sekaligus dan gabungkan dengan sambungan yang halus. Hasilnya harus sama dengan 480p yang dikunci, hanya lebih tajam.
 4. Kalau semua scene sudah jadi: ratakan suara dengan Film\mesin\ratakan_film.py, lalu pasang pembuka dan penutup dengan Film\editor\lengkap.mjs. Periksa hasilnya, sebutkan angkanya, lalu buka folder videonya.
 
 ATURAN YANG TIDAK BOLEH DILANGGAR:

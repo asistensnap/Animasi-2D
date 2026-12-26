@@ -115,6 +115,8 @@ Berlaku untuk semua video: scene baru, revisi gambar, Short, dan klip lain.
 
 ### 8. Render 1080p dan gabungkan
 
+**Dikerjakan sekali di akhir, sesudah semua scene dikunci** (keputusan pengguna, 26 Desember 2026). Contoh 480p dijawab "oke lock": gambar, gerak, dan suara scene itu disimpan di `kunci/scene-N/` dalam folder filmnya, tidak disentuh lagi, dan langsung lanjut ke scene berikutnya. Dijawab "revisi": betulkan hanya yang disebut, lalu kirim 480p lagi. Hasil 1080p harus sama dengan 480p yang dikunci, hanya lebih tajam.
+
 1. `node EP/menit-N.mjs lukisan` (sekitar 11 sampai 20 menit)
 2. `node EP/menit-N.mjs susun --proyek`
 3. `node Film/editor/gabung.mjs <nama-episode> 1 2 3` (tulis semua scene yang sudah jadi)

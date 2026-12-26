@@ -9,6 +9,8 @@ Pengguna sudah berkali-kali merevisi hal yang sama. Setiap aturan di bawah lahir
 
 Peta seluruh alur dan folder ada di `Film/ALUR-KERJA.md`. Tulis namamu di `Film/PAPAN-KERJA.md` sebelum mulai.
 
+**Film panjang (di atas 3 menit): baca juga `.agents/skills/video-long-2d/SKILL.md`.**
+
 Baca dulu: `Film/POSISI-TERAKHIR.md` (yang sudah selesai dan langkah berikutnya; perbarui setiap bagian selesai), `Film/CARA-KERJA.md` (cara kerja lengkap) dan `Film/SUARA-TOKOH.md` (suara tetap tiap tokoh; hanya ada di komputer pengguna).
 
 ## Tempat kerja
@@ -32,7 +34,7 @@ Baca dulu: `Film/POSISI-TERAKHIR.md` (yang sudah selesai dan langkah berikutnya;
    **Setiap video selalu punya storyboard yang dilihat pengguna lebih dulu** (permintaan 24 Desember 2026: "setiap membuat video selalu ada storyboardnya biar saya lihat terlebih dahulu"). Berlaku untuk scene baru, revisi gambar, Short, pembuka, atau klip apa pun. Buat dengan `node Film/mesin/storyboard.mjs <menit-N.mjs>`: gambar bernomor tiap bidikan dengan nama adegan, lama, dan dialognya. Kirim ke chat, lalu **berhenti dan tunggu**. Tanpa persetujuan storyboard, jangan membuat contoh 480p, 1080p, atau video Flow untuk adegan itu. Pengguna cukup menyebut nomor yang salah. Membetulkan gambar jauh lebih murah daripada merender ulang.
 5. Render contoh kecil: `node menit-N.mjs contoh` (480p, beberapa menit).
 6. Periksa contohnya: `python Film/mesin/periksa_video.py <menit-N.mjs> <contoh.mp4>`, lalu lihat sendiri beberapa gambar dari videonya.
-7. Baru kirim contoh ke pengguna. Setelah disetujui: `lukisan`, `susun --proyek`, lalu gabungkan dengan scene sebelumnya memakai `node Film/editor/gabung.mjs <episode> 1 2 ...` (1080p). Lalu bersih-bersih.
+7. Baru kirim contoh 480p ke pengguna. Kalau dijawab **"oke lock"**, scene itu dikunci (gambar, gerak, dan suaranya disimpan dan tidak disentuh lagi) dan langsung lanjut ke scene berikutnya. Kalau dijawab **"revisi"**, betulkan hanya yang disebut lalu kirim 480p lagi. **1080p dibuat sekaligus di akhir**, sesudah semua scene dikunci (keputusan pengguna, 26 Desember 2026; rinciannya di `.agents/skills/video-long-2d/SKILL.md`): `lukisan`, `susun --proyek`, lalu gabungkan semua scene memakai `node Film/editor/gabung.mjs <episode> 1 2 ...` (1080p). Lalu bersih-bersih.
 8. Kalau semua scene sudah disetujui: `python Film/mesin/ratakan_film.py <episode>`, lalu `node Film/editor/lengkap.mjs <episode>`. Hasilnya `-LENGKAP.mp4` dengan pembuka dan penutup. Rinciannya di `CARA-KERJA.md` bagian "Film lengkap".
 9. Catat pelajaran baru di sini dan di `CARA-KERJA.md`.
 
@@ -78,7 +80,8 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - Gambar berikutnya harus **ganti tokoh, ganti sudut, atau berubah ukuran paling sedikit 25%**. Tokoh yang sama dengan ukuran hampir sama terlihat meloncat.
 - Kalau tidak perlu ganti, jangan dipotong: satu bidikan panjang, kameranya mendekat pelan dan halus.
 - Sudut lain yang tersedia: dari belakang sutradara (`belakang(...)`), wajah sutradara (`dir`), benda atau tempat.
-- Transisi hanya untuk pergantian bagian cerita, paling banyak sekitar 4 per menit: `geser`, `tembus`, `panel`. Jangan `halus` (wajah bertumpuk).
+- **Berlaku untuk film baru sejak 26 Desember 2026 (keputusan pengguna):** kamera diam di dalam bidikan dan setiap ganti sudut harus halus. Kameranya meluncur atau larut lewat `Film/mesin/alir.mjs`; sapuan slide `geser` tidak dipakai lagi. Badan dan benda tidak pernah digeser utuh, dan tidak ada ayunan terus-menerus. Rinciannya di `.agents/skills/video-long-2d/SKILL.md`, bagian "Ganti sudut, gerak, dan suasana".
+- Film lama (Film pertama) tetap seperti adanya: transisinya hanya untuk pergantian bagian cerita, paling banyak sekitar 4 per menit: `geser`, `tembus`, `panel`. Jangan `halus` (wajah bertumpuk).
 - Kepala tidak terpotong tepi atas gambar.
 - Antar scene: tidak ada layar gelap dan tidak ada gambar yang membeku. Di ruangan yang sama kameranya bergeser dari tokoh lama ke tokoh baru (`2:kamera`), dua-duanya tetap bergerak, setiap bingkai tajam. Musik dan suara ruangan menyilang pelan.
 
@@ -93,7 +96,7 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 
 ## Tokoh dan suara
 
-- Gambar pose dan tokoh dibuat di Google Flow lebih dulu, lewat browser bawaan Claude (pengguna sudah login di sana, keputusan 24 Desember 2026; extension Chrome hanya kalau ada kendala), dengan gambar tokoh aslinya sebagai acuan. Kalau Flow tidak bisa atau kena batas, baru pakai Gemini. **Jangan memakai atau mencari gambar di Higgsfield**: gambar film ini tidak pernah ada di sana. Suara lewat ElevenLabs.
+- Gambar pose dan tokoh dibuat di Google Flow lebih dulu, lewat browser bawaan Claude (pengguna sudah login di sana, keputusan 24 Desember 2026; extension Chrome hanya kalau ada kendala; kendala yang sudah pasti: unduhan di browser Claude memunculkan jendela "Simpan" yang tidak bisa diklik AI, dicoba lagi 26 Desember 2026; setiap kendala langsung dilaporkan ke pengguna dan dicatat), dengan gambar tokoh aslinya sebagai acuan. Kalau Flow tidak bisa atau kena batas, baru pakai Gemini. **Jangan memakai atau mencari gambar di Higgsfield**: gambar film ini tidak pernah ada di sana. Suara lewat ElevenLabs.
 - Duduk: satu gambar utuh dari leher sampai sepatu. Dua tokoh tidak berdempetan.
 - Sebelum film lengkap dikirim, jalankan `ratakan_film.py`. Pemilik film selalu meminta suara stabil di seluruh film dan dialog paling keras.
 - Keras setiap kalimat harus setara scene 1. `campur_casting.py` meratakannya dengan `telinga(...)` (keras menurut telinga, bagian diam tidak dihitung). Keras rata-rata satu film saja tidak cukup: beberapa kalimat pernah 3 dB lebih pelan.
@@ -126,8 +129,18 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - Film sesudahnya dibuat berbeda: seperti film Dhot Design, dialognya jauh lebih banyak dan ceritanya mengalir, dengan penyuntingan tetap bagus dan halus. Baca `Film/GAYA-FILM.md`.
 - **Pembuka dan penutup selalu yang sama** (`Film/pembuka-penutup/OPENING` dan `CLOSING`): pembuka 5 detik = atap rumah, bapak bersarung melambai, kucing kecil bilang "Subscribe!" pelan, musik "TOON Opening" paling keras, **tanpa tulisan apa pun** dan tanpa ketawa. Penutup 12 detik = adegan gang dengan pagar terbuka lalu logo tanpa kata-kata, dengan musik versi pertama (ketawa kecilnya boleh). Tidak ada layar hitam. Jangan dibuat ulang untuk film baru. Rinciannya di `Film/CARA-KERJA.md` bagian "Pembuka dan penutup tetap".
 
+## Setelah film disetujui
+
+- Thumbnail, judul, deskripsi, hashtag, tag dan post komunitas: ikuti `Film/CARA-UNGGAH.md`. Alat gambarnya di `Film/mesin/thumbnail`. Yang mengunggah selalu pemilik film.
+- Teks yang akan disalin pemilik film ditulis di chat dalam kotak siap salin.
+- Chat yang sudah panjang boros pemakaian (keluhan pemilik film, 25 Desember 2026). Catat posisinya, lalu lanjut di chat baru yang cukup membaca `POSISI-TERAKHIR.md` dan panduan.
+
 ## Berkomunikasi
 
 - Bahasa Indonesia sederhana, satu langkah kecil. Kirim video yang tinggal diklik, dan buka foldernya.
 - Repo publik `asistensnap/Animasi-2D` hanya berisi kode dan panduan. Gambar tokoh, rekaman, video, daftar suara, naskah dan judul film yang belum terbit tidak diunggah.
 - Jangan mengubah berkas `Film/mesin` saat render berjalan.
+
+## Revisi hanya yang disebut pengguna
+
+Perintah keras pengguna, 26 Desember 2026: betulkan hanya yang disebut. Wajah, pose, kamera, latar, dan adegan lain tetap persis seperti storyboard sebelumnya. Simpan salinan `menit-N.mjs` sebelum merevisi, lalu bandingkan versi lama dan baru berdampingan sebelum mengirim. Kekurangan lain cukup disebut satu baris. Satu perbaikan, satu kali cek, kirim.
