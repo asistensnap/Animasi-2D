@@ -32,3 +32,5 @@ Jawab pemilik film dengan bahasa Indonesia yang sederhana, satu langkah kecil se
 - Satu render pada satu waktu. Berkas lama di `Film/mesin`, `Film/editor` dan `Film/pembuka-penutup` dipakai semua film, jadi tanya dulu sebelum mengubahnya.
 - Film jadi, gambar dan rekaman tidak dihapus. Yang dibuang hanya video revisi.
 - Jangan mengunggah gambar tokoh, rekaman, video, naskah, daftar suara, judul film yang belum terbit, kata sandi atau kunci API ke repo ini.
+
+**Tangan tokoh, semua film:** tidak pernah dibengkokkan. Pose tangan hanya berganti saat seluruh gambarnya berganti; lengan yang harus terangkat berputar utuh di bahu. `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` wajib BAIK sebelum contoh 480p. Rinciannya di `.agents/skills/video-long-2d/SKILL.md`.
