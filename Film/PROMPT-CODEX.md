@@ -39,7 +39,8 @@ ATURAN YANG TIDAK BOLEH DILANGGAR:
 - Pembuka dan penutup selalu sama untuk semua film. Jangan membuat yang baru.
 - Dialog selalu paling keras dan sama kerasnya di seluruh film. Suasana dan efek suara tetap ada, tetapi lebih pelan.
 - Suara hanya dari ElevenLabs, satu tokoh satu suara, tidak pernah diganti. Jangan memakai kredit sebelum saya bilang ya.
-- Cara gerak yang sudah disetujui pemilik film (26 Desember 2026, "nah good gini, lock"): kamera diam atau zoom lurus, satu pose per bidikan, pose berganti hanya saat gambarnya berganti penuh. Pakai sejak storyboard.
+- Cara gerak yang sudah disetujui pemilik film (26 Desember 2026, "nah good gini, lock"): kamera diam di dalam bidikan, satu pose per bidikan, pose berganti hanya saat gambarnya berganti penuh. Pakai sejak storyboard.
+- Ganti gambar tidak boleh larut terus, itu membosankan (pemilik film, 27 Desember 2026). Pakai gerak kamera yang halus dan berganti-ganti: zoom masuk, mundur, berpindah, mendongak, bertempo film (satu gerak 1,6 sampai 2,7 detik lalu gambarnya diam dulu, bervariasi, tanpa sentakan), lewat `Film/mesin/terbang.mjs`. Jalankan `node Film/mesin/periksa-kamera.mjs <menit-N.mjs>` sampai BAIK dan lihat hasil `Film/mesin/lihat-gerak.mjs`.
 - Semua gerak harus semulus itu, bukan cuma tangan: berjalan, menoleh, duduk, berdiri, mengambil benda (pemilik film, 26 Desember 2026). Yang tidak bisa mulus dipotong lewat gambar lain, tidak dipaksa bergerak. Rinciannya di `.agents/skills/video-long-2d/SKILL.md`.
 - Tangan dan lengan tidak pernah dibengkokkan. Pose tangan hanya berganti saat seluruh gambarnya berganti. Kalau harus terangkat, lengannya satu lapisan utuh yang berputar di bahu. Jalankan `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` sampai BAIK sebelum membuat contoh 480p.
 - Tokoh yang berjalan harus benar-benar melangkah. Tangan, leher, dan benda harus proporsional dan sama ukurannya di semua gambar.

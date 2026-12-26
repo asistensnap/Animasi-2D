@@ -86,6 +86,12 @@ Contoh yang bisa disalin: `Film/episode/<nama-episode>/sinema.mjs`.
 | Papan nama gang terpotong bilah hitam | Kamera maju lurus ke tengah gambar | Kamera ikut mendongak sedikit selama maju |
 | Seprai bergaris di satu gambar, kotak-kotak di gambar lain | Gambar benda dibuat terpisah tanpa dibandingkan | Bandingkan setiap benda dengan bidikan lain. Lihat kedua hasil Flow sebelum membuat yang baru |
 | Unduhan Flow di browser Claude tidak tersimpan | Muncul jendela "Simpan" di komputer yang tidak bisa diklik AI. Dicoba lagi 26 Desember 2026, tetap sama | Buat gambarnya di browser Claude, lapor ke pengguna, lalu unduh lewat extension Chrome dan pindahkan ke D |
+| Nano Banana 3 di Flow berhenti: batas pemakaian habis | Jatah hariannya habis | Pakai Nano Banana 2.1 (0 kredit). Ukuran aslinya hanya 1376x768, jadi unduh "2K Upscaled" yang gratis (2752x1536). Pilihan 4K minta bayar, jangan |
+| Salah pencet di Flow, gambar masuk tempat sampah | Letak tombol bergeser di gambar yang diunggah sendiri | Cari tombol "Download media" lewat namanya, jangan lewat titik layar. Kalau terlanjur, langsung "Undo" |
+| Leher ganda pada tokoh yang baru dipakai | Kepalanya masih membawa leher lama | Tambahkan tokohnya di `Film/mesin/bahan-gambar/leher_menyatu.py`, lalu muat dengan `menyatu:true` |
+| Pipi berona merah, air mata, atau keringat pada tokoh baru | Bawaan gambar wajahnya | `aset/rona_bersih.py` di folder episode, lalu lihat pipinya dari dekat |
+| Lengan putus di tepi gambar dekat | Potongan gambarnya kurang panjang | Panjangkan lengannya searah lengan itu, jangan digeser |
+| Latar menunjukkan cuaca yang lain dari naskah | Gambar latar tidak dibandingkan dengan naskah | Baca lagi waktu dan cuaca di naskah sebelum latar dipakai |
 | Kredit ElevenLabs cepat habis | Semua rekaman ditranskripsi, padahal berbayar | Transkripsi hanya rekaman yang terpilih |
 
 ## Gambar dan pose yang pernah ditolak (26 Desember 2026)
@@ -101,7 +107,16 @@ Contoh yang bisa disalin: `Film/episode/<nama-episode>/sinema.mjs`.
 Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, badan digeser utuh saat kaget, HP bergeser di lantai, dan benda bergoyang terus. Sejak itu:
 
 - **Kamera tidak boleh terasa bergoyang** (pengguna, 26 Desember 2026: "seakan bergoyang cameranya", paling terasa di pembuka). Di dalam bidikan kamera **diam total**, yang bergerak hanya tokohnya. Dorongan pelan yang terus-menerus dan berganti arah tiap bidikan itulah yang terasa goyang.
-- **Setiap ganti sudut halus, tidak ada sapuan slide.** Pakai `Film/mesin/alir.mjs`. Ruangan sama: kamera **diam saja, atau zoom lurus** ke tokoh yang bicara, dan tokoh itu tetap di tempatnya di layar (`zoomKe` di `menit-1.mjs`, `kabur:false`, sekitar 1,3 kali, 1,3 detik). Jangan menggeser kamera ke samping sambil posenya berganti: ditolak pengguna karena terasa "geser lagi geser lagi" dan patah. Tempat lain atau HP dari dekat: `larut` pelan. Mendekat lalu menjauh (`dalam:true`) hanya untuk kejutan, paling banyak satu per scene. `s.alih` semua bidikan `['potong']`, dan `s.alir` yang mengatur. Dua peralihan tidak boleh bertumpuk.
+- **Setiap ganti gambar memakai gerak kamera yang halus dan berganti-ganti jenisnya** (pengguna, 27 Desember 2026: larut terus-menerus "boring", minta "zoom in, zoom out, atau berpindah, dan harus smooth"). **Gaya dan temponya sama dengan Scene 1 film 04 yang sudah dikunci** (pengguna: "maksudnya seperti video scene sebelumnya", "harus smooth"). Pakai `Film/mesin/terbang.mjs`, atur di `GERAK` pada `menit-N.mjs` (contoh: `menit-2.mjs` film 04). Larut dan sapuan slide tidak dipakai sebagai transisi utama. `s.alih` semua bidikan `['potong']`.
+  - **Pilih jenisnya dari cerita, jangan sama dua kali berturut-turut:** zoom masuk (ke HP, radio, wajah kaget), mundur (mengungkap ada siapa di sebelah), berpindah ke tokoh yang bicara, menunduk dari tokoh ke benda di lantai lalu mendongak lagi, berpindah lewat tembok ke ruangan sebelah, zoom terus dari benda sampai ke orang berikutnya. Tidak ada sentakan, juga untuk teriakan.
+  - **Ruangan sama = satu kamera** yang berjalan dari bingkai lama ke bingkai baru (`lama`, `temu`, `lebar`, `busur`). **Tempat atau gambar lain** = kamera lama berjalan ke `keA`, kamera baru mulai dari `dariB`, arah dan lajunya menyambung.
+  - **Tempo film, jangan buru-buru** (pengguna, 27 Desember 2026: "temponya terlalu cepat, buat lebih smooth seperti film"). Satu gerak 1,6 sampai 2,7 detik, puncak sekitar 1% layar tiap bingkai, lalu gambarnya diam paling sedikit 0,5 detik sebelum gerak berikutnya. Laju 1 detik ditolak. Hanya lelucon yang boleh sekitar 1 detik.
+  - **Beri ruang di naskah waktunya:** jeda antar kalimat yang ganti gambar sekitar 1 detik (`URUT` di `menit-N.mjs`), jeda sebelum kejutan 2 sampai 4 detik. Gambar dan suara ikut bergeser sendiri, rekaman tidak berubah. Hitung ini sejak storyboard.
+  - **Jangan sama semua** ("tidak perlu semua, ada yang beda sesuai kreativitasmu, yang penting bagus editingnya"): campur gerak panjang, pindah fokus (`fokus:9`, gambar lama kabur pelan lalu tokoh baru menajam), zoom, dan gambar yang diam.
+  - **Benda yang sama tidak boleh berubah bentuk saat berpindah.** Kipas dari depan yang larut jadi kipas dari samping terlihat aneh dan ditolak. Mulai dari benda yang ada di adegannya, lalu mundur dalam satu gerakan.
+  - **Benda yang ada di dua gambar harus jatuh di tempat dan ukuran yang sama di layar** saat gambarnya berganti (HP di lantai, radio, kipas). Kalau tidak, terlihat dobel sekejap. Letaknya dihitung dengan mencocokkan garis tepi dua gambar, bukan dikira-kira.
+  - Kalau posisi tokohnya berubah, pertemuannya dibuat pendek (`lebar` sekitar 0,09) di saat kamera paling cepat.
+  - Cek: `node Film/mesin/periksa-kamera.mjs EP/menit-N.mjs` harus **BAIK** (laju tidak melonjak, tidak terlalu cepat, gambarnya sempat diam), lalu lihat `node Film/mesin/lihat-gerak.mjs EP/menit-N.mjs keluar.jpg <nomor gambar...>`: sepuluh bingkai berurutan tiap perpindahan. `periksa.mjs` tidak melihat perpindahan ini.
 - **Pembuka = maju lurus dengan kecepatan tetap** (`lurus`, 4% per detik, sama di semua gambar) ke satu titik yang diam di layar, lalu larut 1 sampai 1,3 detik ke gambar berikutnya. Tidak ada geser samping, naik turun, lenturan gambar (jaring kedalaman), atau kecepatan yang melonjak. Bunyi luar ke dalam kamar juga menyilang pelan.
 - Ukur sebelum dikirim: `.runtime/kerja/<nama-film>/ukur-kamera.py <video> <awal> <akhir>`. Di pembuka x dan y harus hampir 0 dan zoom rata. Tanda yang bolak-balik berarti goyang.
 - **Badan dan benda tidak pernah digeser utuh.** Kaget = bahu naik, badan atas tersentak, kaki ditarik; pinggul dan telapak tangan diam.
@@ -109,16 +124,16 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Mengambil atau menaruh benda:** potong dulu ke gambar bendanya dari dekat, lalu kembali saat bendanya sudah di tangan. Tidak ada tangan yang perlu bergerak.
 - **Benda pindah = ditunjuk saja, atau sudah ada di tempat barunya.** Jangan diseret di layar.
 - **Tidak ada ayunan terus-menerus** (`sin` pada HP, jari, badan, kasur, cahaya). HP bergetar ditandai garis getar (`tandaGetar`), HP-nya diam.
-- **CARA GERAK YANG DISETUJUI (pengguna, 26 Desember 2026: "nah good gini, lock, kamu sudah benar"). Pakai cara ini dari awal, sejak storyboard, di semua scene dan video berikutnya.** Contoh jadinya `kunci/scene-1/` di folder film. Isinya: kamera diam atau zoom lurus, tokoh satu pose per bidikan, pose berganti lewat `larut` penuh, lengan terangkat hanya lewat lapisan utuh dari bahu, kaget lewat badan atas dan kaki saja, burung sesekali, efek komedi di sela kalimat.
+- **CARA GERAK YANG DISETUJUI (pengguna, 26 Desember 2026: "nah good gini, lock, kamu sudah benar"). Pakai cara ini dari awal, sejak storyboard, di semua scene dan video berikutnya.** Contoh jadinya `kunci/scene-1/` di folder film. Isinya: kamera diam di dalam bidikan, tokoh satu pose per bidikan, pose berganti hanya saat seluruh gambarnya berganti (sejak 27 Desember lewat gerak kamera, lihat di atas), lengan terangkat hanya lewat lapisan utuh dari bahu, kaget lewat badan atas dan kaki saja, burung sesekali, efek komedi di sela kalimat.
 - **SEMUA GERAK HARUS SEMULUS ITU, bukan cuma tangan** (pengguna, 26 Desember 2026: "jangan cuma tangan, semua gerak dari berjalan, menoleh, dll harus smooth seperti itu"). Ukurannya lengan Samsul yang terangkat di Scene 1 (1:40): bagian badan utuh, satu poros, 1 sampai 1,3 detik, mulai dan berhenti pelan.
-  - **Menoleh:** kepala rig saja, 0,5 sampai 0,8 detik, bersama kedipan. Menoleh jauh atau balik badan = gambar lain lewat `larut`, bukan gambar yang dibalik di tempat.
+  - **Menoleh:** kepala rig saja, 0,5 sampai 0,8 detik, bersama kedipan. Menoleh jauh atau balik badan = gambar lain lewat ganti gambar, bukan gambar yang dibalik di tempat.
   - **Berjalan:** kaki benar-benar melangkah, telapak yang menapak diam di lantai, badan tidak digeser. Pakai video Flow; kalau tidak bisa, gambar pose langkah. Kalau dua-duanya tidak mulus, potong: berangkat, lalu sudah sampai.
   - **Duduk, berdiri, berbalik:** tidak ada gambar tengah yang ditekuk. Potong lewat orang lain atau benda, lalu tokohnya sudah di posisi baru.
   - **Mengambil, menaruh, memberi:** gambar bendanya dari dekat, lalu bendanya sudah di tangan.
   - Tidak bisa mulus = tidak usah bergerak. Lihat 12 sampai 16 bingkai berurutan dari setiap gerak sebelum storyboard dan sebelum 480p dikirim.
 - **TANGAN TIDAK PERNAH DIBENGKOKKAN. Berlaku untuk semua scene dan semua video.** (Pengguna, 26 Desember 2026: "semua yang bergerak tangan aneh semua gaya ai cacat". Tangan ditolak empat kali di Scene 1 karena cara yang sama terus dipoles.)
   1. Tangan diam di gambar posenya. Yang hidup: muka, kedipan, bibir, anggukan, napas.
-  2. Pose tangan hanya berganti saat **seluruh gambarnya** berganti (`larut`), paling aman lewat orang lain atau benda dari dekat. Jangan saat kamera bergeser atau zoom, dan jangan di tengah bidikan.
+  2. Pose tangan hanya berganti saat **seluruh gambarnya** berganti, paling aman lewat orang lain atau benda dari dekat, tepat saat kamera paling cepat. Jangan di tengah bidikan.
   3. Kalau ceritanya memang butuh tangan terangkat: potong lengannya di jahitan baju, gambar **di belakang** badan dan lutut, lalu putar utuh dari bahu, 1,3 detik, mulai dan berhenti pelan. Contohnya `aset/lengan-naik.mjs` (Samsul mengangkat HP). Garis bahunya satu lengkung yang mengikuti putaran, dan mulainya tersembunyi di balik lutut.
   4. Percakapan panjang di satu tempat: satu kamera diam, tokohnya satu pose. Jangan ganti pose tiap kalimat, tokohnya jadi terlihat bergeser dan berbalik badan.
   5. Wajib: `node Film/mesin/periksa-tangan.mjs EP/menit-N.mjs` harus **BAIK**. Perintah `contoh` menolak jalan kalau hasilnya SALAH.
@@ -128,6 +143,27 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Setiap lelucon diberi efek komedi di sela kalimatnya**, sekitar satu tiap 8 sampai 10 detik, 22 sampai 26 dB menurut telinga, berhenti sebelum kalimat berikutnya. Cari dulu di `Film/bahan/suara/DAFTAR-SUARA.md` (semua musik dan efek milik pengguna sudah ada di situ, termasuk isi folder Youtube dan Elevenlabs di Documents). Kalau tidak ada, buat di ElevenLabs, sekitar 2 sampai 3 kredit per efek pendek. Contohnya fungsi `lucu` di `suara-menit-1.py`. Jangan memakai `7-berhak-cipta`.
 - Bunyi gerak ditaruh di detik gerakan itu selesai. Gerakan dihapus, bunyinya ikut dihapus.
 - Lihat dulu dengan mode `lembar` di sekitar tiap potongan (beberapa bingkai rapat) sebelum render penuh.
+
+## Editing sinematik (keputusan pengguna, 27 Desember 2026)
+
+Pengguna: scene jangan terlalu singkat, transisinya lebih sinematik seperti film, editingnya lebih bagus, dan yang sebelumnya sudah bagus tetap dipertahankan. Aturan kamera di atas tetap berlaku. Yang ditambah:
+
+1. **Beri napas.** Sesudah lelucon, kejutan, atau kabar buruk, tahan gambarnya. Panjang gambar berbeda-beda: makin pendek menuju puncak, gambar terakhir paling lama.
+2. **Tunjukkan yang mendengar, bukan hanya yang bicara.** Kalimat panjang boleh berjalan di atas wajah pendengarnya.
+3. **Suara mendahului gambar** 0,3 sampai 0,7 detik saat pindah tempat, atau suara lama masih lanjut di gambar baru. Suara akhir scene lama boleh memudar di awal scene baru.
+4. **Sambung lewat benda yang mirip.** Contoh: HP di tangan satu tokoh menjadi HP tokoh lain, di letak dan ukuran yang sama.
+5. **Setiap gambar punya tugas.** Kalau tidak menambah cerita, rasa, atau lelucon, buang.
+6. **Benda yang berulang membawa arti.** Benda yang akan dibayar di scene lain harus terlihat jelas sekali.
+7. **Hening adalah pilihan suara.** Hentikan suasana, lalu masukkan satu bunyi kecil.
+8. **Pindah tempat tanpa menggeser badan.** Tokoh berpindah saat gambarnya sedang di orang lain, dan langkahnya terdengar.
+9. Saat dua gambar disambung kamera, hitung `temu` supaya lajunya menyambung: panjang jalan pertama dibagi jumlah kedua jalan. `periksa-kamera.mjs` harus BAIK.
+
+Sumber bacaan (hanya dibaca, tidak dipasang): https://github.com/leonxlnx/cinetic , https://github.com/kiwibapl/generative-media-skills , https://github.com/agamm/video-agent , https://github.com/dmtrKovalenko/fframes .
+
+## Kecepatan render
+
+- `fframes` tidak dipasang: ia butuh kartu grafis dengan Vulkan, komputer ini tidak punya (27 Desember 2026, pengguna setuju dilewati).
+- `Film/mesin/cepat.mjs` menyimpan latar besar selama kamera diam. Nyalakan dengan `cepat:true` di `jalankan(...)`. Diukur di film 04: 15 sampai 25 persen lebih cepat dan gambarnya sama persis. Buktikan lagi di film lain dengan `node Film/mesin/uji-cepat.mjs <menit-N.mjs> <detik ...>`. Scene yang sudah dikunci tidak memakainya.
 
 ## Pelajaran film 04, scene 2 (26 Desember 2026)
 
