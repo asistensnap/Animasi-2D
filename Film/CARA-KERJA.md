@@ -321,7 +321,7 @@ Suasana dibuat mengikuti tempo dan isi adegan, bukan satu suara latar yang sama 
 | Gerakan yang terlihat | diberi suara kecil: gesekan baju, kursi berderit, pena menulis |
 
 - Naskah menang. Kalau naskah menulis adegannya hening, jangan ditambah suara.
-- Cari dulu di `bahan/suara`. Kalau tidak ada yang pas, buat di ElevenLabs dan simpan di `bahan/suara/9-buatan-elevenlabs`.
+- Cari dulu di `bahan/suara/DAFTAR-SUARA.md` (daftar semua suara dan kegunaannya; pemilik film memakai `CARI-SUARA.html`, bisa dicari dan diputar). Isinya sudah mencakup folder Youtube Music, Youtube Backsound, Elevenlabs Backsound, dan Elevenlabs Music di Documents, jadi tidak perlu disalin lagi. Sesudah menambah berkas, jalankan `mesin/bahan-suara/daftar_suara.py`. Kalau tidak ada yang pas, buat di ElevenLabs dan simpan di `bahan/suara/9-buatan-elevenlabs`.
 - Adegan tanpa musik tidak boleh terasa kosong. Pengguna menegur scene 5 karena suasananya 27 dB di bawah dialog dan isinya nada rendah yang tidak keluar dari pengeras suara HP. Ukur menurut telinga (`telinga` di `campur_casting.py`), bukan rms biasa: saat hening sekitar 16 dB di bawah dialog, saat ada yang bicara sekitar 18 dB. Isinya harus punya nada tinggi (jangkrik, angin, daun).
 - Dialog selalu paling keras: setiap kalimat minimal 12 dB di atas jumlah semua suara lain. Cek per kalimat dengan `imbang_suara.py`. Bunyi sapu dan musik diturunkan saat ada yang bicara, bukan dialognya yang dinaikkan.
 - Setiap gerak yang terlihat punya bunyi: menengok, berdiri, melangkah, mengambil dan menaruh benda, menarik tangan. Bunyinya jatuh tepat di bingkai kejadiannya.
@@ -424,3 +424,15 @@ Untuk Short 01, pemilik meminta hanya teks dialog di dalam adegan. Saat percakap
 Bandingkan gambar berdua dengan gambar-asli/pose.jpg tiap pemain. Samakan tinggi kepala di kedua gambar, lalu periksa bahu, perut, tengkuk dan jarak dagu ke kerah. Pose duduk dan pose setengah badan bisa memakai skala gambar sumber berbeda. Pada Short 02 kepala Oneng semula terlalu besar saat duduk. Badan Usman perlu digambar ulang mengikuti perut dan lengan pada gambar asli. Jangan menampilkan kartu pengenalan nama dan pekerjaan di episode ini.
 
 Untuk jeda setelah dialog, hitung dari jumlah sampel WAV terakhir. Pembulatan detik di berkas dialog.json bisa menggeser awal efek beberapa sampel. Contoh pengukuran ada di suara/cek-1.py di episode Short 02. Dengarkan campuran lengkap sesudah semua koreksi.
+
+Pada Short 01, gunakan celah gigi sempit untuk desis “Ssst!” Samsul. Pada gambar samping, cek siluet bibir saat diam sebelum menempatkan mulut yang bergerak. Bila siluet dasarnya sudah maju, bentuknya tetap tampak manyun saat berbicara. Periksa juga sambungan garis dari hidung ke dagu pada beberapa bingkai. Contoh di [bibir-samsul-r06.mjs](episode/<nama-episode>/bibir-samsul-r06.mjs).
+
+Untuk suara Short 01, batasi efek yang berbunyi bersamaan di awal. Pemilik menginginkan sapu singkat dan pelan. Beri jeda sebelum musik humor dan hentikan musik saat bisikan. Bandingkan keras latar tanpa dialog dengan campuran sebelumnya agar perbedaan tidak tertutup oleh keras suara pemain.
+
+Untuk musik komedi Short 01, periksa juga versi mono pada rentang 380–7000 Hz. Petikan bas saja mudah hilang di speaker kecil. Pakai melodi yang jelas di nada menengah dan beri ruang di sela dialog. Cari aset di D dahulu. Keempat folder musik dan efek di Documents sudah punya salinan di D saat pemeriksaan R08.
+
+### Short 02 · Storyboard per menit dan model Usman yang disetujui
+
+Waktu dihitung dari awal cerita. Tampilkan batas awal dan akhir menit serta waktu masuk dan keluar tiap bidikan, gerak, kamera, durasi, dialog, suasana dan waktu efek. Gunakan satu gambar bernomor dari mesin storyboard ditambah rincian gerak. Contoh ada di folder storyboard Short 02. Pengguna bisa mendengar setiap bagian di HTML dan mencetak PDF. Semua video tetap menunggu persetujuan.
+
+Gambar acuan terbaru Bang Usman ada di aset/scene-1/Bang-Usman-2D-tubuh-utuh.png milik Short 02. Pertahankan hubungan lebar kepala termasuk telinga, bahu dan pinggang. Sisakan bagian bawah tubuh di gambar berdua. Pada Oneng perpanjang leher badan ke belakang rahang dan jaga bayangan di bawah dagu saat ia menoleh. Periksa juga benda yang semula di atas meja agar tidak tergambar dua kali ketika sudah di tangan.

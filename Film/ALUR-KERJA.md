@@ -35,7 +35,7 @@ Semua perintah dijalankan dari `D:\Animasi 2D`. `EP` berarti `Film/episode/<nama
 | Lembar pose beberapa tokoh | `Film/tokoh-anime/_lembar-bersama` | tambah boleh |
 | Latar | `Film/latar-anime` | tambah boleh |
 | Benda | `Film/bahan/properti` | tambah boleh |
-| Musik dan efek | `Film/bahan/suara` | tambah boleh. Isi `7-berhak-cipta` jangan dipakai |
+| Musik dan efek | `Film/bahan/suara`, daftarnya `DAFTAR-SUARA.md` | tambah boleh, lalu jalankan `mesin/bahan-suara/daftar_suara.py`. Isi `7-berhak-cipta` jangan dipakai |
 | Mesin gambar dan pemeriksa | `Film/mesin` | tanya dulu |
 | Editor | `Film/editor` | tanya dulu |
 | Kode untuk publik | `out/publish-animasi-2d` | hanya kalau pemilik film meminta |

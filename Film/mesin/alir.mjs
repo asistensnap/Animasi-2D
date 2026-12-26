@@ -1,5 +1,6 @@
 // Kamera mengalir: ganti sudut tanpa potongan kasar dan tanpa sapuan. Dibuat 26 Desember 2026 atas permintaan pemilik film ("setiap ganti angle kamera harus smooth").
 //   luncur = ruangan yang sama: kameranya benar-benar bergeser dari bingkai lama ke bingkai baru, tokohnya terus bergerak.
+//            kabur:false = tanpa kabur gerak, untuk zoom lurus yang pelan (tokohnya tetap di tempatnya di layar).
 //   larut  = tempat yang berbeda: kamera lama mendorong maju (atau mundur), gambar baru meneruskan dorongan yang sama sampai berhenti pelan.
 // Tiap bidikan (selain yang pertama) diberi s.alir={jenis,sblm,ssdh,...}. Tanpa alir berarti potongan biasa.
 import {createCanvas,W,H,sat,lerp} from './adegan.mjs'
@@ -32,7 +33,7 @@ export async function mengalir(c,t,BIDIKAN,jaga){
  if(o.jenis==='luncur'){
   const kam=q=>{const a=A.cam(q),b=B.cam(q);return campurKamera(a,b,halus((q-T+o.sblm)/(o.sblm+o.ssdh)),0)},k=jaga(kam(t)),e=halus((u-.2)/.6)
   if(e<1)await A.isi(c,t,k);if(e>0){if(e>=1)await B.isi(c,t,k);else{const g=lain(c,'b');bersihkan(g);await B.isi(g,t,k);tempel(c,g,e)}}
-  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;kaburKamera(c,kam,t,1/90);return
+  c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;if(o.kabur!==false)kaburKamera(c,kam,t,1/90);return
  }
  // dalam = kamera mendekat penuh dulu ke bendanya, baru gambarnya berganti, supaya badan tokoh tidak pernah bertumpuk.
  const tepi=o.dalam?.39:o.tepi??.34,a=halus((u-tepi)/(1-2*tepi)),x=o.dalam?halus(u/.54):pow(sat(u/(1-tepi)),2.2),y=o.dalam?halus((u-.46)/.54):1-pow(1-sat((u-tepi)/(1-tepi)),2.4),ta=o.klem===false?t:min(t,T-1e-3),tb=o.klem===false?t:max(t,T)
