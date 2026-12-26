@@ -103,6 +103,7 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Mengambil atau menaruh benda:** potong dulu ke gambar bendanya dari dekat, lalu kembali saat bendanya sudah di tangan. Tidak ada tangan yang perlu bergerak.
 - **Benda pindah = ditunjuk saja, atau sudah ada di tempat barunya.** Jangan diseret di layar.
 - **Tidak ada ayunan terus-menerus** (`sin` pada HP, jari, badan, kasur, cahaya). HP bergetar ditandai garis getar (`tandaGetar`), HP-nya diam.
+- **CARA GERAK YANG DISETUJUI (pengguna, 26 Desember 2026: "nah good gini, lock, kamu sudah benar"). Pakai cara ini dari awal, sejak storyboard, di semua scene dan video berikutnya.** Contoh jadinya `kunci/scene-1/` di folder film. Isinya: kamera diam atau zoom lurus, tokoh satu pose per bidikan, pose berganti lewat `larut` penuh, lengan terangkat hanya lewat lapisan utuh dari bahu, kaget lewat badan atas dan kaki saja, burung sesekali, efek komedi di sela kalimat.
 - **TANGAN TIDAK PERNAH DIBENGKOKKAN. Berlaku untuk semua scene dan semua video.** (Pengguna, 26 Desember 2026: "semua yang bergerak tangan aneh semua gaya ai cacat". Tangan ditolak empat kali di Scene 1 karena cara yang sama terus dipoles.)
   1. Tangan diam di gambar posenya. Yang hidup: muka, kedipan, bibir, anggukan, napas.
   2. Pose tangan hanya berganti saat **seluruh gambarnya** berganti (`larut`), paling aman lewat orang lain atau benda dari dekat. Jangan saat kamera bergeser atau zoom, dan jangan di tengah bidikan.
