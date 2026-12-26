@@ -442,6 +442,8 @@ export function gambarBoneka(c,o,pose,{arah=1,terang=[1,1,1],barangBelakang,bara
   // Rambut di tepi menyusul gerak kepala.
   const tepi=mulus(.55,1.1,hypot(dx*.95,dy*.85)),bawah=mulus(Kp.mata[1]-40,Kp.ukuran[1],w)
   x+=p.rambut*lebar*.05*tepi*(.25+.95*bawah)*(1-leher*.7)
+  // p.angin = {kuat,t,fase}: rambut atas tertiup (kuat minus = ke kiri). Makin ke ujung makin jauh, dahi dan muka diam. Kosong = tidak ada angin.
+  if(p.angin){const {kuat,t,fase=0}=p.angin,h=mulus(Kp.mata[1]-lebar*.10,Kp.mata[1]*.10,w),u2=u/lebar;x+=kuat*lebar*h*(.050*h+.020*sin(t*8.3+fase-u2*3.2-h*1.6)+.009*sin(t*13.7+fase*2+u2*5.1-h*2.4));y+=abs(kuat)*lebar*h*h*.010*sin(t*8.3+fase+1.1-u2*3.2)}
   const X=(x-Kp.poros[0])*Kp.s*hadap*lerp(1,1,leher),Y=(y-Kp.poros[1])*Kp.s,ca=cos(putarK),sa=sin(putarK),bebas=1-leher*.55
   return [poros[0]+(X*ca-Y*sa)*1,poros[1]+(X*sa*bebas+Y*ca)]
  }

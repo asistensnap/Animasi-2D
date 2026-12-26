@@ -104,6 +104,12 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Benda pindah = ditunjuk saja, atau sudah ada di tempat barunya.** Jangan diseret di layar.
 - **Tidak ada ayunan terus-menerus** (`sin` pada HP, jari, badan, kasur, cahaya). HP bergetar ditandai garis getar (`tandaGetar`), HP-nya diam.
 - **CARA GERAK YANG DISETUJUI (pengguna, 26 Desember 2026: "nah good gini, lock, kamu sudah benar"). Pakai cara ini dari awal, sejak storyboard, di semua scene dan video berikutnya.** Contoh jadinya `kunci/scene-1/` di folder film. Isinya: kamera diam atau zoom lurus, tokoh satu pose per bidikan, pose berganti lewat `larut` penuh, lengan terangkat hanya lewat lapisan utuh dari bahu, kaget lewat badan atas dan kaki saja, burung sesekali, efek komedi di sela kalimat.
+- **SEMUA GERAK HARUS SEMULUS ITU, bukan cuma tangan** (pengguna, 26 Desember 2026: "jangan cuma tangan, semua gerak dari berjalan, menoleh, dll harus smooth seperti itu"). Ukurannya lengan Samsul yang terangkat di Scene 1 (1:40): bagian badan utuh, satu poros, 1 sampai 1,3 detik, mulai dan berhenti pelan.
+  - **Menoleh:** kepala rig saja, 0,5 sampai 0,8 detik, bersama kedipan. Menoleh jauh atau balik badan = gambar lain lewat `larut`, bukan gambar yang dibalik di tempat.
+  - **Berjalan:** kaki benar-benar melangkah, telapak yang menapak diam di lantai, badan tidak digeser. Pakai video Flow; kalau tidak bisa, gambar pose langkah. Kalau dua-duanya tidak mulus, potong: berangkat, lalu sudah sampai.
+  - **Duduk, berdiri, berbalik:** tidak ada gambar tengah yang ditekuk. Potong lewat orang lain atau benda, lalu tokohnya sudah di posisi baru.
+  - **Mengambil, menaruh, memberi:** gambar bendanya dari dekat, lalu bendanya sudah di tangan.
+  - Tidak bisa mulus = tidak usah bergerak. Lihat 12 sampai 16 bingkai berurutan dari setiap gerak sebelum storyboard dan sebelum 480p dikirim.
 - **TANGAN TIDAK PERNAH DIBENGKOKKAN. Berlaku untuk semua scene dan semua video.** (Pengguna, 26 Desember 2026: "semua yang bergerak tangan aneh semua gaya ai cacat". Tangan ditolak empat kali di Scene 1 karena cara yang sama terus dipoles.)
   1. Tangan diam di gambar posenya. Yang hidup: muka, kedipan, bibir, anggukan, napas.
   2. Pose tangan hanya berganti saat **seluruh gambarnya** berganti (`larut`), paling aman lewat orang lain atau benda dari dekat. Jangan saat kamera bergeser atau zoom, dan jangan di tengah bidikan.
@@ -116,6 +122,18 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
 - **Setiap lelucon diberi efek komedi di sela kalimatnya**, sekitar satu tiap 8 sampai 10 detik, 22 sampai 26 dB menurut telinga, berhenti sebelum kalimat berikutnya. Cari dulu di `Film/bahan/suara/DAFTAR-SUARA.md` (semua musik dan efek milik pengguna sudah ada di situ, termasuk isi folder Youtube dan Elevenlabs di Documents). Kalau tidak ada, buat di ElevenLabs, sekitar 2 sampai 3 kredit per efek pendek. Contohnya fungsi `lucu` di `suara-menit-1.py`. Jangan memakai `7-berhak-cipta`.
 - Bunyi gerak ditaruh di detik gerakan itu selesai. Gerakan dihapus, bunyinya ikut dihapus.
 - Lihat dulu dengan mode `lembar` di sekitar tiap potongan (beberapa bingkai rapat) sebelum render penuh.
+
+## Pelajaran film 04, scene 2 (26 Desember 2026)
+
+- **Leher pose berdiri baru dari Flow** kotor kalau dipotong otomatis. Tulis kunci `garis` di `aset/lembar.json` (dua ujung kerah, batas buang, titik pusat), dibaca `leher_garis()` di `aset/potong_pose.py`. Titiknya diambil dari gambar berkisi, lalu dilihat dari dekat.
+- **Menempel ke tembok** = gambar badan yang memang bersandar, diminta ke Flow. Jangan memiringkan badan dengan `condong`, tangannya masuk ke tembok.
+- **Wajah kaget** (dagu turun lebih dari 20 titik) hanya berganti tepat di potongan, tidak di tengah bidikan.
+- **Saat takut, mulutnya tidak boleh tersenyum.** Bentuk mulut bicara biasa itu tersenyum, jadi ditukar lewat `TAKUT` di `menit-2.mjs` (b1 ke e8, b3 ke b4, b5 ke b2).
+- **Rambut tertiup kipas**: `p.angin={kuat,t,fase}` di `Film/mesin/rig/boneka-hidup.mjs`. Hanya ujung rambut yang bergerak, muka diam. Garis angin tipis digambar di belakang badan, bukan di depannya.
+- **Bidikan dekat** tidak boleh memotong wajah tokoh lain. Geser kameranya sampai hanya bahu yang terlihat.
+- Gambar storyboard yang kebetulan pas berkedip diambil di detik lain: `storyboard.mjs EP/menit-N.mjs 9=24.5`.
+- Bidikan benda atau aksi lucu paling sedikit 1,6 detik, supaya sempat terbaca.
+- Unduhan Flow di Chrome: arahkan kursor ke gambarnya, ikon unduh ada di kiri atas gambar (64 titik dari kiri, 18 dari atas). Yang di sebelahnya adalah menu lain.
 
 ## Aturan revisi (ditegur keras 26 Desember 2026)
 

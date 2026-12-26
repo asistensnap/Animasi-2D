@@ -33,4 +33,4 @@ Jawab pemilik film dengan bahasa Indonesia yang sederhana, satu langkah kecil se
 - Film jadi, gambar dan rekaman tidak dihapus. Yang dibuang hanya video revisi.
 - Jangan mengunggah gambar tokoh, rekaman, video, naskah, daftar suara, judul film yang belum terbit, kata sandi atau kunci API ke repo ini.
 
-**Tangan tokoh, semua film:** tidak pernah dibengkokkan. Pose tangan hanya berganti saat seluruh gambarnya berganti; lengan yang harus terangkat berputar utuh di bahu. `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` wajib BAIK sebelum contoh 480p. Rinciannya di `.agents/skills/video-long-2d/SKILL.md`. Cara gerak ini sudah disetujui pemilik film, pakai sejak storyboard.
+**Tangan tokoh, semua film:** tidak pernah dibengkokkan. Pose tangan hanya berganti saat seluruh gambarnya berganti; lengan yang harus terangkat berputar utuh di bahu. `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` wajib BAIK sebelum contoh 480p. Rinciannya di `.agents/skills/video-long-2d/SKILL.md`. Cara gerak ini sudah disetujui pemilik film, pakai sejak storyboard. Berlaku untuk **semua gerak**, bukan cuma tangan: berjalan, menoleh, duduk, berdiri, mengambil benda.
