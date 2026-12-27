@@ -440,8 +440,18 @@ Gambar acuan terbaru Bang Usman ada di aset/scene-1/Bang-Usman-2D-tubuh-utuh.png
 
 Untuk komedi Short 01, beri jeda antarpotongan musik mengikuti dialog. Pertahankan suasana gang pelan di sela musik. Dengarkan sambungan suasana tanpa dialog agar bunyi khas seperti kokok ayam tidak berulang tiap beberapa detik. Contoh ada di suara/Simak-Scene-2.html dalam folder Short 01.
 
+Arahan pemilik Short 01 untuk dialog berlaku terpisah dari musik. Rekam dialog dengan suara ElevenLabs yang sudah dikunci sesuai izin kredit. Untuk musik, efek dan suasana, cek koleksi di D dulu, lalu folder Documents yang ditunjuk pemilik. Pakai ElevenLabs bila bahan yang tersedia kurang sesuai. Untuk laporan biaya satu scene, jumlahkan price.credits tiap hasil pada creative_get_flow_run_status. Penghitung pemakaian akun mencakup kegiatan lain.
+
 Pada gambar lebar yang kembali ke bangku yang sama, gunakan satu gambar acuan utuh untuk kedua pose. Bandingkan posisi kaki, bibir bangku, pagar dan dompet. Periksa arah jari yang menyentuh benda dalam tampilan Detail. Contoh ada di contoh/scene-2/BUKA-STORYBOARD.html dalam folder Short 01.
 
 Jika periksa_video.py menandai perubahan kecil pada latar yang diam, lihat gambar sebelum dan sesudahnya serta jenis bingkai lewat ffprobe. Pada Short 01 scene 2, bingkai I di tengah gambar gerobak sempat mengubah detail latar. Mengatur bingkai kunci pada awal setiap bidikan menjaga detail tetap stabil. Contoh ada di contoh-tegak-2.mjs.
 
 Untuk Short 02, tampilkan satu bidikan besar per halaman dengan nomor, waktu, durasi, gerak, dialog dan bunyi. Contoh ada di storyboard/besar.mjs. Untuk gumaman dua bunyi, periksa keduanya pada grafik rekaman. Tampilkan detail mulut sebelum dan sesudah jeda seperti di storyboard/revisi-11. Cocokkan data gerak dengan suara sebelum render, lalu periksa lagi video hasilnya.
+
+Untuk kipas Oneng di Short 02 Scene 2, ayunkan lengan dari bahu bersama gelang dan kipas agar genggaman tetap rapat. Lihat gerak-02.mjs. Cek tangan dan kamera sebelum render. Setelah render, bandingkan bingkai MP4 saat kipas naik, turun dan berganti arah. Periksa juga kedua sisi setiap perpindahan untuk melihat apakah tangan berbayang.
+
+Patokan penyuntingan Short 02 adalah video Scene 1 yang sudah dikunci. Saat dialog, pertahankan ukuran tokoh terhadap latar. Jangan memperbesar tokoh sendiri atau menambahkan efek buram saat berganti pembicara. Saat Oneng melangkah ke depan, periksa titik tumpuan kedua sandal terhadap nat ubin. Contoh ada di storyboard-2-r1/Langkah-04.jpg.
+
+Pada contoh vertikal Short 01, sambung gambar tepat setelah teks hilang. Pakai WAV campuran asli dan jembatani jeda dengan suasana gang yang sama agar waktu bibir tetap tepat. Untuk memeriksa hasil, bandingkan tiap rekaman dengan suara MP4 pada waktu dialog ditambah durasi scene sebelumnya. Lihat gabung-contoh-1-2.py di episode 03.
+
+Revisi Short 01 R04 mengikuti Scene 1 R08 milik Short 01. Saat tokoh berganti, pilih potongan di jeda kalimat atau ikuti arah mata. Suara boleh berlanjut saat gambar beralih ke tangan atau reaksi pendengar. Periksa gambar sebelum, saat dan setelah perpindahan, terutama posisi dompet. Contoh R03 yang melarutkan setiap pergantian membuat dua wajah terlihat bersamaan dan ditolak. Periksa contoh Scene 2 sendiri sebelum menggabungkan. Untuk memastikan tempo, bandingkan lama bidikan dan periksa dua sisi setiap potongan dari MP4. Peringatan periksa_video.py saat kedipan atau teks memudar perlu dilihat per bingkai sebelum menyimpulkan kamera meloncat.
