@@ -48,6 +48,8 @@ Jangan melompat tahap. Tahap 6 (storyboard) dan 7 (contoh 480p) berhenti dulu da
 
 ### 1. Naskah
 
+**Hitung temponya dulu, untuk seluruh naskah** (pemilik film, 29 Desember 2026: film 04 "temponya sedikit lambat"). Sasaran 85 sampai 95 kata per menit, masalah muncul di 15 detik pertama, dan tiap 10 sampai 15 detik ada lelucon atau kejadian baru. Tandai bagian yang sepi atau diulang, lalu kirim usul pemadatan satu kali. Dialog hanya diubah kalau pemilik film setuju. Sesudah adegannya disusun, ukur dengan `node Film/mesin/ukur-tempo.mjs EP`. Rinciannya di skill `video-long-2d`, bagian "Tempo".
+
 Baca bagian scene itu di `EP/NASKAH.md`. Tulis daftar kebutuhan: kalimat tiap tokoh, pose, benda, wajah, latar, bunyi. Tandai mana yang sudah ada.
 
 **Selesai kalau** setiap kalimat dan gerakan di naskah punya pasangan di daftar.

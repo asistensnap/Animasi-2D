@@ -129,6 +129,8 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 ## Film berikutnya
 
 - Film pertama selesai di scene 5 (keputusan pemilik film, 24 Desember 2026: "tidak usah ada scene 6"). Jangan membuat scene 6.
+- **Film 04 adalah pedoman film berikutnya, tetapi temponya dipadatkan** (pemilik film, 29 Desember 2026: "temponya sedikit lambat", naskahnya diperbarui "biar tidak bosan"). Naskah baru dihitung dulu temponya dan diberi usul padat satu kali sebelum suara direkam. Sasaran dan caranya di `video-long-2d`, bagian "Tempo". Alatnya `node Film/mesin/ukur-tempo.mjs <folder film>`.
+- **Gambar selalu penuh satu layar, tanpa pita hitam**, sejak detik 0 (29 Desember 2026).
 - Film sesudahnya dibuat berbeda: seperti film Dhot Design, dialognya jauh lebih banyak dan ceritanya mengalir, dengan penyuntingan tetap bagus dan halus. Baca `Film/GAYA-FILM.md`.
 - **Pembuka dan penutup selalu yang sama** (`Film/pembuka-penutup/OPENING` dan `CLOSING`): pembuka 5 detik = atap rumah, bapak bersarung melambai, kucing kecil bilang "Subscribe!" pelan, musik "TOON Opening" paling keras, **tanpa tulisan apa pun** dan tanpa ketawa. Penutup 12 detik = adegan gang dengan pagar terbuka lalu logo tanpa kata-kata, dengan musik versi pertama (ketawa kecilnya boleh). Tidak ada layar hitam. Jangan dibuat ulang untuk film baru. Rinciannya di `Film/CARA-KERJA.md` bagian "Pembuka dan penutup tetap".
 

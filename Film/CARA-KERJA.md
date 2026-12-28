@@ -1,5 +1,13 @@
 # Cara kerja film anime bergambar
 
+**Short 01, Scene 3 R02.** Ukur juga pasangan bingkai tepat sebelum dan sesudah perpindahan dari pose gambar ke rangka gerak. Saat memeriksa jeda satu detik dari MP4, bandingkan posisi garis dan luas piksel yang berubah banyak. Kompresi bisa mengubah nilai terang beberapa tingkat meski gambar sumber diam.
+
+**Short 01, berdiri di Scene 3.** Jika tubuh terlihat patah, hitung lama pose tertahan dan perpindahan siku, kepala serta tumit tiap bingkai saat beban berpindah. Tandai sendiri kaki yang menumpu dan waktu telapak satunya mendarat. Gerak berdiri sebaiknya diperiksa sepanjang satu bidikan, tanpa menganggap tiap gambar antara sebagai sudut kamera baru.
+
+**Short 01, contoh Scene 3.** Pisahkan nomor bidikan dan nomor pose. Saat Joni bangkit, tahan kamera pada bangku yang sama dan ukur posisi sandal dari lantai. Periksa tepi mulut saat tertutup juga. Untuk cel utuh gunakan gambar dekat hasil cek-3.mjs. Jika periksa_video.py menandai perubahan, ukur luas piksel yang berubah di pasangan bingkai MP4 dan tinjau gerakannya.
+
+**Short 01, Scene 3.** Untuk menjaga rupa tokoh, sertakan gambar akhir scene yang disetujui sebagai acuan ImageGen bersama pose yang mau dibetulkan. Bandingkan belahan rambut, kacamata, corak batik, manset, warna sandal, tinggi bangku dan ukuran dompet. Saat tokoh berdiri, periksa juga pose saat telapak kaki menumpu dan tangan menekan lutut. Pemeriksaan lintasan di papan perlu diulang pada gerak sebenarnya.
+
 **Arahan pemilik untuk Codex Short 02, 26 Desember 2026.** Untuk gambar baru atau revisi pakai ImageGen langsung dengan gambar acuan proyek. Tidak perlu Google Flow, Gemini atau Chrome untuk episode ini. Simpan versi baru di folder aset episode. Suara tetap dari ElevenLabs. Persetujuan storyboard tetap wajib sebelum membuat video.
 
 Panduan ini merangkum cara membuat adegan dengan tokoh bergambar (`mesin/rig/boneka.mjs`) dan semua hal yang pernah harus direvisi. Baca sebelum mengerjakan menit baru.
@@ -289,6 +297,8 @@ Setiap kepala dipotong tepat di garis rahang, dan leher hanya digambar bersama b
 
 ### Mengatur tempo
 
+`node Film/mesin/ukur-tempo.mjs Film/episode/<folder film>` menampilkan kata per menit, jeda sepi, dan lama gambar tiap scene. Film 04 (67 kata per menit) terasa sedikit lambat, film 02 (86) tidak. Film berikutnya dipadatkan lewat naskah dan jeda, bukan dengan memindah kamera lebih sering. Sasarannya di skill `video-long-2d`, bagian "Tempo".
+
 Semua waktu di berkas adegan ditulis dalam waktu naskah. Tabel `JEDA` berisi `[waktu, tambahan detik]`, dan `G(t)` mengubah waktu naskah menjadi waktu film. Untuk memperlambat satu bagian, cukup tambah angkanya di tabel itu. Gambar, subtitle dan suara ikut bergeser, karena `suara-menit-1.py` membaca tabel yang sama.
 
 Setelah tabel diubah, jalankan `suara-menit-1.py` lagi sebelum render.
@@ -455,3 +465,9 @@ Patokan penyuntingan Short 02 adalah video Scene 1 yang sudah dikunci. Saat dial
 Pada contoh vertikal Short 01, sambung gambar tepat setelah teks hilang. Pakai WAV campuran asli dan jembatani jeda dengan suasana gang yang sama agar waktu bibir tetap tepat. Untuk memeriksa hasil, bandingkan tiap rekaman dengan suara MP4 pada waktu dialog ditambah durasi scene sebelumnya. Lihat gabung-contoh-1-2.py di episode 03.
 
 Revisi Short 01 R04 mengikuti Scene 1 R08 milik Short 01. Saat tokoh berganti, pilih potongan di jeda kalimat atau ikuti arah mata. Suara boleh berlanjut saat gambar beralih ke tangan atau reaksi pendengar. Periksa gambar sebelum, saat dan setelah perpindahan, terutama posisi dompet. Contoh R03 yang melarutkan setiap pergantian membuat dua wajah terlihat bersamaan dan ditolak. Periksa contoh Scene 2 sendiri sebelum menggabungkan. Untuk memastikan tempo, bandingkan lama bidikan dan periksa dua sisi setiap potongan dari MP4. Peringatan periksa_video.py saat kedipan atau teks memudar perlu dilihat per bingkai sebelum menyimpulkan kamera meloncat.
+
+Jika tangan terlihat buram, lihat juga gambar sumber. Pada Short 01 nomor 12 garis jari bertumpuk di sumber. Cocokkan ukuran dengan tangan di lutut, periksa kontak telunjuk dan pergelangan pada tampilan 480p serta detail besar. Pertahankan wajah dan kamera pada revisi tangan.
+
+Untuk dialog pendek seperti “Lu.” di Short 01 Scene 3, cek waktu vokal dan bunyi akhir dengan grafik bibir.py --gambar. Jaga jeda napas di kalimat sebelumnya. Uji gerak mulut terhadap WAV setelah koreksi dan periksa lagi setelah video dibuat.
+
+Pada Short 01 Scene 5, ukur goyangan dengan potongan latar yang bebas dari takarir dan gerakan tokoh selama seluruh bidikan. Di bidikan sandal, tulisan yang melintas di atas bangku ikut terbaca sebagai gerak. Periksa juga tiga bingkai berurutan di setiap waktu yang ditandai periksa_video.py, terutama saat tulisan muncul dan lipatan bon terbuka.

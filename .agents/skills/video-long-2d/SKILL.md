@@ -65,7 +65,7 @@ Contoh yang bisa disalin: `Film/episode/<nama-episode>/sinema.mjs`.
 
 - Bidikannya dimasukkan **ke dalam scene 1**, bukan scene terpisah. `gabung.mjs` hanya menerima nomor mulai dari 1, dan suaranya jadi menyambung tanpa potongan. `A0` = detik adegan pertama mulai. Semua waktu scene 1 digeser dengan `A0`.
 - Urutan yang dipakai: langit kota, gerbang gang, dalam gang, rumah tokoh, kamar gelap, lalu satu kejadian yang memancing cerita.
-- Bilah hitam 138 titik di atas dan bawah, membuka saat adegan pertama mulai.
+- Gambarnya penuh satu layar sejak detik 0. **Tidak memakai pita hitam atas dan bawah** (ditolak pemilik film, 29 Desember 2026).
 - Kamera menembus gambar diam dengan fungsi `tembus`: titik yang dekat membesar lebih cepat daripada yang jauh. Tidak perlu video Flow.
 - Potongan jatuh di ketukan musik. Ukur dulu ketukannya, jangan ditebak.
 - Musik mereda sebelum bunyi penting, supaya bunyi itu terdengar jelas.
@@ -82,7 +82,7 @@ Contoh yang bisa disalin: `Film/episode/<nama-episode>/sinema.mjs`.
 | Duduk di kasur, kakinya jatuh di sisi depan kasur | Letak badan memakai garis lantai, bukan permukaan kasur | Naikkan badan sampai telapak berada di permukaan atas kasur |
 | Badan bertumpuk dengan ujung kasur | Latarnya terlalu sempit untuk posisi itu | Buat salinan latar dengan kasur lebih pendek, lalu mundurkan tokoh ke tembok |
 | Pagar melengkung saat kamera masuk gang | Kedalaman jalan dan tembok tidak bertemu di garis kaki pagar | Samakan nilai kedalaman jalan dan tembok tepat di garis itu |
-| Papan nama gang terpotong bilah hitam | Kamera maju lurus ke tengah gambar | Kamera ikut mendongak sedikit selama maju |
+| Papan nama gang terpotong tepi gambar | Kamera maju lurus ke tengah gambar | Kamera ikut mendongak sedikit selama maju |
 | Seprai bergaris di satu gambar, kotak-kotak di gambar lain | Gambar benda dibuat terpisah tanpa dibandingkan | Bandingkan setiap benda dengan bidikan lain. Lihat kedua hasil Flow sebelum membuat yang baru |
 | Unduhan Flow di browser Claude tidak tersimpan | Muncul jendela "Simpan" di komputer yang tidak bisa diklik AI. Dicoba lagi 26 Desember 2026, tetap sama | Buat gambarnya di browser Claude, lapor ke pengguna, lalu unduh lewat extension Chrome dan pindahkan ke D |
 | Nano Banana 3 di Flow berhenti: batas pemakaian habis | Jatah hariannya habis | Pakai Nano Banana 2.1 (0 kredit). Ukuran aslinya hanya 1376x768, jadi unduh "2K Upscaled" yang gratis (2752x1536). Pilihan 4K minta bayar, jangan |
@@ -233,6 +233,42 @@ Contoh jadinya `kunci/scene-7/` di folder film 04 (`suara-menit-7.py`). Pemilik 
 - Sebelum render, cek baris Render di papan kerja **dan** apakah `ffmpeg` sedang jalan. Kalau dipakai, tulis di antrean dan tunggu.
 - Revisi yang hanya mengubah suara tidak perlu merender ulang: pasang campuran suara baru ke video yang sama (`-c:v copy`).
 
+## Pelajaran film 04, scene 8 dan 9 (diterima 29 Desember 2026)
+
+- **Gambar selalu penuh satu layar, tanpa pita hitam atas dan bawah, di mana pun, termasuk pembuka.** Pita bioskop di pembuka ditolak ("saya mau full tidak ada layar hitam"). Sebelum video dikirim, lihat bingkai detik 0 dan ukur tepi atas, bawah, kiri, kanan di seluruh film. Kalau pemilik film bilang ada garis hitam, cari di videonya, jangan menjawab dari ingatan.
+- **Yang mendengar harus hidup.** Semua orang di gambar bereaksi: melirik yang bicara, berkedip, mengangguk kecil, alis atau mulut berubah, waktunya berbeda-beda. Hanya muka dan kepala, badan tetap. Contohnya `reaksi-9.mjs` di folder film. "Hanya diam saja" ditolak, tetapi badan yang bergoyang juga ditolak.
+- **Satu bahu satu lengan.** Kalau lengan digambar sebagai lapisan, lengan lama di gambar badannya dihapus dulu. Lihat setiap tokoh diperbesar: hitung bahu, lengan, dan tangannya.
+- **Orang duduk:** badan utuh sampai kaki, tidak gepeng, tidak kurus, pantat menempel di tempat duduknya, ada bayangan, dan tidak mepet ember, tembok, atau orang lain.
+- **Muka tertawa juga diperiksa pipinya.** Rona merah dan arsiran sering ikut di gambar muka baru.
+- **Lapisan orang harus benar juga di video kecil.** Urutan depan dan belakang dilihat dari contoh 480p, bukan hanya dari gambar besar.
+- **Latar yang sudah dikenal penonton disamakan dengan aslinya.** Jangan menambah lampu, jam, atau benda lain di gapura gang. Atap diperiksa diperbesar, gentengnya harus rapi berbaris.
+- **Adegan yang tidak bisa dibuat wajar dihapus,** tidak dipaksakan (pemilik film: "kalo gabisa, gausah ada adegan itu").
+- **Tidak ada tulisan judul di penutup scene terakhir.** Film langsung masuk closing yang tetap.
+- **Sebelum 1080p, bandingkan 5 gambar per scene dengan 480p yang dikunci.** Kode bersama sempat bertambah sesudah scene lama dikunci. Yang boleh berbeda hanya ketajamannya.
+
+## Tempo: film berikutnya lebih padat (pemilik film, 29 Desember 2026)
+
+Film 04 diterima sampai 1080p, dan cara kerjanya jadi pedoman film berikutnya. Satu keluhannya: "temponya sedikit lambat", jadi **naskah film berikutnya harus lebih padat supaya tidak bosan**.
+
+Ukurannya (`node Film/mesin/ukur-tempo.mjs <folder film> <folder film pembanding>`):
+
+| | Film 02 | Film 04 (terasa lambat) | Sasaran film berikutnya |
+| --- | --- | --- | --- |
+| Kata per menit | 86 | 67 (paling lambat 42 dan 52) | 85 sampai 95, tidak ada scene di bawah 75 |
+| Detik tanpa kalimat di awal dan akhir scene | 8 per scene | 16 per scene | paling banyak 5 per scene |
+| Jeda di atas 3 detik tanpa orang bicara | 2,2 per menit | 2,3 per menit, ada yang 9 sampai 13 detik | 1 per menit, paling lama 5 detik |
+| Lama satu gambar | 2,3 detik | 4,4 detik | 3 sampai 4 detik |
+
+Angka sasaran ini hitungan dari dua film itu, belum pernah diuji. Kata pemilik film selalu menang.
+
+1. **Perbaiki di naskah, bukan di kamera.** Kamera tetap diam dulu lalu pindah pelan. Ganti gambar tiap kalimat sudah pernah ditolak karena bikin pusing. Yang dipadatkan: kalimat, kejadian, dan jeda.
+2. **Begitu naskah datang, hitung dulu temponya sebelum merekam suara:** jumlah kata dan kejadian tiap scene. Tandai bagian yang sepi, kabar yang diulang, dan kalimat yang tidak menambah cerita atau lelucon. Kirim usul singkat ke pemilik film (bagian mana dipadatkan, di mana ditambah kejutan) **satu kali**. Cerita dan dialog hanya diubah kalau ia setuju.
+3. **Masalah cerita muncul di 15 detik pertama.** Pembuka sinematik sekitar 20 detik adalah keputusan film 04; untuk film berikutnya usulkan 10 sampai 12 detik saat storyboard.
+4. **Tiap 10 sampai 15 detik ada yang baru:** lelucon, kabar, orang datang, atau rencana gagal. Scene ditutup dengan pertanyaan atau masalah baru, langsung masuk scene berikutnya.
+5. **Sela antar kalimat 0,2 sampai 0,4 detik.** Sesudah lelucon 0,6 sampai 1 detik. Jeda panjang hanya untuk satu momen penting per scene, dan di dalamnya tetap ada yang terjadi (muka berubah, bunyi kecil).
+6. **Dua orang boleh saling menyambung** sebelum kalimat lawannya benar-benar habis, asal kata pentingnya tetap jelas.
+7. **Ukur lagi sebelum storyboard dikirim** dengan `ukur-tempo.mjs`, dan sebutkan angkanya ke pemilik film. Scene di bawah sasaran dipadatkan dulu.
+
 ## Aturan revisi (ditegur keras 26 Desember 2026)
 
 - **Betulkan hanya yang disebut pengguna.** Bingkai, wajah, latar, dan adegan lain tetap persis seperti storyboard sebelumnya. Kalau menemukan kekurangan lain, tulis satu baris saat mengirim, jangan langsung diubah.
@@ -260,4 +296,4 @@ Katakan apa adanya mana yang sudah dilihat atau didengar, dan mana yang hanya di
 
 ## Catatan per film
 
-- **04 (berjalan):** scene 1 sampai 7 dikunci. Scene 1 = 51 gambar, 2 menit 17 detik termasuk pembuka sinematik. Bunyi "ting" resminya `hp-ting-1.mp3`, harus sama di scene 3 dan 9.
+- **04:** scene 1 sampai 9 dikunci dan disetujui untuk 1080p (29 Desember 2026). **Film ini pedoman film berikutnya:** cara gerak, kamera, suara, dan urutan kerjanya sama, hanya temponya dipadatkan (lihat "Tempo"). Scene 1 = 51 gambar, 2 menit 17 detik termasuk pembuka sinematik. Bunyi "ting" resminya `hp-ting-1.mp3`, harus sama di scene 3 dan 9.
