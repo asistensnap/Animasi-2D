@@ -17,7 +17,7 @@ Baca dulu: `Film/POSISI-TERAKHIR.md` (yang sudah selesai dan langkah berikutnya;
 
 **Semua pengerjaan di `D:\Animasi 2D`, tidak ada yang di C.** Pemilik film sudah berkali-kali meminta ini.
 
-- Berkas kerja sementara (skrip bantu, papan gambar, percobaan): `D:\Animasi 2D\.runtime\kerja\<nama scene atau film>`. Jangan memakai folder sementara bawaan aplikasi atau `%TEMP%` di C. Kalau alat butuh folder sementara, arahkan TEMP dan TMP ke `D:\Animasi 2D\.runtime\tmp`.
+- Berkas kerja sementara (skrip bantu, papan gambar, percobaan): `D:\Animasi 2D\.runtime\kerja\<nama scene atau film>`. Jangan memakai folder sementara bawaan aplikasi atau `%TEMP%` di C. Kalau alat butuh folder sementara, arahkan TEMP dan TMP ke `D:\Animasi 2D\.runtime\tmp`. Catatan dan checkpoint proyek juga di D (`Film\PAPAN-KERJA.md`, `POSISI-TERAKHIR.md`, `.runtime\catatan`), tidak di C.
 - Chrome selalu mengunduh ke folder Downloads di C. Begitu selesai, langsung pindahkan ke tempatnya di D sebelum dipakai: lembar pose ke `Film\tokoh-anime\_lembar-bersama`, latar ke `Film\latar-anime`, rekaman ke folder `suara\mentah` episodenya. Hanya berkas yang kamu unduh sendiri. Berkas pemilik film di Downloads tidak disentuh.
 - **Sebelum mengunduh apa pun, nyalakan dulu** `bash .runtime/kerja/pindah-unduhan.sh` di latar belakang. Unduhan gambar baru langsung pindah ke `.runtime\kerja\unduhan` di D. Pemilik film sudah menegur dua kali soal unduhan di C (23 Desember 2026).
 - Sebelum selesai, periksa folder Downloads: tidak ada unduhan film yang tertinggal.
@@ -56,6 +56,8 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - `tenang:true` untuk semua tokoh. Badan, kepala, tangan dan kamera diam kalau tidak ada alasan bergerak. Yang terus jalan hanya napas dan kedipan.
 - Menoleh: mata dulu, kepala menyusul sambil sedikit menunduk dan berkedip, badan belakangan.
 - **Berjalan harus benar-benar melangkah** (keputusan pemilik film, 24 Desember 2026, berlaku untuk semua film): kaki bergantian melangkah, lengan mengayun pelan, telapak yang menapak diam di lantai, mulai dan berhentinya pelan. Badan yang berdiri **tidak boleh digeser** ke tempat lain di dalam bidikan. Buat videonya di Flow dari gambar awal dan gambar akhir tokohnya. Kalau video Flow tidak bisa atau hasilnya jelek, buat dari gambar seperti biasa: beberapa pose langkah berurutan. Caranya di `CARA-KERJA.md` bagian "Berjalan".
+- **Benda yang berubah bentuk (kardus dibuka, kertas dilipat) tidak memakai video AI**: bentuknya meleleh dan ditolak pemilik film (28 Desember 2026). Hitung dari gambar aslinya, tiap bagian berputar di engselnya.
+- **Tokoh yang berjalan tidak boleh melewati benda.** Cek jalur kakinya terhadap benda di lantai sebelum storyboard.
 - **Kendaraan yang lewat (Vespa) di video Flow selalu diperiksa diperbesar.** Penghalusan otomatis merobeknya dan wajah pengendaranya sering leleh. Caranya di `Film/CARA-KERJA.md` bagian "Kendaraan yang lewat cepat di video Flow".
 - **Video Flow tidak boleh diputar bolak-balik atau dipercepat apa adanya** (pembuka ditolak 24 Desember 2026: "masih terlihat goyang goyang tidak mulus"). Benda yang seharusnya diam (jemuran, sarung, kaki) ikut bergetar. Pisahkan bagian yang bergerak dari satu gambar diam, gerakkan dengan kurva halus, lalu ukur dengan `Film/pembuka-penutup/gambar-atap/ukur-goyang.py`. Benda yang digantung atau diikat harus terlihat tempat mengikatnya.
 - Gambar badan, lengan, dan tangan **tidak pernah** ditekuk atau dilenturkan, sedikit pun. Gerak tangan baru berarti gambar pose baru, dan posenya hanya berganti saat seluruh gambarnya berganti. Wajib `node Film/mesin/periksa-tangan.mjs <menit-N.mjs>` sampai BAIK (pengguna, 26 Desember 2026: tangan yang ditekuk terlihat "gaya ai cacat").
@@ -100,6 +102,7 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 - Duduk: satu gambar utuh dari leher sampai sepatu. Dua tokoh tidak berdempetan.
 - Sebelum film lengkap dikirim, jalankan `ratakan_film.py`. Pemilik film selalu meminta suara stabil di seluruh film dan dialog paling keras.
 - Keras setiap kalimat harus setara scene 1. `campur_casting.py` meratakannya dengan `telinga(...)` (keras menurut telinga, bagian diam tidak dihitung). Keras rata-rata satu film saja tidak cukup: beberapa kalimat pernah 3 dB lebih pelan.
+- **Efek suara komedi: tidak sepi, tidak terlalu ramai, waktunya pas** (pemilik film, 28 Desember 2026). Scene berbunyi sejak detik pertama, satu efek untuk satu lelucon, di sela kalimat, cukup keras, dari `Film/bahan/suara`. Rinciannya di `video-long-2d/SKILL.md` bagian "Suara komedi".
 - Satu tokoh satu suara di semua episode. Dialog selalu paling keras: minimal 12 dB di atas jumlah suara lain di setiap kalimat (`mesin/imbang_suara.py`). Suasana 23 dB di bawah ucapan kalau ada musik, sekitar 18 dB kalau tanpa musik, dan isinya harus punya nada tinggi supaya terdengar di HP. Setiap gerak yang terlihat punya bunyi. Bunyi HP pelan, tetap terdengar.
 - Tangan menaruh atau melepas benda disusun dari potongan gambar bersih (`headphone_scene5.py`), tidak dari video yang diperlambat. Video yang diperlambat selalu berbayang.
 

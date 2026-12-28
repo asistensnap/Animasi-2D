@@ -142,7 +142,8 @@ Contoh 480p pertama film kedua ditolak karena sapuan slide (`geser`) kasar, bada
   6. Kalau satu gerakan ditolak **sekali** karena terlihat patah, jangan dipoles dengan cara yang sama. Ganti caranya, atau diamkan, lalu periksa semua tempat lain yang memakai cara itu.
 - **Suasana rata**, 18 dB di bawah dialog saat tanpa musik dan 23 dB saat ada musik, berubah pelan 2 sampai 3 detik. Jangan dinaik-turunkan di sela kata. Tiap potongan kalimat disamakan kerasnya (`ratakan`, selisih paling jauh 2 dB); untuk suara telepon diratakan **sesudah** disaring. Cek dengan `.runtime/kerja/<nama-film>/potongan-kalimat.py`.
 - **Burung hanya sesekali**, misalnya beberapa detik di pembuka (pengguna: "suara burung jangan ada terus"). Alas suasana memakai `suasana-petak-tanpa-burung` dan `suasana-gang-tanpa-burung`.
-- **Setiap lelucon diberi efek komedi di sela kalimatnya**, sekitar satu tiap 8 sampai 10 detik, 22 sampai 26 dB menurut telinga, berhenti sebelum kalimat berikutnya. Cari dulu di `Film/bahan/suara/DAFTAR-SUARA.md` (semua musik dan efek milik pengguna sudah ada di situ, termasuk isi folder Youtube dan Elevenlabs di Documents). Kalau tidak ada, buat di ElevenLabs, sekitar 2 sampai 3 kredit per efek pendek. Contohnya fungsi `lucu` di `suara-menit-1.py`. Jangan memakai `7-berhak-cipta`.
+- **Setiap lelucon diberi efek komedi di sela kalimatnya**, sekitar satu tiap 8 sampai 10 detik, 22 sampai 26 dB menurut telinga, berhenti sebelum kalimat berikutnya. Cari dulu di `Film/bahan/suara/DAFTAR-SUARA.md` (semua musik dan efek milik pengguna sudah ada di situ, termasuk isi folder Youtube dan Elevenlabs di Documents). Kalau tidak ada, buat di ElevenLabs, sekitar 2 sampai 3 kredit per efek pendek. Contohnya fungsi `lucu` di `suara-menit-7.py`. Jangan memakai `7-berhak-cipta`.
+- **Banyaknya efek suara (pemilik film, 28 Desember 2026: "lock, sudah oke, nanti buat kaya gitu, tapi tidak terlalu ramai, timingnya harus pas, tapi jangan sepi").** Rinciannya di bagian "Suara komedi" di bawah.
 - Bunyi gerak ditaruh di detik gerakan itu selesai. Gerakan dihapus, bunyinya ikut dihapus.
 - Lihat dulu dengan mode `lembar` di sekitar tiap potongan (beberapa bingkai rapat) sebelum render penuh.
 
@@ -184,6 +185,54 @@ Sumber bacaan (hanya dibaca, tidak dipasang): https://github.com/leonxlnx/cineti
 - Bidikan benda atau aksi lucu paling sedikit 1,6 detik, supaya sempat terbaca.
 - Unduhan Flow di Chrome: arahkan kursor ke gambarnya, ikon unduh ada di kiri atas gambar (64 titik dari kiri, 18 dari atas). Yang di sebelahnya adalah menu lain.
 
+## Suara komedi: tidak sepi, tidak terlalu ramai, waktunya pas (disetujui 28 Desember 2026)
+
+Contoh jadinya `kunci/scene-7/` di folder film 04 (`suara-menit-7.py`). Pemilik film menerima cara itu, tetapi scene berikutnya **sedikit lebih jarang**.
+
+1. **Scene berbunyi sejak detik pertama.** Bunyi tempat (kentongan, motor jauh, orang mengobrol) ditambah musik lucu tipis. Awal yang kosong pernah ditolak ("masih terlihat sepi, di awal scene harusnya ada").
+2. **Satu lelucon atau satu gerak penting = satu efek.** Jangan menumpuk dua atau tiga efek di detik yang sama, dan jangan memberi efek di setiap kalimat. Patokan: satu efek komedi tiap 5 sampai 8 detik, lebih rapat hanya di puncak dan di akhir scene.
+3. **Waktunya pas:** efek jatuh 0,05 sampai 0,15 detik sesudah kata terakhir atau tepat di bingkai geraknya selesai, dan berhenti sebelum kalimat berikutnya. Waktunya dibaca dari `P`, `mulai()`, `habis()`, tidak ditulis angka.
+4. **Cukup keras.** Efek di sela kalimat -19 sampai -22 dB menurut telinga (dialog -19), bukan -24 sampai -32. Yang terlalu pelan terasa sepi walaupun jumlahnya banyak.
+5. **Musik lucu mundur sendiri saat ada yang bicara** (`musikLucu`, turun sekitar 9 dB), lalu berhenti saat adegannya jadi serius. Setiap kalimat tetap 12 dB di atas bunyi lain.
+6. **Hening yang penting tetap hening.** Paling banyak satu bunyi kecil menjelang akhirnya.
+7. **Cari di `Film/bahan/suara` dulu, jangan membuat bunyi baru.** Folder `6-efek` dan `9-buatan-elevenlabs` sudah cukup untuk hampir semua lelucon.
+
+## Pelajaran film 04, scene 5 sampai 7 (disetujui 28 Desember 2026)
+
+**Gerak**
+
+- **Benda yang berubah bentuk (kardus dibuka, tutup dilipat) jangan memakai video AI.** Bentuknya meleleh di tengah dan ditolak ("kaya ai generate"). Hitung sendiri dari gambar aslinya: tiap tutup berputar di engselnya, lengan tetap potongan utuh yang berputar di bahu, isi naik pelan dari dalam. Contohnya `kardus-dibuka.mjs` di folder film.
+- **Jalur kaki diperiksa sebelum storyboard.** Tokoh yang maju tidak boleh melewati benda di lantai. Kalau bendanya menghalangi, geser bendanya sedikit di semua gambar, bukan tokohnya di satu gambar.
+- **Tokoh berjalan memakai video Flow dari gambar awal dan gambar akhir** yang diambil dari panggung sendiri, jadi akhir klip menyambung tepat ke panggung. Video Flow 24 bingkai sering berisi bingkai kembar: buang dulu, baru dijadikan 60.
+- **Jalan yang terlihat patah disederhanakan jadi berdiri atau dipotong di ambang pintu.** Jangan dicoba ketiga kalinya.
+- Di video Flow wajib ada acuan rupa tokoh. Joko tanpa helm dan rambutnya sebatas leher; wajah dan rambut tidak boleh berubah dari gambar lain.
+- Orang makan atau minum benar-benar menggerakkan tangannya ke mulut. Benda yang berpindah tangan harus punya momennya.
+
+**Mata**
+
+- Mata melihat lawan bicara, atau benda yang sedang dikerjakan (menyalakan motor = melihat motor). Pakai `aset/pandang.mjs`: arah lirikan per tokoh per kalimat, mata pindah dulu.
+
+**Kamera dan pindah tempat**
+
+- Ruangan yang sama: `ZOOM(.70 sampai 1.2, 1.1 sampai 1.8)`, pelan, tanpa ganti pose. Pindah tempat: larut `.62/.72`. Rumah ke kamar boleh `.85/1.05`.
+- Sebelum 480p, jajarkan lembar peralihan scene baru dengan scene yang dikunci. Kalau caranya beda, betulkan dulu.
+
+**Benda dan ukuran**
+
+- Tinggi resmi tokoh (cm): Alin 165, Joko 170, Samsul 172, Joni 178, Bu Yati 152, Mpok Oneng 155, Pak Darmo 163, Adit 172, Nara 163. Kaki menapak di garis lantai yang sama.
+- Benda yang muncul lagi (kardus, jam dinding, jendela) disamakan bentuk, warna, dan ukurannya di semua scene **termasuk gambar dekatnya**. Kardus besar panjangnya 95 cm, bukan kotak.
+
+**Suara dan bibir**
+
+- **Dengarkan atau transkripsikan rekaman yang dipakai.** Rekaman ElevenLabs kadang mengulang kata ("Saya, Bu. Saya, Bu."), lalu mulutnya diam sementara suaranya jalan. Potong pengulangannya, baru cocokkan bibir.
+- Urutan wajib sesudah rekaman diganti atau dipotong: `potong_dialog.py`, `bibir.py`, `suara-menit-N.py`, pemeriksa, baru render. `bibir-koreksi.json` selalu menang.
+- Lihat mulut tokoh dari dekat, 10 gambar berurutan, di setiap kalimat yang pernah ditegur.
+
+**Kerja berdua dengan Codex**
+
+- Sebelum render, cek baris Render di papan kerja **dan** apakah `ffmpeg` sedang jalan. Kalau dipakai, tulis di antrean dan tunggu.
+- Revisi yang hanya mengubah suara tidak perlu merender ulang: pasang campuran suara baru ke video yang sama (`-c:v copy`).
+
 ## Aturan revisi (ditegur keras 26 Desember 2026)
 
 - **Betulkan hanya yang disebut pengguna.** Bingkai, wajah, latar, dan adegan lain tetap persis seperti storyboard sebelumnya. Kalau menemukan kekurangan lain, tulis satu baris saat mengirim, jangan langsung diubah.
@@ -211,4 +260,4 @@ Katakan apa adanya mana yang sudah dilihat atau didengar, dan mana yang hanya di
 
 ## Catatan per film
 
-- **04 film kedua (berjalan):** scene 1 = 51 gambar, 2 menit 17 detik termasuk pembuka sinematik. Bunyi "ting" resminya `hp-ting-1.mp3`, harus sama di scene 3 dan 9.
+- **04 (berjalan):** scene 1 sampai 7 dikunci. Scene 1 = 51 gambar, 2 menit 17 detik termasuk pembuka sinematik. Bunyi "ting" resminya `hp-ting-1.mp3`, harus sama di scene 3 dan 9.
