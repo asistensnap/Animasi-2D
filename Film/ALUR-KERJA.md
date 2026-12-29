@@ -119,10 +119,9 @@ Berlaku untuk semua video: scene baru, revisi gambar, Short, dan klip lain.
 
 **Dikerjakan sekali di akhir, sesudah semua scene dikunci** (keputusan pengguna, 26 Desember 2026). Contoh 480p dijawab "lock": gambar, gerak, dan suara scene itu disimpan di `kunci/scene-N/` dalam folder filmnya, tidak disentuh lagi, dan langsung lanjut ke scene berikutnya. Dijawab "revisi": betulkan hanya yang disebut, lalu kirim 480p lagi. Hasil 1080p harus sama dengan 480p yang dikunci, hanya lebih tajam.
 
-1. `node EP/menit-N.mjs lukisan` (sekitar 11 sampai 20 menit)
-2. `node EP/menit-N.mjs susun --proyek`
-3. `node Film/editor/gabung.mjs <nama-episode> 1 2 3` (tulis semua scene yang sudah jadi)
-4. Periksa filmnya, terutama di tiap sambungan. Setelah itu buang video revisinya saja (lihat "Bersih-bersih" di SKILL.md). Gambar dan film di `hasil` tidak dihapus.
+1. `bash Film/mesin/film-1080p.sh <folder episode> <jumlah scene>` di latar. Mengerjakan tahap 8 dan 9 sekaligus, dan bisa dilanjutkan kalau terputus. Film 18 menit sekitar 8,5 jam.
+2. Perintah satu per satu, kalau perlu: `node EP/menit-N.mjs lukisan`, `node EP/menit-N.mjs susun --proyek`, lalu `node Film/editor/gabung.mjs <folder episode> 1 2:lebur 3:lebur`.
+3. Sesudah film dicek, buang video revisinya saja (lihat "Bersih-bersih" di SKILL.md). Gambar dan film di `hasil` tidak dihapus.
 
 **Selesai kalau** filmnya bisa diputar, sambungannya halus, dan pemilik film sudah diberi tahu lokasinya.
 
@@ -132,7 +131,7 @@ Dikerjakan sekali, sesudah semua scene digabung dan disetujui.
 
 1. `.runtime/kata/Scripts/python.exe Film/mesin/ratakan_film.py <nama-episode>` meratakan suara: semua kalimat sama keras, suasana antar scene tidak berubah tiba-tiba, dialog selalu paling keras. Tambahkan `--ukur` untuk melihat angkanya saja.
 2. `node Film/editor/lengkap.mjs <nama-episode>` memasang pembuka di depan dan penutup di belakang (sekitar 6 menit). Hasilnya `EP/hasil/<nama>-LENGKAP.mp4`. Gambar filmnya disalin apa adanya, jadi mutunya tidak turun.
-3. Periksa `-LENGKAP.mp4`: sambungan pembuka ke film (detik 4,5 sampai 5), sapuan penutup, keras suara, dan tidak ada layar hitam di tengah.
+3. `.runtime/kata/Scripts/python.exe Film/mesin/periksa_film_lengkap.py <folder episode>` harus "BAIK", lalu lihat sendiri `-LENGKAP.mp4`: sambungan pembuka ke film (detik 4,5 sampai 5), sapuan penutup, keras suara, dan tidak ada layar hitam di tengah.
 
 Pembuka dan penutupnya **selalu yang sama** untuk semua film (`Film/pembuka-penutup/OPENING` dan `CLOSING`). Jangan dibuat ulang.
 
@@ -172,4 +171,4 @@ Lakukan ini juga kalau berhenti di tengah jalan, misalnya limit hampir habis.
 
 ## Film baru sesudah ini
 
-Film pertama sudah selesai (scene 1 sampai 5, dengan pembuka dan penutup). Film berikutnya dikerjakan Codex dengan cerita lain. Pembagian dan gilirannya ada di `PAPAN-KERJA.md`. Catatan posisinya di `POSISI-TERAKHIR.md` di folder film itu sendiri, supaya catatan Film pertama tidak tertimpa. Naskahnya selalu dari pemilik film. Jangan menulis atau mengubah cerita dan dialog sendiri. Buat folder `Film/episode/03-<Nama>` dengan susunan yang sama. Salin `panggung-casting.mjs` dan `campur_casting.py` sebagai awal, lalu sesuaikan tempat dan tokohnya. Arah ceritanya ada di `Film/GAYA-FILM.md`: seperti Dhot Design, dialognya jauh lebih banyak dan mengalir seperti film.
+Pedomannya film 04 (`Film/episode/<nama-episode>`), dengan tempo lebih padat. Daftar berkas yang bisa disalin dari sana ada di `Film/POSISI-TERAKHIR.md`. Naskahnya selalu dari pemilik film. Jangan menulis atau mengubah cerita dan dialog sendiri. Buat folder `Film/episode/<nomor berikutnya>-<Nama>` dengan susunan yang sama, dan simpan posisinya di `POSISI-TERAKHIR.md` di folder itu. Arah ceritanya ada di `Film/GAYA-FILM.md`. Memulai di chat baru: `Film/PROMPT-FILM-BARU.md`.

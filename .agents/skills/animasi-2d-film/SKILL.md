@@ -35,7 +35,7 @@ Baca dulu: `Film/POSISI-TERAKHIR.md` (yang sudah selesai dan langkah berikutnya;
 5. Render contoh kecil: `node menit-N.mjs contoh` (480p, beberapa menit).
 6. Periksa contohnya: `python Film/mesin/periksa_video.py <menit-N.mjs> <contoh.mp4>`, lalu lihat sendiri beberapa gambar dari videonya.
 7. Baru kirim contoh 480p ke pengguna. Kalau dijawab **"lock"**, scene itu dikunci (gambar, gerak, dan suaranya disimpan dan tidak disentuh lagi) dan langsung lanjut ke scene berikutnya. Kalau dijawab **"revisi"**, betulkan hanya yang disebut lalu kirim 480p lagi. **1080p dibuat sekaligus di akhir**, sesudah semua scene dikunci (keputusan pengguna, 26 Desember 2026; rinciannya di `.agents/skills/video-long-2d/SKILL.md`): `lukisan`, `susun --proyek`, lalu gabungkan semua scene memakai `node Film/editor/gabung.mjs <episode> 1 2 ...` (1080p). Lalu bersih-bersih.
-8. Kalau semua scene sudah disetujui: `python Film/mesin/ratakan_film.py <episode>`, lalu `node Film/editor/lengkap.mjs <episode>`. Hasilnya `-LENGKAP.mp4` dengan pembuka dan penutup. Rinciannya di `CARA-KERJA.md` bagian "Film lengkap".
+8. Kalau semua scene sudah dikunci: `bash Film/mesin/film-1080p.sh <episode> <jumlah scene>` (gambar, susun, gabung, suara rata, pembuka dan penutup), lalu `python Film/mesin/periksa_film_lengkap.py <episode>`. Hasilnya `-LENGKAP.mp4`. Rinciannya di `CARA-KERJA.md` bagian "Film lengkap".
 9. Catat pelajaran baru di sini dan di `CARA-KERJA.md`.
 
 Pastikan video yang diperiksa benar-benar yang baru: cocokkan jam berkasnya dengan jam render selesai.
@@ -136,9 +136,10 @@ Jangan mengirim contoh yang belum lolos langkah 3 sampai 6. Sebutkan apa adanya 
 
 ## Setelah film disetujui
 
-- Thumbnail, judul, deskripsi, hashtag, tag dan post komunitas: ikuti `Film/CARA-UNGGAH.md`. Alat gambarnya di `Film/mesin/thumbnail`. Yang mengunggah selalu pemilik film.
+- **Umur, tinggi, dan bentuk badan tokoh sama di semua gambar baru, termasuk thumbnail.** Cocokkan dengan gambar aslinya sebelum dikirim. Mpok Oneng pernah tergambar kecil dan kurus seperti anak-anak, lalu ditolak (29 Desember 2026).
+- Thumbnail, judul, deskripsi, hashtag, tag dan post komunitas: ikuti `Film/CARA-UNGGAH.md` (gaya yang diterima: satu adegan penuh dan balon percakapan, judul dari riset YouTube). Alat gambarnya `Film/mesin/thumbnail/adegan-balon.mjs`. Yang mengunggah selalu pemilik film.
 - Teks yang akan disalin pemilik film ditulis di chat dalam kotak siap salin.
-- Chat yang sudah panjang boros pemakaian (keluhan pemilik film, 25 Desember 2026). Catat posisinya, lalu lanjut di chat baru yang cukup membaca `POSISI-TERAKHIR.md` dan panduan.
+- Chat yang sudah panjang boros pemakaian (keluhan pemilik film, 25 Desember 2026). Catat posisinya, lalu lanjut di chat baru dengan `Film/PROMPT-FILM-BARU.md`, yang cukup membaca `POSISI-TERAKHIR.md` dan panduan.
 
 ## Berkomunikasi
 

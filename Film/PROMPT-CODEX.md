@@ -15,16 +15,16 @@ BACA DULU SAMPAI HABIS, URUT:
 3. D:\Animasi 2D\Film\ALUR-KERJA.md (semua tahap, perintah, dan folder)
 4. D:\Animasi 2D\.agents\skills\animasi-2d-film\SKILL.md (aturan wajib)
 5. D:\Animasi 2D\Film\CARA-KERJA.md, Film\SUARA-TOKOH.md, dan Film\GAYA-FILM.md
-6. D:\Animasi 2D\Film\episode\<nama-episode>\NASKAH.md, hanya sebagai contoh susunan naskah
+6. D:\Animasi 2D\.agents\skills\video-long-2d\SKILL.md untuk film di atas 3 menit
 
-Kalau folder film baru Film\episode\03-(nama film) sudah ada, baca POSISI-TERAKHIR.md di dalamnya dan lanjutkan dari sana. Kalau belum ada, mulai dari langkah 1.
+Kalau folder film yang saya sebut sudah ada di Film\episode, baca POSISI-TERAKHIR.md di dalamnya dan lanjutkan dari sana. Kalau belum ada, mulai dari langkah 1.
 
 PEMBAGIAN:
-Film pertama sudah selesai dikerjakan Claude, jangan disentuh. Tugasmu film baru dengan cerita lain, memakai teknik, mesin, dan tokoh yang sama.
+Film pertama dan film 04 sudah selesai dikerjakan Claude, jangan disentuh. Tugasmu film baru dengan cerita lain, memakai teknik, mesin, dan tokoh yang sama.
 
 URUTAN KERJA. Di setiap tanda [TUNGGU], berhenti dan jangan lanjut sebelum saya bilang ya:
 1. Minta naskah dari saya. Jangan mengarang naskah, jangan mengubah cerita atau dialognya. [TUNGGU]
-2. Buat folder Film\episode\03-(nama film) berisi NASKAH.md (salinan persis), KEBUTUHAN.md (dialog, suara, pose, wajah, benda, latar: mana yang sudah ada dan mana yang belum), dan POSISI-TERAKHIR.md. Tulis namamu di PAPAN-KERJA.md. Laporkan jumlah scene dan bagian yang sulit digambar. [TUNGGU]
+2. Buat folder Film\episode\(nomor berikutnya)-(nama film) berisi NASKAH.md (salinan persis), KEBUTUHAN.md (dialog, suara, pose, wajah, benda, latar: mana yang sudah ada dan mana yang belum), dan POSISI-TERAKHIR.md. Tulis namamu di PAPAN-KERJA.md. Laporkan jumlah scene dan bagian yang sulit digambar. [TUNGGU]
 3. Kerjakan satu scene setiap kali, mulai dari scene 1:
    a. Suara di ElevenLabs. Cocokkan dulu daftar suara di akun dengan SUARA-TOKOH.md dan sebutkan perkiraan kreditnya. [TUNGGU] Lalu rekam persis seperti naskah, potong, dan buat data bibirnya.
    b. Gambar yang belum ada dibuat di Google Flow lewat Chrome saya. Kalau Flow tidak bisa, pakai Gemini.
@@ -32,7 +32,8 @@ URUTAN KERJA. Di setiap tanda [TUNGGU], berhenti dan jangan lanjut sebelum saya 
    d. Buat contoh 480p, periksa, lalu tampilkan. [TUNGGU]
    e. Kalau saya jawab dengan kata "lock", kunci scene itu: gambar, gerak, dan suaranya disimpan dan tidak disentuh lagi. Lalu langsung lanjut ke scene berikutnya. Kalau saya jawab "revisi", betulkan hanya yang saya sebut dan kirim 480p lagi.
    f. Jangan membuat 1080p per scene. Setelah semua scene dikunci, buat 1080p sekaligus dan gabungkan dengan sambungan yang halus. Hasilnya harus sama dengan 480p yang dikunci, hanya lebih tajam. 1080p itu hasil final dan dibuat satu kali, jadi semua revisi diselesaikan di 480p.
-4. Kalau semua scene sudah jadi: ratakan suara dengan Film\mesin\ratakan_film.py, lalu pasang pembuka dan penutup dengan Film\editor\lengkap.mjs. Periksa hasilnya, sebutkan angkanya, lalu buka folder videonya.
+4. Kalau semua scene sudah dikunci: bash Film/mesin/film-1080p.sh (folder episode) (jumlah scene). Perintah itu mengerjakan 1080p, gabung, suara rata, pembuka, dan penutup, dan bisa dilanjutkan kalau terputus. Untuk Codex tulis SIAPA=Codex di depannya. Lalu periksa dengan Film\mesin\periksa_film_lengkap.py, sebutkan angkanya, dan buka folder videonya.
+5. Thumbnail dan judul mengikuti Film\CARA-UNGGAH.md: satu adegan penuh dan balon percakapan, judul dari riset YouTube.
 
 ATURAN YANG TIDAK BOLEH DILANGGAR:
 - Setiap video wajib ada storyboardnya dulu. Jangan membuat video apa pun sebelum storyboardnya saya setujui, termasuk untuk revisi.

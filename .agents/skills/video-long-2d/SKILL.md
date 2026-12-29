@@ -36,8 +36,8 @@ Semua perintah dijalankan dari `D:\Animasi 2D`. `EP` = `Film/episode/<nama-film>
 7. Jalankan semua pemeriksaan di bawah.
 8. `node Film/mesin/storyboard.mjs EP/menit-N.mjs`, lihat lembarnya, kirim, lalu berhenti.
 9. Sesudah disetujui: isi giliran Render di papan, `node EP/menit-N.mjs contoh`, periksa, kirim, lalu berhenti.
-10. Pengguna membalas "lock": kunci scene itu (lihat di bawah), lalu langsung mulai scene berikutnya. Belum membuat 1080p.
-11. Semua scene terkunci: `lukisan` dan `susun --proyek` untuk setiap scene, `node Film/editor/gabung.mjs <nama-film> 1 2 ...`, `ratakan_film.py`, `lengkap.mjs`, lalu paket unggah menurut `Film/CARA-UNGGAH.md`.
+10. Pengguna membalas "lock": `bash Film/mesin/kunci-scene.sh <nama-film> N <video 480p>`, lalu langsung mulai scene berikutnya. Belum membuat 1080p. Tiap tiga scene terkunci: `bash Film/mesin/gabung-480p.sh <nama-film> N`.
+11. Semua scene terkunci: `bash Film/mesin/film-1080p.sh <nama-film> <jumlah scene>`, lihat "1080p sampai film jadi". Paket unggah menurut `Film/CARA-UNGGAH.md`, boleh dikerjakan sambil render.
 12. Setiap berhenti, perbarui `EP/POSISI-TERAKHIR.md` dan papan kerja.
 
 ## Kunci scene, 1080p di akhir (keputusan pengguna, 26 Desember 2026)
@@ -58,6 +58,18 @@ Berlaku untuk semua film panjang, untuk Claude dan Codex.
 5. Video revisi 480p baru dibuang ke Recycle Bin D sesudah film 1080p jadi dan sudah dicek. Gambar, rekaman, dan 480p yang dikunci tidak dibuang.
 
 Alasannya: 1080p memakan waktu komputer yang lama, dan terbuang kalau scene-nya masih direvisi.
+
+## 1080p sampai film jadi: satu perintah (terbukti di film 04, 29 Desember 2026)
+
+1. `bash Film/mesin/film-1080p.sh <nama-film> <jumlah scene>` di latar. Ia memeriksa semua scene sudah dikunci, mengambil giliran Render, menggambar tiap scene, menyusun, mencocokkan suaranya dengan yang dikunci, menggabungkan, meratakan suara, lalu memasang pembuka dan penutup. Kalau terputus, jalankan lagi: yang sudah selesai dilewati.
+2. **Lamanya untuk film 18 menit: sekitar 8,5 jam** (gambar 7 jam, gabung 1 jam 6 menit, sisanya 10 menit). Satu scene bisa 15 menit sampai 1 jam 35 menit. Jangan memperkirakan dari scene yang ringan. Kalau pengguna bertanya, sebutkan scene keberapa dan sisa yang paling lama.
+3. Render tetap berjalan walaupun jatah pemakaian Claude habis, selama PC menyala dan aplikasinya terbuka. Beri tahu pengguna.
+4. Selama render, browser Claude dan Chrome jadi lambat. Kerjakan yang ringan saja: judul, deskripsi, riset.
+5. Sesudah jadi, periksa. Tiga perintah ini boleh bersamaan, masing-masing sekitar satu menit:
+   `python Film/mesin/periksa_film_lengkap.py <nama-film> suara`, lalu `gambar`, lalu `pita`.
+   Yang benar: beda keras antar scene di bawah 2,5 dB, puncak di bawah -1 dB, sunyi hanya di bagian "hening" naskah, gambar sama dengan 480p yang dikunci, tanpa pita hitam.
+6. Lihat sendiri opening, setiap sambungan scene, dan closing.
+7. Buka folder videonya di File Explorer dan beri tautannya. Pengguna di HP: berkas di atas 30 MB tidak bisa dikirim lewat chat, jadi buat `bash Film/mesin/versi-hp.sh <nama-film> <detik potong>` (dua bagian, 17 menit). Hanya kalau diminta.
 
 ## Pembuka sinematik
 
